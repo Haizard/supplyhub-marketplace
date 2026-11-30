@@ -39,10 +39,11 @@ export default async function SupplierPortalPage() {
   const enabled = await isFeatureEnabled("phase11.agricultureNetwork");
 
   const supplier = await getSupplierProfile(actor.id);
-  const [services, bookings, orders] = await Promise.all([
+  const [services, bookings, orders, inputs] = await Promise.all([
     supplier ? listSupplierServices(supplier.id) : Promise.resolve([]),
     supplier ? listSupplierBookings(supplier.id) : Promise.resolve([]),
     supplier ? listInputOrders({ supplierId: supplier.id }) : Promise.resolve([]),
+    supplier ? listSupplierInputs(supplier.id) : Promise.resolve([]),
   ]);
 
   const verified = supplier?.verificationStatus === "VERIFIED";
@@ -71,7 +72,7 @@ export default async function SupplierPortalPage() {
           action: t("agriculture.supplierPortal.attention.verifyAction"),
         }
       : null,
-    verified && services.length === 0
+    verified && services.length === 0 && inputs.length === 0
       ? {
           title: t("agriculture.supplierPortal.attention.publishTitle"),
           body: t("agriculture.supplierPortal.attention.publishBody"),
@@ -234,7 +235,26 @@ export default async function SupplierPortalPage() {
           title={t("agriculture.supplierPortal.catalogue.title")}
           description={t("agriculture.supplierPortal.catalogue.body")}
         >
-          {supplier ? <SupplierInputsList supplierId={supplier.id} /> : null}
+          {inputs.length === 0 ? (
+            <ConsoleEmpty>{t("agriculture.supplierPortal.catalogue.empty")}</ConsoleEmpty>
+          ) : (
+            <ul className="divide-y divide-border">
+              {inputs.map((input) => (
+                <li
+                  key={input.id}
+                  className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
+                >
+                  <span>
+                    {input.name} · {input.category.replaceAll("_", " ").toLowerCase()}
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {input.quantity} {input.unit} · {input.pricePerUnit} {input.currency} ·{" "}
+                    {input.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
           {verified ? (
             <div className="mt-4 border-t border-border pt-4">
               <InputForm />
@@ -352,32 +372,5 @@ export default async function SupplierPortalPage() {
         </div>
       </section>
     </div>
-  );
-}
-
-async function SupplierInputsList({ supplierId }: { supplierId: string }) {
-  const { t } = await getServerI18n();
-  const inputs = await listSupplierInputs(supplierId);
-
-  if (inputs.length === 0) {
-    return <ConsoleEmpty>{t("agriculture.supplierPortal.catalogue.empty")}</ConsoleEmpty>;
-  }
-
-  return (
-    <ul className="divide-y divide-border">
-      {inputs.map((input) => (
-        <li
-          key={input.id}
-          className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
-        >
-          <span>
-            {input.name} · {input.category.replaceAll("_", " ").toLowerCase()}
-          </span>
-          <span className="text-xs text-muted-foreground">
-            {input.quantity} {input.unit} · {input.pricePerUnit} {input.currency} · {input.status}
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }
