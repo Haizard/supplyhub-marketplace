@@ -14,6 +14,7 @@ import {
   listFarmerGroups,
   listHarvestAgreements,
 } from "@/features/agriculture/group-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireActor } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -23,31 +24,33 @@ export const metadata: Metadata = {
 
 export default async function FarmerGroupsPage() {
   const actor = await requireActor("/agriculture/groups");
-  const enabled = await isFeatureEnabled("phase11.agricultureNetwork");
-  const [farmer, farmers] = await Promise.all([getFarmerSummary(actor.id), listAllFarmers()]);
+  const [enabled, { t }, farmer, farmers] = await Promise.all([
+    isFeatureEnabled("phase11.agricultureNetwork"),
+    getServerI18n(),
+    getFarmerSummary(actor.id),
+    listAllFarmers(),
+  ]);
   const groups = farmer ? await listFarmerGroups(farmer.id) : [];
   const direct = farmer ? await listHarvestAgreements({ farmerId: farmer.id }) : [];
   const grouped = await Promise.all(
     groups.map((group) => listHarvestAgreements({ groupId: group.id })),
   );
   const agreements = [...direct, ...grouped.flat()];
+  const copy = (key: string) => t(`agriculture.pages.groups.${key}`);
 
   return (
     <div className="space-y-6">
-      <ConsolePageHeader
-        title="Farmer groups"
-        description="Cooperatives aggregate supply, negotiate bulk prices and receive harvest agreements."
-      />
+      <ConsolePageHeader title={copy("title")} description={copy("description")} />
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The agriculture network is not enabled yet.
+          {t("agriculture.console.disabled")}
         </p>
       ) : null}
 
       {farmer ? <FarmerGroupForm /> : null}
       {farmer && groups.length > 0 ? (
         <section className="rounded-xl border border-border bg-surface p-6">
-          <h2 className="font-display text-lg font-medium">Group members</h2>
+          <h2 className="font-display text-lg font-medium">{copy("membersTitle")}</h2>
           <div className="mt-4">
             <GroupMemberForm
               groups={groups.map((group) => ({ id: group.id, name: group.name }))}
@@ -58,20 +61,23 @@ export default async function FarmerGroupsPage() {
       ) : null}
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-medium">My groups</h2>
+        <h2 className="font-display text-lg font-medium">{copy("myGroupsTitle")}</h2>
         {groups.map((group) => (
           <p key={group.id} className="rounded-lg border border-border bg-surface p-3 text-sm">
-            {group.name} · {group.groupCode} · {group.memberCount} member(s) · coordinator{" "}
-            {group.coordinatorName}
+            {group.name} · {group.groupCode} ·{" "}
+            {group.memberCount === 1
+              ? copy("membersOne")
+              : copy("membersOther").replace("{count}", String(group.memberCount))}{" "}
+            · {copy("coordinator").replace("{name}", group.coordinatorName)}
           </p>
         ))}
         {groups.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No groups yet.</p>
+          <p className="text-sm text-muted-foreground">{copy("groupsEmpty")}</p>
         ) : null}
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-medium">Harvest agreements</h2>
+        <h2 className="font-display text-lg font-medium">{copy("agreementsTitle")}</h2>
         {agreements.map((agreement) => (
           <div
             key={agreement.id}
@@ -80,12 +86,17 @@ export default async function FarmerGroupsPage() {
             <p>
               {agreement.agreementNumber} · {agreement.cropName} · {agreement.expectedQuantity}{" "}
               {agreement.unit}
-              {agreement.groupName ? ` · group ${agreement.groupName}` : ""} · {agreement.status}
+              {agreement.groupName
+                ? ` · ${copy("groupLabel").replace("{name}", agreement.groupName)}`
+                : ""}{" "}
+              · {agreement.status}
             </p>
             {agreement.deliveredQuantity ? (
               <p className="text-xs text-muted-foreground">
-                Delivered {agreement.deliveredQuantity} {agreement.unit} · variance{" "}
-                {agreement.varianceKg} kg
+                {copy("deliveredLine")
+                  .replace("{quantity}", String(agreement.deliveredQuantity))
+                  .replace("{unit}", agreement.unit)
+                  .replace("{variance}", String(agreement.varianceKg))}
               </p>
             ) : null}
             {agreement.status === "PENDING_FARMER" ? (
@@ -97,7 +108,7 @@ export default async function FarmerGroupsPage() {
           </div>
         ))}
         {agreements.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No harvest agreements.</p>
+          <p className="text-sm text-muted-foreground">{copy("agreementsEmpty")}</p>
         ) : null}
       </section>
     </div>

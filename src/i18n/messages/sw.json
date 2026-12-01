@@ -1766,7 +1766,8 @@
         "inputs": "Pembejeo",
         "suppliers": "Lango la wasambazaji",
         "logistics": "Usafirishaji"
-      }
+      },
+      "disabled": "Mtandao wa kilimo bado haujawashwa."
     },
     "overview": {
       "eyebrow": "Dashibodi ya mkulima",
@@ -1913,6 +1914,102 @@
       "modules": {
         "title": "Moduli zako",
         "body": "Zana zote za kilimo, zimepangwa kwa kazi."
+      }
+    },
+    "pages": {
+      "assistant": {
+        "title": "Msaidizi wa kilimo",
+        "description": "Majibu ya ushauri yanayotokana na kumbukumbu za shamba lako, gharama za mazao, uzito wa mavuno, ofa na bei za pembejeo. AI ni ya hiari; mwongozo wa kumbukumbu ndio msingi.",
+        "askTitle": "Uliza swali",
+        "registerFirst": "Sajili wasifu wa mkulima kwanza.",
+        "savedTitle": "Majibu yaliyohifadhiwa",
+        "savedEmpty": "Bado hakuna majibu yaliyohifadhiwa.",
+        "evidence": "uthibitisho: {list}",
+        "evidenceNone": "hakuna"
+      },
+      "buyers": {
+        "title": "Lango la wanunuzi wa kilimo",
+        "description": "Tangaza mahitaji ya jumla, kagua ofa za wakulima na lipa kupitia mtiririko wa malipo uliothibitishwa.",
+        "newRequestTitle": "Ombi jipya la jumla",
+        "offersTitle": "Ofa zinazosubiri uamuzi wako",
+        "offersEmpty": "Hakuna ofa zinazosubiri.",
+        "contractsTitle": "Mikataba na malipo",
+        "contractsEmpty": "Bado hakuna mikataba.",
+        "contractOrder": "oda {number}",
+        "contractPayment": "malipo {status}",
+        "stats": "Matangazo yaliyochapishwa: {listings}. Maombi ya wanunuzi yaliyo wazi: {requests}."
+      },
+      "contracts": {
+        "title": "Makubaliano ya ununuzi wa mavuno",
+        "description": "Kiasi, ubora, bei, uwasilishaji na masharti ya tofauti hufungwa wakati wa kuunda.",
+        "newTitle": "Makubaliano mapya",
+        "listTitle": "Makubaliano yangu",
+        "listEmpty": "Bado hakuna makubaliano.",
+        "paymentLine": "Malipo {status}",
+        "paymentNotStarted": "hayajaanza",
+        "delivered": "imewasilishwa {quantity} {unit}"
+      },
+      "groups": {
+        "title": "Vikundi vya wakulima",
+        "description": "Vyama vya ushirika huunganisha ugavi, hujadili bei za jumla na hupokea makubaliano ya mavuno.",
+        "membersTitle": "Wanachama wa kikundi",
+        "myGroupsTitle": "Vikundi vyangu",
+        "membersOne": "mwanachama 1",
+        "membersOther": "wanachama {count}",
+        "coordinator": "mratibu {name}",
+        "groupsEmpty": "Bado hakuna vikundi.",
+        "agreementsTitle": "Makubaliano ya mavuno",
+        "agreementsEmpty": "Hakuna makubaliano ya mavuno.",
+        "groupLabel": "kikundi {name}",
+        "deliveredLine": "Imewasilishwa {quantity} {unit} · tofauti {variance} kg"
+      },
+      "inputs": {
+        "title": "Pembejeo za kilimo",
+        "description": "Mbegu, mbolea, samadi na mboji, chakula cha mifugo, zana na umwagiliaji. Pembejeo zinazodhibitiwa zinahitaji namba ya usajili na muuzaji aliyethibitishwa.",
+        "minimum": "kiwango cha chini {quantity} {unit}",
+        "seller": "Muuzaji {name} ({status})",
+        "registered": "usajili {reference}",
+        "organic": "madai ya biashara hai (hayajathibitishwa)",
+        "empty": "Hakuna pembejeo zilizochapishwa."
+      },
+      "logistics": {
+        "title": "Usafirishaji wa kilimo",
+        "description": "Ukusanyaji shambani na usafirishaji wa jumla hutumia mfumo ule ule wa usafirishaji. Vituo vya ukusanyaji hurekodi uzito, madaraja na kiasi kilichokataliwa; nafasi ya kuhifadhi hukaguliwa kabla ya kuhifadhi.",
+        "collectionTitle": "Omba ukusanyaji shambani",
+        "deliveriesTitle": "Usafirishaji",
+        "deliveriesEmpty": "Bado hakuna usafirishaji wa kilimo.",
+        "requestLine": "Ombi {status} · kazi {job}",
+        "notAssigned": "haijapangwa",
+        "driverLine": "dereva {name}",
+        "intakeTitle": "Upokeaji kituo cha ukusanyaji",
+        "intakesTitle": "Kumbukumbu za upokeaji",
+        "weighed": "uzito {kg} kg",
+        "rejected": "kimekataliwa {kg} kg",
+        "intakesEmpty": "Hakuna kumbukumbu za upokeaji.",
+        "storageTitle": "Uhifadhi",
+        "bookingsTitle": "Nafasi za kuhifadhi",
+        "bookingLine": "{facility} · {kg} kg · {status}",
+        "bookingsEmpty": "Hakuna nafasi za kuhifadhi."
+      },
+      "farmManagement": {
+        "title": "Usimamizi wa shamba",
+        "description": "Mizunguko ya mazao, shughuli za kilimo, gharama na mavuno. Gharama kwa kilo huhesabiwa kutokana na gharama zilizorekodiwa na uzito wa mavuno uliorekodiwa pekee — mavuno yanayotarajiwa si kipato.",
+        "crops": "Mazao: {count}",
+        "harvested": "Yaliyovunwa: {count}",
+        "recordedCost": "Gharama zilizorekodiwa: {amount}",
+        "harvestWeight": "Uzito wa mavuno: {kg} kg",
+        "cropsTitle": "Mizunguko ya mazao",
+        "planted": "Ilipandwa {date}",
+        "notRecorded": "haijarekodiwa",
+        "expected": "inatarajiwa {date}",
+        "costLine": "Gharama zilizorekodiwa {cost} · yaliyovunwa {kg} kg · gharama/kilo {perKg}",
+        "notAvailable": "haipatikani",
+        "details": "Shughuli, gharama na mavuno",
+        "harvestLine": "Mavuno · {quantity} {unit}",
+        "cropsEmpty": "Bado hakuna mizunguko ya mazao. Sajili shamba kwanza.",
+        "activityTitle": "Rekodi shughuli",
+        "expenseTitle": "Rekodi gharama",
+        "harvestTitle": "Rekodi mavuno"
       }
     }
   },

@@ -9,6 +9,7 @@ import {
   listOpenBuyerRequests,
   listPublishedListings,
 } from "@/features/agriculture/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireActor } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -18,35 +19,34 @@ export const metadata: Metadata = {
 
 export default async function AgricultureBuyerPage() {
   const actor = await requireActor("/agriculture/buyers");
-  const enabled = await isFeatureEnabled("phase11.agricultureNetwork");
-  const [listings, requests, offers, contracts] = await Promise.all([
+  const [enabled, { t }, listings, requests, offers, contracts] = await Promise.all([
+    isFeatureEnabled("phase11.agricultureNetwork"),
+    getServerI18n(),
     listPublishedListings(),
     listOpenBuyerRequests(),
     listBuyerOffers(actor.id),
     listContracts({ buyerUserId: actor.id }),
   ]);
+  const copy = (key: string) => t(`agriculture.pages.buyers.${key}`);
 
   return (
     <div className="space-y-6">
-      <ConsolePageHeader
-        title="Agricultural buyer portal"
-        description="Publish bulk requirements, review farmer offers and pay through the shared verified payment flow."
-      />
+      <ConsolePageHeader title={copy("title")} description={copy("description")} />
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The agriculture network is not enabled yet.
+          {t("agriculture.console.disabled")}
         </p>
       ) : null}
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">New bulk request</h2>
+        <h2 className="font-display text-lg font-medium">{copy("newRequestTitle")}</h2>
         <div className="mt-4">
           <BuyerRequestForm />
         </div>
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-medium">Offers awaiting your decision</h2>
+        <h2 className="font-display text-lg font-medium">{copy("offersTitle")}</h2>
         {offers.map((offer) => (
           <article
             key={offer.id}
@@ -60,26 +60,32 @@ export default async function AgricultureBuyerPage() {
           </article>
         ))}
         {offers.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No pending offers.</p>
+          <p className="text-sm text-muted-foreground">{copy("offersEmpty")}</p>
         ) : null}
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-medium">Contracts and payment</h2>
+        <h2 className="font-display text-lg font-medium">{copy("contractsTitle")}</h2>
         {contracts.map((contract) => (
           <p key={contract.id} className="rounded-lg border border-border bg-surface p-3 text-sm">
             {contract.contractNumber} · {contract.total} {contract.currency} · {contract.status}
-            {contract.orderNumber ? ` · order ${contract.orderNumber}` : ""}
-            {contract.paymentStatus ? ` · payment ${contract.paymentStatus}` : ""}
+            {contract.orderNumber
+              ? ` · ${copy("contractOrder").replace("{number}", contract.orderNumber)}`
+              : ""}
+            {contract.paymentStatus
+              ? ` · ${copy("contractPayment").replace("{status}", contract.paymentStatus)}`
+              : ""}
           </p>
         ))}
         {contracts.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No contracts yet.</p>
+          <p className="text-sm text-muted-foreground">{copy("contractsEmpty")}</p>
         ) : null}
       </section>
 
       <p className="text-xs text-muted-foreground">
-        Published listings available: {listings.length}. Open buyer requests: {requests.length}.
+        {copy("stats")
+          .replace("{listings}", String(listings.length))
+          .replace("{requests}", String(requests.length))}
       </p>
     </div>
   );

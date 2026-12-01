@@ -5,6 +5,7 @@ import { ConsolePageHeader } from "@/components/console/console-ui";
 import { isFeatureEnabled } from "@/features/flags/service";
 import { getDatabase } from "@/server/db/client";
 import { listAllFarmers, listHarvestAgreements } from "@/features/agriculture/group-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireActor } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -14,34 +15,33 @@ export const metadata: Metadata = {
 
 export default async function HarvestContractsPage() {
   const actor = await requireActor("/agriculture/contracts");
-  const enabled = await isFeatureEnabled("phase11.agricultureNetwork");
-  const [farmers, groups, agreements] = await Promise.all([
+  const [enabled, { t }, farmers, groups, agreements] = await Promise.all([
+    isFeatureEnabled("phase11.agricultureNetwork"),
+    getServerI18n(),
     listAllFarmers(),
     getActiveGroups(),
     listHarvestAgreements({ buyerUserId: actor.id }),
   ]);
+  const copy = (key: string) => t(`agriculture.pages.contracts.${key}`);
 
   return (
     <div className="space-y-6">
-      <ConsolePageHeader
-        title="Harvest purchase agreements"
-        description="Agreed quantity, quality, pricing, delivery and variance terms are frozen at creation."
-      />
+      <ConsolePageHeader title={copy("title")} description={copy("description")} />
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The agriculture network is not enabled yet.
+          {t("agriculture.console.disabled")}
         </p>
       ) : null}
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">New agreement</h2>
+        <h2 className="font-display text-lg font-medium">{copy("newTitle")}</h2>
         <div className="mt-4">
           <HarvestAgreementForm farmers={farmers} groups={groups} />
         </div>
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-display text-lg font-medium">My agreements</h2>
+        <h2 className="font-display text-lg font-medium">{copy("listTitle")}</h2>
         {agreements.map((agreement) => (
           <div
             key={agreement.id}
@@ -53,16 +53,21 @@ export default async function HarvestContractsPage() {
               {agreement.groupName ? ` · ${agreement.groupName}` : ""} · {agreement.status}
             </p>
             <p className="text-xs text-muted-foreground">
-              Payment {agreement.paymentStatus ?? "not started"}
+              {copy("paymentLine").replace(
+                "{status}",
+                agreement.paymentStatus ?? copy("paymentNotStarted"),
+              )}
               {agreement.deliveredQuantity
-                ? ` · delivered ${agreement.deliveredQuantity} ${agreement.unit}`
+                ? ` · ${copy("delivered")
+                    .replace("{quantity}", String(agreement.deliveredQuantity))
+                    .replace("{unit}", agreement.unit)}`
                 : ""}
             </p>
             <AgreementDecisionForm agreementId={agreement.id} status={agreement.status} />
           </div>
         ))}
         {agreements.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No agreements yet.</p>
+          <p className="text-sm text-muted-foreground">{copy("listEmpty")}</p>
         ) : null}
       </section>
     </div>

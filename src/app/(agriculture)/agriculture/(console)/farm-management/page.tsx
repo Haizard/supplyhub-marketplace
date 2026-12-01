@@ -11,6 +11,7 @@ import { ConsolePageHeader } from "@/components/console/console-ui";
 import { Badge } from "@/components/ui/badge";
 import { isFeatureEnabled } from "@/features/flags/service";
 import { getFarmManagementData } from "@/features/agriculture/farm-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireActor } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -20,46 +21,47 @@ export const metadata: Metadata = {
 
 export default async function FarmManagementPage() {
   const actor = await requireActor("/agriculture/farm-management");
-  const enabled = await isFeatureEnabled("phase11.agricultureNetwork");
-  const data = await getFarmManagementData(actor.id);
+  const [enabled, { t, formatDate }, data] = await Promise.all([
+    isFeatureEnabled("phase11.agricultureNetwork"),
+    getServerI18n(),
+    getFarmManagementData(actor.id),
+  ]);
   const farms = data.farmer?.farms ?? [];
   const plots = farms.flatMap((farm) => farm.plots);
   const crops = data.crops.map((crop) => ({
     id: crop.id,
     name: `${crop.cropName}${crop.variety ? ` · ${crop.variety}` : ""}`,
   }));
+  const copy = (key: string) => t(`agriculture.pages.farmManagement.${key}`);
 
   return (
     <div className="space-y-6">
-      <ConsolePageHeader
-        title="Farm management"
-        description="Crop cycles, farming activities, expenses and harvest batches. Cost per kilogram is computed from recorded expenses and recorded harvest weights only — expected harvest is not income."
-      />
+      <ConsolePageHeader title={copy("title")} description={copy("description")} />
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The agriculture network is not enabled yet.
+          {t("agriculture.console.disabled")}
         </p>
       ) : null}
 
       <section className="grid gap-3 sm:grid-cols-4">
         <p className="rounded-xl border border-border bg-surface p-4 text-sm">
-          Crops: {data.season.cropCount}
+          {copy("crops").replace("{count}", String(data.season.cropCount))}
         </p>
         <p className="rounded-xl border border-border bg-surface p-4 text-sm">
-          Harvested: {data.season.harvestedCount}
+          {copy("harvested").replace("{count}", String(data.season.harvestedCount))}
         </p>
         <p className="rounded-xl border border-border bg-surface p-4 text-sm">
-          Recorded cost: {data.season.totalCost}
+          {copy("recordedCost").replace("{amount}", String(data.season.totalCost))}
         </p>
         <p className="rounded-xl border border-border bg-surface p-4 text-sm">
-          Harvest weight: {data.season.harvestedKg} kg
+          {copy("harvestWeight").replace("{kg}", String(data.season.harvestedKg))}
         </p>
       </section>
 
       {farms.length > 0 ? <CropForm farms={farms} plots={plots} /> : null}
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-medium">Crop cycles</h2>
+        <h2 className="font-display text-lg font-medium">{copy("cropsTitle")}</h2>
         {data.crops.map((crop) => (
           <article
             key={crop.id}
@@ -71,10 +73,17 @@ export default async function FarmManagementPage() {
                   {crop.cropName} {crop.variety ? `· ${crop.variety}` : ""}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Planted{" "}
-                  {crop.plantedAt ? new Date(crop.plantedAt).toLocaleDateString() : "not recorded"}
+                  {copy("planted").replace(
+                    "{date}",
+                    crop.plantedAt
+                      ? formatDate(crop.plantedAt, { dateStyle: "medium" })
+                      : copy("notRecorded"),
+                  )}
                   {crop.expectedHarvestAt
-                    ? ` · expected ${new Date(crop.expectedHarvestAt).toLocaleDateString()}`
+                    ? ` · ${copy("expected").replace(
+                        "{date}",
+                        formatDate(crop.expectedHarvestAt, { dateStyle: "medium" }),
+                      )}`
                     : ""}
                 </p>
               </div>
@@ -86,30 +95,32 @@ export default async function FarmManagementPage() {
               </div>
             </div>
             <p className="text-xs">
-              Recorded cost {crop.totalCost} · harvested {crop.harvestedKg} kg · cost/kg{" "}
-              <span className="font-medium">{crop.costPerKg ?? "not available"}</span>
+              {copy("costLine")
+                .replace("{cost}", String(crop.totalCost))
+                .replace("{kg}", String(crop.harvestedKg))
+                .replace("{perKg}", crop.costPerKg ?? copy("notAvailable"))}
             </p>
             <details className="text-xs">
-              <summary className="cursor-pointer text-accent">
-                Activities, expenses and harvests
-              </summary>
+              <summary className="cursor-pointer text-accent">{copy("details")}</summary>
               <div className="mt-2 space-y-1 text-muted-foreground">
                 {crop.activities.map((activity, index) => (
                   <p key={`${activity.type}-${index}`}>
-                    {activity.type} · {new Date(activity.occurredAt).toLocaleDateString()} ·{" "}
+                    {activity.type} · {formatDate(activity.occurredAt, { dateStyle: "medium" })} ·{" "}
                     {activity.note ?? ""}
                   </p>
                 ))}
                 {crop.expenses.map((expense, index) => (
                   <p key={`${expense.category}-${index}`}>
                     {expense.category} · {expense.amount} {expense.currency} ·{" "}
-                    {new Date(expense.occurredAt).toLocaleDateString()}
+                    {formatDate(expense.occurredAt, { dateStyle: "medium" })}
                   </p>
                 ))}
                 {crop.harvests.map((harvest, index) => (
                   <p key={`${harvest.harvestedAt}-${index}`}>
-                    Harvest · {harvest.quantity} {harvest.unit} ·{" "}
-                    {new Date(harvest.harvestedAt).toLocaleDateString()}
+                    {copy("harvestLine")
+                      .replace("{quantity}", String(harvest.quantity))
+                      .replace("{unit}", harvest.unit)}{" "}
+                    · {formatDate(harvest.harvestedAt, { dateStyle: "medium" })}
                   </p>
                 ))}
               </div>
@@ -117,28 +128,26 @@ export default async function FarmManagementPage() {
           </article>
         ))}
         {data.crops.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            No crop cycles yet. Register a farm first.
-          </p>
+          <p className="text-sm text-muted-foreground">{copy("cropsEmpty")}</p>
         ) : null}
       </section>
 
       {crops.length > 0 ? (
         <>
           <section className="rounded-xl border border-border bg-surface p-6">
-            <h2 className="font-display text-lg font-medium">Record activity</h2>
+            <h2 className="font-display text-lg font-medium">{copy("activityTitle")}</h2>
             <div className="mt-4">
               <ActivityForm crops={crops} />
             </div>
           </section>
           <section className="rounded-xl border border-border bg-surface p-6">
-            <h2 className="font-display text-lg font-medium">Record expense</h2>
+            <h2 className="font-display text-lg font-medium">{copy("expenseTitle")}</h2>
             <div className="mt-4">
               <ExpenseForm crops={crops} />
             </div>
           </section>
           <section className="rounded-xl border border-border bg-surface p-6">
-            <h2 className="font-display text-lg font-medium">Record harvest</h2>
+            <h2 className="font-display text-lg font-medium">{copy("harvestTitle")}</h2>
             <div className="mt-4">
               <HarvestForm crops={crops} />
             </div>

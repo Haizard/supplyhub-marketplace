@@ -34,7 +34,7 @@ export default async function AgriculturalServicesPage() {
 
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The agriculture network is not enabled yet.
+          {t("agriculture.console.disabled")}
         </p>
       ) : null}
 

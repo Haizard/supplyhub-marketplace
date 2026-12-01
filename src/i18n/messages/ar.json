@@ -1766,7 +1766,8 @@
         "inputs": "المدخلات",
         "suppliers": "بوابة الموردين",
         "logistics": "الخدمات اللوجستية"
-      }
+      },
+      "disabled": "شبكة الزراعة غير مُفعّلة بعد."
     },
     "overview": {
       "eyebrow": "لوحة المزارع",
@@ -1913,6 +1914,102 @@
       "modules": {
         "title": "وحداتك",
         "body": "كل أدوات الزراعة، مجمعة حسب العمل."
+      }
+    },
+    "pages": {
+      "assistant": {
+        "title": "مساعد الزراعة",
+        "description": "إجابات استشارية مبنية على سجلات مزرعتك وتكاليف المحاصيل وأوزان الحصاد والعروض وأسعار المدخلات. الذكاء الاصطناعي اختياري، والإرشاد المبني على السجلات هو البديل.",
+        "askTitle": "اطرح سؤالًا",
+        "registerFirst": "سجّل ملف مزارع أولًا.",
+        "savedTitle": "الإجابات المحفوظة",
+        "savedEmpty": "لا توجد إجابات محفوظة بعد.",
+        "evidence": "الأدلة: {list}",
+        "evidenceNone": "لا يوجد"
+      },
+      "buyers": {
+        "title": "بوابة المشتري الزراعي",
+        "description": "انشر احتياجاتك بالجملة، وراجع عروض المزارعين، وادفع عبر مسار الدفع الموثّق المشترك.",
+        "newRequestTitle": "طلب جملة جديد",
+        "offersTitle": "عروض بانتظار قرارك",
+        "offersEmpty": "لا توجد عروض معلّقة.",
+        "contractsTitle": "العقود والدفع",
+        "contractsEmpty": "لا توجد عقود بعد.",
+        "contractOrder": "الطلب {number}",
+        "contractPayment": "الدفع {status}",
+        "stats": "الإعلانات المنشورة المتاحة: {listings}. طلبات المشترين المفتوحة: {requests}."
+      },
+      "contracts": {
+        "title": "اتفاقيات شراء الحصاد",
+        "description": "تُثبَّت الكمية والجودة والسعر والتسليم وشروط الفروق عند الإنشاء.",
+        "newTitle": "اتفاقية جديدة",
+        "listTitle": "اتفاقياتي",
+        "listEmpty": "لا توجد اتفاقيات بعد.",
+        "paymentLine": "الدفع {status}",
+        "paymentNotStarted": "لم يبدأ",
+        "delivered": "تم تسليم {quantity} {unit}"
+      },
+      "groups": {
+        "title": "مجموعات المزارعين",
+        "description": "تجمع التعاونيات المعروض وتتفاوض على أسعار الجملة وتتلقى اتفاقيات الحصاد.",
+        "membersTitle": "أعضاء المجموعة",
+        "myGroupsTitle": "مجموعاتي",
+        "membersOne": "عضو واحد",
+        "membersOther": "{count} أعضاء",
+        "coordinator": "المنسّق {name}",
+        "groupsEmpty": "لا توجد مجموعات بعد.",
+        "agreementsTitle": "اتفاقيات الحصاد",
+        "agreementsEmpty": "لا توجد اتفاقيات حصاد.",
+        "groupLabel": "المجموعة {name}",
+        "deliveredLine": "تم تسليم {quantity} {unit} · الفرق {variance} كغ"
+      },
+      "inputs": {
+        "title": "المدخلات الزراعية",
+        "description": "البذور والأسمدة والسماد العضوي والأعلاف والأدوات والري. تتطلب المدخلات المنظّمة رقم تسجيل ومورّدًا موثّقًا.",
+        "minimum": "الحد الأدنى {quantity} {unit}",
+        "seller": "البائع {name} ({status})",
+        "registered": "تسجيل {reference}",
+        "organic": "ادعاء عضوي (غير موثّق)",
+        "empty": "لا توجد مدخلات منشورة."
+      },
+      "logistics": {
+        "title": "اللوجستيات الزراعية",
+        "description": "جمع المحاصيل من المزارع والنقل بالجملة يستخدمان محرك التوصيل المشترك. تسجّل مراكز التجميع الوزن والتدريج والكميات المرفوضة، ويُتحقق من سعة التخزين قبل حجزه.",
+        "collectionTitle": "طلب جمع من المزرعة",
+        "deliveriesTitle": "عمليات التوصيل",
+        "deliveriesEmpty": "لا توجد عمليات توصيل زراعية بعد.",
+        "requestLine": "الطلب {status} · المهمة {job}",
+        "notAssigned": "غير مُسندة",
+        "driverLine": "السائق {name}",
+        "intakeTitle": "استلام في مركز التجميع",
+        "intakesTitle": "سجلات الاستلام",
+        "weighed": "الوزن {kg} كغ",
+        "rejected": "مرفوض {kg} كغ",
+        "intakesEmpty": "لا توجد سجلات استلام.",
+        "storageTitle": "التخزين",
+        "bookingsTitle": "حجوزات التخزين",
+        "bookingLine": "{facility} · {kg} كغ · {status}",
+        "bookingsEmpty": "لا توجد حجوزات تخزين."
+      },
+      "farmManagement": {
+        "title": "إدارة المزرعة",
+        "description": "دورات المحاصيل والأنشطة الزراعية والمصروفات ودفعات الحصاد. تُحسب التكلفة لكل كيلوغرام من المصروفات المسجلة وأوزان الحصاد المسجلة فقط — الحصاد المتوقع ليس إيرادًا.",
+        "crops": "المحاصيل: {count}",
+        "harvested": "المحصود: {count}",
+        "recordedCost": "التكلفة المسجلة: {amount}",
+        "harvestWeight": "وزن الحصاد: {kg} كغ",
+        "cropsTitle": "دورات المحاصيل",
+        "planted": "زُرع {date}",
+        "notRecorded": "غير مسجل",
+        "expected": "متوقع {date}",
+        "costLine": "التكلفة المسجلة {cost} · المحصود {kg} كغ · التكلفة/كغ {perKg}",
+        "notAvailable": "غير متاح",
+        "details": "الأنشطة والمصروفات والحصاد",
+        "harvestLine": "حصاد · {quantity} {unit}",
+        "cropsEmpty": "لا توجد دورات محاصيل بعد. سجّل مزرعة أولًا.",
+        "activityTitle": "تسجيل نشاط",
+        "expenseTitle": "تسجيل مصروف",
+        "harvestTitle": "تسجيل حصاد"
       }
     }
   },

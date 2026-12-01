@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { isFeatureEnabled } from "@/features/flags/service";
 import { listAgricultureAdvice } from "@/features/agriculture/assistant-queries";
 import { getFarmerSummary } from "@/features/agriculture/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireActor } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -15,37 +16,36 @@ export const metadata: Metadata = {
 
 export default async function AgricultureAssistantPage() {
   const actor = await requireActor("/agriculture/assistant");
-  const enabled = await isFeatureEnabled("phase11.agricultureNetwork");
-  const [farmer, advice] = await Promise.all([
+  const [{ t, formatDate }, enabled, farmer, advice] = await Promise.all([
+    getServerI18n(),
+    isFeatureEnabled("phase11.agricultureNetwork"),
     getFarmerSummary(actor.id),
     listAgricultureAdvice(actor.id),
   ]);
+  const copy = (key: string) => t(`agriculture.pages.assistant.${key}`);
 
   return (
     <div className="space-y-6">
-      <ConsolePageHeader
-        title="Agriculture assistant"
-        description="Advisory answers grounded in your farm records, crop costs, harvest weights, offers and input prices. AI is opt-in; deterministic record-based guidance is the fallback."
-      />
+      <ConsolePageHeader title={copy("title")} description={copy("description")} />
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The agriculture network is not enabled yet.
+          {t("agriculture.console.disabled")}
         </p>
       ) : null}
 
       {farmer ? (
         <section className="rounded-xl border border-border bg-surface p-6">
-          <h2 className="font-display text-lg font-medium">Ask a question</h2>
+          <h2 className="font-display text-lg font-medium">{copy("askTitle")}</h2>
           <div className="mt-4">
             <AgricultureAssistantForm />
           </div>
         </section>
       ) : (
-        <p className="text-sm text-muted-foreground">Register a farmer profile first.</p>
+        <p className="text-sm text-muted-foreground">{copy("registerFirst")}</p>
       )}
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-medium">Saved answers</h2>
+        <h2 className="font-display text-lg font-medium">{copy("savedTitle")}</h2>
         {advice.map((item) => (
           <article
             key={item.id}
@@ -55,7 +55,8 @@ export default async function AgricultureAssistantPage() {
               <div>
                 <p className="font-medium">{item.question}</p>
                 <p className="text-xs text-muted-foreground">
-                  {item.language.toUpperCase()} · {new Date(item.createdAt).toLocaleString()}
+                  {item.language.toUpperCase()} ·{" "}
+                  {formatDate(item.createdAt, { dateStyle: "medium", timeStyle: "short" })}
                 </p>
               </div>
               <Badge tone={item.source === "AI" ? "success" : "neutral"}>{item.source}</Badge>
@@ -68,7 +69,11 @@ export default async function AgricultureAssistantPage() {
                   {recommendation.confidence}%) {recommendation.advice}
                   <span className="text-muted-foreground">
                     {" "}
-                    · evidence: {recommendation.evidence.join(", ") || "none"}
+                    ·{" "}
+                    {copy("evidence").replace(
+                      "{list}",
+                      recommendation.evidence.join(", ") || copy("evidenceNone"),
+                    )}
                   </span>
                 </li>
               ))}
@@ -82,7 +87,7 @@ export default async function AgricultureAssistantPage() {
           </article>
         ))}
         {advice.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No saved answers yet.</p>
+          <p className="text-sm text-muted-foreground">{copy("savedEmpty")}</p>
         ) : null}
       </section>
     </div>

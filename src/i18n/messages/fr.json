@@ -1766,7 +1766,8 @@
         "inputs": "Intrants",
         "suppliers": "Portail fournisseurs",
         "logistics": "Logistique"
-      }
+      },
+      "disabled": "Le réseau agricole n'est pas encore activé."
     },
     "overview": {
       "eyebrow": "Console agriculteur",
@@ -1913,6 +1914,102 @@
       "modules": {
         "title": "Vos modules",
         "body": "Tous les outils agricoles, groupés par usage."
+      }
+    },
+    "pages": {
+      "assistant": {
+        "title": "Assistant agricole",
+        "description": "Des réponses fondées sur vos registres de ferme, coûts de culture, poids de récolte, offres et prix des intrants. L'IA est facultative ; les conseils issus des registres servent de repli.",
+        "askTitle": "Poser une question",
+        "registerFirst": "Enregistrez d'abord un profil d'agriculteur.",
+        "savedTitle": "Réponses enregistrées",
+        "savedEmpty": "Aucune réponse enregistrée pour l'instant.",
+        "evidence": "preuves : {list}",
+        "evidenceNone": "aucune"
+      },
+      "buyers": {
+        "title": "Portail acheteur agricole",
+        "description": "Publiez vos besoins en gros, examinez les offres des agriculteurs et payez via le flux de paiement vérifié partagé.",
+        "newRequestTitle": "Nouvelle demande en gros",
+        "offersTitle": "Offres en attente de votre décision",
+        "offersEmpty": "Aucune offre en attente.",
+        "contractsTitle": "Contrats et paiement",
+        "contractsEmpty": "Aucun contrat pour l'instant.",
+        "contractOrder": "commande {number}",
+        "contractPayment": "paiement {status}",
+        "stats": "Annonces publiées disponibles : {listings}. Demandes d'achat ouvertes : {requests}."
+      },
+      "contracts": {
+        "title": "Accords d'achat de récolte",
+        "description": "Quantité, qualité, prix, livraison et écarts convenus sont figés à la création.",
+        "newTitle": "Nouvel accord",
+        "listTitle": "Mes accords",
+        "listEmpty": "Aucun accord pour l'instant.",
+        "paymentLine": "Paiement {status}",
+        "paymentNotStarted": "non commencé",
+        "delivered": "livré {quantity} {unit}"
+      },
+      "groups": {
+        "title": "Groupes d'agriculteurs",
+        "description": "Les coopératives regroupent l'offre, négocient les prix de gros et reçoivent les accords de récolte.",
+        "membersTitle": "Membres du groupe",
+        "myGroupsTitle": "Mes groupes",
+        "membersOne": "1 membre",
+        "membersOther": "{count} membres",
+        "coordinator": "coordinateur {name}",
+        "groupsEmpty": "Aucun groupe pour l'instant.",
+        "agreementsTitle": "Accords de récolte",
+        "agreementsEmpty": "Aucun accord de récolte.",
+        "groupLabel": "groupe {name}",
+        "deliveredLine": "Livré {quantity} {unit} · écart {variance} kg"
+      },
+      "inputs": {
+        "title": "Intrants agricoles",
+        "description": "Semences, engrais, fumier et compost, aliments, outils et irrigation. Les intrants réglementés exigent une référence d'enregistrement et un fournisseur vérifié.",
+        "minimum": "minimum {quantity} {unit}",
+        "seller": "Vendeur {name} ({status})",
+        "registered": "réf. {reference}",
+        "organic": "mention bio (non vérifiée)",
+        "empty": "Aucun intrant publié."
+      },
+      "logistics": {
+        "title": "Logistique agricole",
+        "description": "L'enlèvement à la ferme et le transport en gros utilisent le moteur de livraison partagé. Les centres de collecte enregistrent le pesage, le classement et les quantités refusées ; la capacité de stockage est vérifiée avant réservation.",
+        "collectionTitle": "Demander un enlèvement",
+        "deliveriesTitle": "Livraisons",
+        "deliveriesEmpty": "Aucune livraison agricole pour l'instant.",
+        "requestLine": "Demande {status} · mission {job}",
+        "notAssigned": "non affectée",
+        "driverLine": "chauffeur {name}",
+        "intakeTitle": "Réception au centre de collecte",
+        "intakesTitle": "Registres de réception",
+        "weighed": "pesé {kg} kg",
+        "rejected": "refusé {kg} kg",
+        "intakesEmpty": "Aucun registre de réception.",
+        "storageTitle": "Stockage",
+        "bookingsTitle": "Réservations de stockage",
+        "bookingLine": "{facility} · {kg} kg · {status}",
+        "bookingsEmpty": "Aucune réservation de stockage."
+      },
+      "farmManagement": {
+        "title": "Gestion de la ferme",
+        "description": "Cycles de culture, activités, dépenses et lots de récolte. Le coût au kilo est calculé uniquement à partir des dépenses enregistrées et des poids récoltés — la récolte attendue n'est pas un revenu.",
+        "crops": "Cultures : {count}",
+        "harvested": "Récolté : {count}",
+        "recordedCost": "Coût enregistré : {amount}",
+        "harvestWeight": "Poids récolté : {kg} kg",
+        "cropsTitle": "Cycles de culture",
+        "planted": "Planté le {date}",
+        "notRecorded": "non renseigné",
+        "expected": "attendu le {date}",
+        "costLine": "Coût enregistré {cost} · récolté {kg} kg · coût/kg {perKg}",
+        "notAvailable": "non disponible",
+        "details": "Activités, dépenses et récoltes",
+        "harvestLine": "Récolte · {quantity} {unit}",
+        "cropsEmpty": "Aucun cycle de culture pour l'instant. Enregistrez d'abord une ferme.",
+        "activityTitle": "Enregistrer une activité",
+        "expenseTitle": "Enregistrer une dépense",
+        "harvestTitle": "Enregistrer une récolte"
       }
     }
   },

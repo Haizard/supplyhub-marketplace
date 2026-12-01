@@ -1766,7 +1766,8 @@
         "inputs": "农资",
         "suppliers": "供应商门户",
         "logistics": "物流"
-      }
+      },
+      "disabled": "农业网络尚未启用。"
     },
     "overview": {
       "eyebrow": "农户控制台",
@@ -1913,6 +1914,102 @@
       "modules": {
         "title": "你的模块",
         "body": "所有农业工具，按用途分组。"
+      }
+    },
+    "pages": {
+      "assistant": {
+        "title": "农业助手",
+        "description": "基于你的农场记录、作物成本、收获重量、报价和投入品价格给出建议。AI 为可选项，基于记录的确定性建议是后备方案。",
+        "askTitle": "提问",
+        "registerFirst": "请先注册农户档案。",
+        "savedTitle": "已保存的回答",
+        "savedEmpty": "还没有保存的回答。",
+        "evidence": "依据：{list}",
+        "evidenceNone": "无"
+      },
+      "buyers": {
+        "title": "农产品采购门户",
+        "description": "发布批量需求，查看农户报价，并通过共享的已验证付款流程付款。",
+        "newRequestTitle": "新的批量需求",
+        "offersTitle": "等待你决定的报价",
+        "offersEmpty": "没有待处理的报价。",
+        "contractsTitle": "合同与付款",
+        "contractsEmpty": "还没有合同。",
+        "contractOrder": "订单 {number}",
+        "contractPayment": "付款 {status}",
+        "stats": "已发布的供应信息：{listings} 条。开放的采购需求：{requests} 条。"
+      },
+      "contracts": {
+        "title": "收获采购协议",
+        "description": "约定的数量、质量、价格、交付和差异条款在创建时冻结。",
+        "newTitle": "新建协议",
+        "listTitle": "我的协议",
+        "listEmpty": "还没有协议。",
+        "paymentLine": "付款 {status}",
+        "paymentNotStarted": "尚未开始",
+        "delivered": "已交付 {quantity} {unit}"
+      },
+      "groups": {
+        "title": "农户小组",
+        "description": "合作社汇集供应、协商批量价格并接收收获协议。",
+        "membersTitle": "小组成员",
+        "myGroupsTitle": "我的小组",
+        "membersOne": "1 名成员",
+        "membersOther": "{count} 名成员",
+        "coordinator": "协调员 {name}",
+        "groupsEmpty": "还没有小组。",
+        "agreementsTitle": "收获协议",
+        "agreementsEmpty": "没有收获协议。",
+        "groupLabel": "小组 {name}",
+        "deliveredLine": "已交付 {quantity} {unit} · 差异 {variance} 公斤"
+      },
+      "inputs": {
+        "title": "农业投入品",
+        "description": "种子、化肥、粪肥与堆肥、饲料、工具和灌溉。受监管的投入品需要登记编号和已验证的供应商。",
+        "minimum": "最小起订量 {quantity} {unit}",
+        "seller": "卖家 {name}（{status}）",
+        "registered": "登记号 {reference}",
+        "organic": "有机声明（未验证）",
+        "empty": "没有已发布的投入品。"
+      },
+      "logistics": {
+        "title": "农业物流",
+        "description": "农场提货和批量运输使用共享的配送引擎。收储中心记录称重、分级和拒收数量，仓储容量在占用前先核查。",
+        "collectionTitle": "申请农场提货",
+        "deliveriesTitle": "运输记录",
+        "deliveriesEmpty": "还没有农业运输。",
+        "requestLine": "申请 {status} · 任务 {job}",
+        "notAssigned": "未分配",
+        "driverLine": "司机 {name}",
+        "intakeTitle": "收储中心收货",
+        "intakesTitle": "收货记录",
+        "weighed": "称重 {kg} 公斤",
+        "rejected": "拒收 {kg} 公斤",
+        "intakesEmpty": "没有收货记录。",
+        "storageTitle": "仓储",
+        "bookingsTitle": "仓储预约",
+        "bookingLine": "{facility} · {kg} 公斤 · {status}",
+        "bookingsEmpty": "没有仓储预约。"
+      },
+      "farmManagement": {
+        "title": "农场管理",
+        "description": "作物周期、农事活动、支出和收获批次。每公斤成本仅按记录的支出和记录的收获重量计算——预期收获不算收入。",
+        "crops": "作物：{count}",
+        "harvested": "已收获：{count}",
+        "recordedCost": "已记录成本：{amount}",
+        "harvestWeight": "收获重量：{kg} 公斤",
+        "cropsTitle": "作物周期",
+        "planted": "种植于 {date}",
+        "notRecorded": "未记录",
+        "expected": "预计 {date}",
+        "costLine": "已记录成本 {cost} · 已收获 {kg} 公斤 · 每公斤成本 {perKg}",
+        "notAvailable": "暂无",
+        "details": "活动、支出与收获",
+        "harvestLine": "收获 · {quantity} {unit}",
+        "cropsEmpty": "还没有作物周期。请先注册农场。",
+        "activityTitle": "记录活动",
+        "expenseTitle": "记录支出",
+        "harvestTitle": "记录收获"
       }
     }
   },

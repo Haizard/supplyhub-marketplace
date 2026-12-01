@@ -1766,7 +1766,8 @@
         "inputs": "Inputs",
         "suppliers": "Supplier portal",
         "logistics": "Logistics"
-      }
+      },
+      "disabled": "The agriculture network is not enabled yet."
     },
     "overview": {
       "eyebrow": "Farmer console",
@@ -1913,6 +1914,102 @@
       "modules": {
         "title": "Your modules",
         "body": "Every agriculture tool, grouped by the job it serves."
+      }
+    },
+    "pages": {
+      "assistant": {
+        "title": "Agriculture assistant",
+        "description": "Advisory answers grounded in your farm records, crop costs, harvest weights, offers and input prices. AI is opt-in; deterministic record-based guidance is the fallback.",
+        "askTitle": "Ask a question",
+        "registerFirst": "Register a farmer profile first.",
+        "savedTitle": "Saved answers",
+        "savedEmpty": "No saved answers yet.",
+        "evidence": "evidence: {list}",
+        "evidenceNone": "none"
+      },
+      "buyers": {
+        "title": "Agricultural buyer portal",
+        "description": "Publish bulk requirements, review farmer offers and pay through the shared verified payment flow.",
+        "newRequestTitle": "New bulk request",
+        "offersTitle": "Offers awaiting your decision",
+        "offersEmpty": "No pending offers.",
+        "contractsTitle": "Contracts and payment",
+        "contractsEmpty": "No contracts yet.",
+        "contractOrder": "order {number}",
+        "contractPayment": "payment {status}",
+        "stats": "Published listings available: {listings}. Open buyer requests: {requests}."
+      },
+      "contracts": {
+        "title": "Harvest purchase agreements",
+        "description": "Agreed quantity, quality, pricing, delivery and variance terms are frozen at creation.",
+        "newTitle": "New agreement",
+        "listTitle": "My agreements",
+        "listEmpty": "No agreements yet.",
+        "paymentLine": "Payment {status}",
+        "paymentNotStarted": "not started",
+        "delivered": "delivered {quantity} {unit}"
+      },
+      "groups": {
+        "title": "Farmer groups",
+        "description": "Cooperatives aggregate supply, negotiate bulk prices and receive harvest agreements.",
+        "membersTitle": "Group members",
+        "myGroupsTitle": "My groups",
+        "membersOne": "1 member",
+        "membersOther": "{count} members",
+        "coordinator": "coordinator {name}",
+        "groupsEmpty": "No groups yet.",
+        "agreementsTitle": "Harvest agreements",
+        "agreementsEmpty": "No harvest agreements.",
+        "groupLabel": "group {name}",
+        "deliveredLine": "Delivered {quantity} {unit} · variance {variance} kg"
+      },
+      "inputs": {
+        "title": "Agricultural inputs",
+        "description": "Seeds, fertilizer, manure and compost, feeds, tools and irrigation. Regulated inputs require a registration reference and a verified supplier.",
+        "minimum": "minimum {quantity} {unit}",
+        "seller": "Seller {name} ({status})",
+        "registered": "reg {reference}",
+        "organic": "organic claim (unverified)",
+        "empty": "No inputs published."
+      },
+      "logistics": {
+        "title": "Agricultural logistics",
+        "description": "Farm pickup and bulk haulage use the shared delivery engine. Collection centres record weighing, grading and rejected quantities; storage capacity is checked before it is held.",
+        "collectionTitle": "Request farm collection",
+        "deliveriesTitle": "Deliveries",
+        "deliveriesEmpty": "No agricultural deliveries yet.",
+        "requestLine": "Request {status} · job {job}",
+        "notAssigned": "not assigned",
+        "driverLine": "driver {name}",
+        "intakeTitle": "Collection centre intake",
+        "intakesTitle": "Intake records",
+        "weighed": "weighed {kg} kg",
+        "rejected": "rejected {kg} kg",
+        "intakesEmpty": "No intake records.",
+        "storageTitle": "Storage",
+        "bookingsTitle": "Storage bookings",
+        "bookingLine": "{facility} · {kg} kg · {status}",
+        "bookingsEmpty": "No storage bookings."
+      },
+      "farmManagement": {
+        "title": "Farm management",
+        "description": "Crop cycles, farming activities, expenses and harvest batches. Cost per kilogram is computed from recorded expenses and recorded harvest weights only — expected harvest is not income.",
+        "crops": "Crops: {count}",
+        "harvested": "Harvested: {count}",
+        "recordedCost": "Recorded cost: {amount}",
+        "harvestWeight": "Harvest weight: {kg} kg",
+        "cropsTitle": "Crop cycles",
+        "planted": "Planted {date}",
+        "notRecorded": "not recorded",
+        "expected": "expected {date}",
+        "costLine": "Recorded cost {cost} · harvested {kg} kg · cost/kg {perKg}",
+        "notAvailable": "not available",
+        "details": "Activities, expenses and harvests",
+        "harvestLine": "Harvest · {quantity} {unit}",
+        "cropsEmpty": "No crop cycles yet. Register a farm first.",
+        "activityTitle": "Record activity",
+        "expenseTitle": "Record expense",
+        "harvestTitle": "Record harvest"
       }
     }
   },
