@@ -3,15 +3,16 @@ import { Banknote, Wallet } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { PayoutStatusBadge } from "@/components/payments/payment-status-badge";
 import { PayoutActions } from "@/components/payments/payout-actions";
 import { PayoutCreateForm } from "@/components/payments/payout-create-form";
-import { PayoutStatusBadge } from "@/components/payments/payment-status-badge";
 import { PageShell } from "@/components/storefront/page-shell";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Notice } from "@/components/ui/notice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatMoney } from "@/features/catalog/money";
 import { listPayoutOverview } from "@/features/payments/queries";
+import { getServerI18n } from "@/i18n/server";
 import { formatDate, formatDateTime } from "@/lib/utils/format-date";
 import { requireAdmin } from "@/server/auth/guards";
 
@@ -34,8 +35,11 @@ export default function AdminPayoutsPage() {
 }
 
 async function AdminPayoutsContent() {
-  const admin = await requireAdmin();
-  const overview = await listPayoutOverview();
+  const [admin, overview, { t }] = await Promise.all([
+    requireAdmin(),
+    listPayoutOverview(),
+    getServerI18n(),
+  ]);
   const currency = overview.payouts[0]?.currency ?? "TZS";
   const now = new Date();
   const periodStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
@@ -44,41 +48,45 @@ async function AdminPayoutsContent() {
     <PageShell className="pt-10 sm:pt-14">
       <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow text-muted-foreground">Administration</p>
+          <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] text-balance sm:text-5xl">
-            Studio payouts.
+            {t("admin.studioPayouts")}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Vendor earnings come from the commission ledger, never from order totals typed by hand.
-            Recording a payout reserves that balance until the transfer is marked paid and
-            reconciled.
+            {t("admin.payoutsIntro")}
           </p>
           <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            Signed in as {admin.name}
+            {t("admin.signedInAs", { name: admin.name })}
           </p>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-8 gap-y-4 text-sm sm:grid-cols-4 lg:grid-cols-2 lg:gap-x-10 xl:grid-cols-4">
           <div>
-            <dt className="eyebrow text-muted-foreground">Earned</dt>
+            <dt className="eyebrow text-muted-foreground">{t("admin.pages.payoutsPage.earned")}</dt>
             <dd className="mt-1 font-display text-2xl font-medium tabular-nums">
               {formatMoney(overview.totals.vendorEarningsCents, currency)}
             </dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Reserved</dt>
+            <dt className="eyebrow text-muted-foreground">
+              {t("admin.pages.payoutsPage.reserved")}
+            </dt>
             <dd className="mt-1 font-display text-2xl font-medium tabular-nums">
               {formatMoney(overview.totals.reservedCents, currency)}
             </dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Paid out</dt>
+            <dt className="eyebrow text-muted-foreground">
+              {t("admin.pages.payoutsPage.paidOut")}
+            </dt>
             <dd className="mt-1 font-display text-2xl font-medium tabular-nums">
               {formatMoney(overview.totals.paidOutCents, currency)}
             </dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Available</dt>
+            <dt className="eyebrow text-muted-foreground">
+              {t("admin.pages.payoutsPage.available")}
+            </dt>
             <dd className="mt-1 font-display text-2xl font-medium tabular-nums">
               {formatMoney(overview.totals.availableCents, currency)}
             </dd>
@@ -87,20 +95,19 @@ async function AdminPayoutsContent() {
       </div>
 
       <Notice tone="info" className="mt-8">
-        Payouts are recorded manually in this phase. LynxPay does not expose a payout API for this
-        account, so transfers are made outside the platform and reconciled here.
+        {t("admin.pages.payoutsPage.manualNotice")}
       </Notice>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <section aria-labelledby="vendor-balances">
           <h2 id="vendor-balances" className="font-display text-2xl font-medium tracking-[-0.02em]">
-            Studio balances
+            {t("admin.pages.payoutsPage.balancesTitle")}
           </h2>
           {overview.vendors.length === 0 ? (
             <EmptyState
               icon={<Wallet className="size-5" aria-hidden="true" />}
-              title="No approved studios yet."
-              description="Approve a studio application before payouts can be recorded."
+              title={t("admin.pages.payoutsPage.emptyStudiosTitle")}
+              description={t("admin.pages.payoutsPage.emptyStudiosBody")}
               className="mt-4"
             />
           ) : (
@@ -109,19 +116,19 @@ async function AdminPayoutsContent() {
                 <thead>
                   <tr className="border-b border-border text-xs text-muted-foreground">
                     <th scope="col" className="px-5 py-3 font-medium">
-                      Studio
+                      {t("admin.pages.payoutsPage.colStudio")}
                     </th>
                     <th scope="col" className="px-5 py-3 text-right font-medium">
-                      Earned
+                      {t("admin.pages.payoutsPage.earned")}
                     </th>
                     <th scope="col" className="px-5 py-3 text-right font-medium">
-                      Reserved
+                      {t("admin.pages.payoutsPage.reserved")}
                     </th>
                     <th scope="col" className="px-5 py-3 text-right font-medium">
-                      Paid out
+                      {t("admin.pages.payoutsPage.paidOut")}
                     </th>
                     <th scope="col" className="px-5 py-3 text-right font-medium">
-                      Available
+                      {t("admin.pages.payoutsPage.available")}
                     </th>
                   </tr>
                 </thead>
@@ -170,14 +177,14 @@ async function AdminPayoutsContent() {
 
       <section aria-labelledby="payout-history" className="mt-10">
         <h2 id="payout-history" className="font-display text-2xl font-medium tracking-[-0.02em]">
-          Payout records
+          {t("admin.pages.payoutsPage.recordsTitle")}
         </h2>
 
         {overview.payouts.length === 0 ? (
           <EmptyState
             icon={<Banknote className="size-5" aria-hidden="true" />}
-            title="No payouts recorded."
-            description="Record a payout to reserve a studio balance and start the manual reconciliation trail."
+            title={t("admin.pages.payoutsPage.emptyPayoutsTitle")}
+            description={t("admin.pages.payoutsPage.emptyPayoutsBody")}
             className="mt-4"
           />
         ) : (
@@ -204,24 +211,32 @@ async function AdminPayoutsContent() {
 
                   <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-4 text-sm">
                     <div>
-                      <dt className="inline text-muted-foreground">Period </dt>
+                      <dt className="inline text-muted-foreground">
+                        {t("admin.pages.payoutsPage.period")}{" "}
+                      </dt>
                       <dd className="inline font-medium">
                         {formatDate(payout.periodStart)} – {formatDate(payout.periodEnd)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="inline text-muted-foreground">Recorded </dt>
+                      <dt className="inline text-muted-foreground">
+                        {t("admin.pages.payoutsPage.recorded")}{" "}
+                      </dt>
                       <dd className="inline font-medium">{formatDate(payout.createdAt)}</dd>
                     </div>
                     {payout.paidAt ? (
                       <div>
-                        <dt className="inline text-muted-foreground">Paid </dt>
+                        <dt className="inline text-muted-foreground">
+                          {t("admin.pages.payoutsPage.paid")}{" "}
+                        </dt>
                         <dd className="inline font-medium">{formatDateTime(payout.paidAt)}</dd>
                       </div>
                     ) : null}
                     {payout.reconciledAt ? (
                       <div>
-                        <dt className="inline text-muted-foreground">Reconciled </dt>
+                        <dt className="inline text-muted-foreground">
+                          {t("admin.pages.payoutsPage.reconciledAt")}{" "}
+                        </dt>
                         <dd className="inline font-medium">
                           {formatDateTime(payout.reconciledAt)}
                         </dd>
@@ -247,7 +262,7 @@ async function AdminPayoutsContent() {
 function AdminPayoutsSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading studio payouts">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="mt-4 h-12 w-72 max-w-full" />
@@ -258,7 +273,6 @@ function AdminPayoutsSkeleton() {
           <Skeleton className="h-96 rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

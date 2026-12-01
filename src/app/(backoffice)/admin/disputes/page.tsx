@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { listAllDisputes } from "@/features/disputes/queries";
-import { DISPUTE_STATUS_LABELS } from "@/features/disputes/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -17,27 +17,37 @@ export const metadata: Metadata = {
 
 export default function AdminDisputesPage() {
   return (
-    <Suspense fallback={<Skeleton className="m-8 h-80" />}>
+    <Suspense
+      fallback={
+        <PageShell className="py-8" role="status" aria-busy="true">
+          <Skeleton className="h-80" />
+        </PageShell>
+      }
+    >
       <AdminDisputesContent />
     </Suspense>
   );
 }
 
 async function AdminDisputesContent() {
-  await requireAdmin();
-  const disputes = await listAllDisputes();
+  const [, disputes, { t }] = await Promise.all([
+    requireAdmin(),
+    listAllDisputes(),
+    getServerI18n(),
+  ]);
 
   return (
     <PageShell className="space-y-6 py-8">
       <header>
-        <h1 className="font-display text-3xl tracking-tight">Dispute centre</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Triage buyer disputes and record decisions.
-        </p>
+        <h1 className="font-display text-3xl tracking-tight">{t("admin.pages.disputes.title")}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t("admin.pages.disputes.intro")}</p>
       </header>
 
       {disputes.length === 0 ? (
-        <EmptyState title="No disputes" description="Buyer disputes will appear here." />
+        <EmptyState
+          title={t("admin.pages.disputes.emptyTitle")}
+          description={t("admin.pages.disputes.emptyBody")}
+        />
       ) : (
         <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
           {disputes.map((dispute) => (
@@ -51,11 +61,12 @@ async function AdminDisputesContent() {
                 </Link>
                 <p className="text-sm">{dispute.reason}</p>
                 <p className="text-xs text-muted-foreground">
-                  {dispute.buyerName} · {dispute.vendorName} · Order {dispute.orderNumber}
+                  {dispute.buyerName} · {dispute.vendorName} ·{" "}
+                  {t("admin.pages.disputes.orderRef", { number: dispute.orderNumber })}
                 </p>
               </div>
               <Badge tone={dispute.status === "RESOLVED" ? "success" : "neutral"}>
-                {DISPUTE_STATUS_LABELS[dispute.status]}
+                {t(`admin.pages.disputes.status.${dispute.status.toLowerCase()}`)}
               </Badge>
             </li>
           ))}

@@ -3,21 +3,22 @@ import { Store } from "lucide-react";
 import { Suspense } from "react";
 
 import { PageShell } from "@/components/storefront/page-shell";
-import { PagedNav } from "@/components/ui/paged-nav";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { PagedNav } from "@/components/ui/paged-nav";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { VendorReviewActions } from "@/components/vendors/vendor-review-actions";
 import { VendorAppealReviewActions } from "@/components/vendors/vendor-appeal-review-actions";
+import { VendorReviewActions } from "@/components/vendors/vendor-review-actions";
 import { VendorStatusBadge } from "@/components/vendors/vendor-status-badge";
+import { parseEnumParam, parseSearchTerm, searchParamValue } from "@/features/admin/filters";
 import { listVendorApplications } from "@/features/vendors/queries";
 import type { VendorStatus } from "@/generated/prisma/enums";
-import { parseEnumParam, parseSearchTerm, searchParamValue } from "@/features/admin/filters";
-import { pageCount, parsePage } from "@/lib/utils/pagination";
+import { getServerI18n } from "@/i18n/server";
 import { formatDate } from "@/lib/utils/format-date";
+import { pageCount, parsePage } from "@/lib/utils/pagination";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -46,8 +47,7 @@ async function AdminVendorsContent({
 }: {
   searchParams: PageProps<"/admin/vendors">["searchParams"];
 }) {
-  const admin = await requireAdmin();
-  const params = await searchParams;
+  const [admin, params, { t }] = await Promise.all([requireAdmin(), searchParams, getServerI18n()]);
   const status = parseEnumParam(params.status, statuses);
   const search = parseSearchTerm(params.q);
   const page = parsePage(searchParamValue(params.page));
@@ -65,34 +65,33 @@ async function AdminVendorsContent({
     <PageShell className="pt-10 sm:pt-14">
       <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow text-muted-foreground">Administration</p>
+          <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] text-balance sm:text-5xl">
-            Vendor applications.
+            {t("admin.vendorsTitle")}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Review studio applications and open workspaces. Approving an application grants the
-            owner the vendor role; every decision is recorded in the audit log.
+            {t("admin.vendorsIntro")}
           </p>
           <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            Signed in as {admin.name}
+            {t("admin.signedInAs", { name: admin.name })}
           </p>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:grid-cols-4 lg:gap-x-10">
           <div>
-            <dt className="eyebrow text-muted-foreground">Pending</dt>
+            <dt className="eyebrow text-muted-foreground">{t("admin.pending")}</dt>
             <dd className="mt-1 font-display text-2xl font-medium">{counts.PENDING}</dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Approved</dt>
+            <dt className="eyebrow text-muted-foreground">{t("admin.pages.vendors.approved")}</dt>
             <dd className="mt-1 font-display text-2xl font-medium">{counts.APPROVED}</dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Rejected</dt>
+            <dt className="eyebrow text-muted-foreground">{t("admin.rejected")}</dt>
             <dd className="mt-1 font-display text-2xl font-medium">{counts.REJECTED}</dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Suspended</dt>
+            <dt className="eyebrow text-muted-foreground">{t("admin.suspended")}</dt>
             <dd className="mt-1 font-display text-2xl font-medium">{counts.SUSPENDED}</dd>
           </div>
         </dl>
@@ -100,12 +99,12 @@ async function AdminVendorsContent({
 
       {reviewed === "approved" ? (
         <Notice tone="success" className="mt-8">
-          Studio approved. The owner now has the vendor role and an open workspace.
+          {t("admin.pages.vendors.approvedNotice")}
         </Notice>
       ) : null}
       {reviewed === "rejected" ? (
         <Notice tone="warning" className="mt-8">
-          Application rejected. The owner can see your note in their studio workspace.
+          {t("admin.pages.vendors.rejectedNotice")}
         </Notice>
       ) : null}
 
@@ -114,13 +113,13 @@ async function AdminVendorsContent({
         className="mt-8 grid gap-3 rounded-xl border border-border bg-surface p-4 md:grid-cols-[minmax(0,1fr)_14rem_auto] md:items-end"
       >
         <label className="grid gap-2 text-sm">
-          Studio, owner, or email
+          {t("admin.pages.vendors.searchLabel")}
           <Input name="q" defaultValue={search} maxLength={80} />
         </label>
         <label className="grid gap-2 text-sm">
-          Application status
+          {t("admin.pages.vendors.statusLabel")}
           <Select name="status" defaultValue={status ?? ""}>
-            <option value="">All statuses</option>
+            <option value="">{t("admin.pages.vendors.allStatuses")}</option>
             {statuses.map((value) => (
               <option key={value} value={value}>
                 {value}
@@ -129,24 +128,24 @@ async function AdminVendorsContent({
           </Select>
         </label>
         <Button type="submit" size="sm">
-          Filter
+          {t("admin.pages.common.filter")}
         </Button>
       </form>
       <p className="mt-4 text-xs text-muted-foreground">
-        {total.toLocaleString()} matching studios. Status totals above include all applications.
+        {t("admin.pages.vendors.matching", { count: total.toLocaleString() })}
       </p>
 
       {applications.length === 0 ? (
         <EmptyState
           icon={<Store className="size-5" aria-hidden="true" />}
-          title="No studio applications yet."
-          description="When a customer applies for a vendor workspace, the application appears here for review."
+          title={t("admin.pages.vendors.emptyTitle")}
+          description={t("admin.pages.vendors.emptyBody")}
           className="mt-8"
         />
       ) : (
         <div className="mt-8 space-y-5">
           {pendingCount === 0 ? (
-            <p className="text-xs text-muted-foreground">No applications are waiting for review.</p>
+            <p className="text-xs text-muted-foreground">{t("admin.pages.vendors.noneWaiting")}</p>
           ) : null}
 
           <ul className="space-y-5">
@@ -166,23 +165,29 @@ async function AdminVendorsContent({
                       </p>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Applied {formatDate(application.createdAt)}
+                      {t("admin.pages.vendors.applied", {
+                        date: formatDate(application.createdAt),
+                      })}
                     </p>
                   </div>
 
                   <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 border-t border-border pt-4 text-sm">
                     <div>
-                      <dt className="inline text-muted-foreground">Owner </dt>
+                      <dt className="inline text-muted-foreground">
+                        {t("admin.pages.vendors.owner")}{" "}
+                      </dt>
                       <dd className="inline font-medium">{application.owner.name}</dd>
                     </div>
                     <div>
-                      <dt className="inline text-muted-foreground">Email </dt>
+                      <dt className="inline text-muted-foreground">
+                        {t("admin.pages.vendors.email")}{" "}
+                      </dt>
                       <dd className="inline font-medium break-all">{application.owner.email}</dd>
                     </div>
                   </dl>
 
                   <p className="mt-4 max-w-3xl text-sm leading-6 whitespace-pre-line">
-                    {application.description || "No description provided."}
+                    {application.description || t("admin.pages.vendors.noDescription")}
                   </p>
 
                   {application.status === "PENDING" ? (
@@ -191,24 +196,32 @@ async function AdminVendorsContent({
                     <div className="mt-5 border-t border-border pt-4 text-sm">
                       <p className="text-muted-foreground">
                         {application.reviewedAt
-                          ? `Reviewed ${formatDate(application.reviewedAt)}`
-                          : "Reviewed"}
+                          ? t("admin.pages.vendors.reviewed", {
+                              date: formatDate(application.reviewedAt),
+                            })
+                          : t("admin.pages.vendors.reviewedNoDate")}
                       </p>
                       {application.reviewNote ? (
                         <p className="mt-2 max-w-3xl leading-6">
-                          <span className="text-muted-foreground">Note: </span>
+                          <span className="text-muted-foreground">
+                            {t("admin.pages.vendors.note")}{" "}
+                          </span>
                           {application.reviewNote}
                         </p>
                       ) : null}
                       {application.appealedAt && application.appealReason ? (
                         <section className="mt-4 rounded-lg bg-surface-muted p-4">
-                          <p className="eyebrow text-muted-foreground">Applicant appeal</p>
+                          <p className="eyebrow text-muted-foreground">
+                            {t("admin.pages.vendors.appeal")}
+                          </p>
                           <p className="mt-2 leading-6 whitespace-pre-line">
                             {application.appealReason}
                           </p>
                           {application.appealReviewedAt ? (
                             <p className="mt-3 text-xs text-muted-foreground">
-                              Appeal reviewed {formatDate(application.appealReviewedAt)}
+                              {t("admin.pages.vendors.appealReviewed", {
+                                date: formatDate(application.appealReviewedAt),
+                              })}
                               {application.appealReviewNote
                                 ? ` · ${application.appealReviewNote}`
                                 : ""}
@@ -239,7 +252,7 @@ async function AdminVendorsContent({
 function AdminSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading vendor applications">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="mt-4 h-12 w-80 max-w-full" />
@@ -250,7 +263,6 @@ function AdminSkeleton() {
           <Skeleton className="h-64 w-full rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

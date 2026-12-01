@@ -6,19 +6,20 @@ import { Suspense } from "react";
 
 import { ProductControls } from "@/components/admin/product-controls";
 import { PageShell } from "@/components/storefront/page-shell";
-import { PagedNav } from "@/components/ui/paged-nav";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { Notice } from "@/components/ui/notice";
+import { PagedNav } from "@/components/ui/paged-nav";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductStatusBadge } from "@/components/vendor/product-status-badge";
+import { paginationHref, parseSearchTerm } from "@/features/admin/filters";
 import { getAdminProductCounts, listAdminProducts } from "@/features/catalog/admin-queries";
 import { formatMoney } from "@/features/catalog/money";
 import type { ProductStatus } from "@/generated/prisma/enums";
+import { getServerI18n } from "@/i18n/server";
 import { formatDate } from "@/lib/utils/format-date";
 import { pageCount, parsePage } from "@/lib/utils/pagination";
-import { paginationHref, parseSearchTerm } from "@/features/admin/filters";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -27,20 +28,22 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const statuses: Array<{ value: ProductStatus; label: string }> = [
-  { value: "PENDING_REVIEW", label: "In review" },
-  { value: "PUBLISHED", label: "Published" },
-  { value: "DRAFT", label: "Drafts" },
-  { value: "REJECTED", label: "Returned" },
-  { value: "ARCHIVED", label: "Archived" },
-];
+const statuses: ProductStatus[] = ["PENDING_REVIEW", "PUBLISHED", "DRAFT", "REJECTED", "ARCHIVED"];
+
+const statusLabelKeys: Record<ProductStatus, string> = {
+  PENDING_REVIEW: "admin.pages.products.counterReview",
+  PUBLISHED: "admin.pages.products.counterPublished",
+  DRAFT: "admin.pages.products.counterDrafts",
+  REJECTED: "admin.pages.products.counterReturned",
+  ARCHIVED: "admin.pages.products.counterArchived",
+};
 
 function searchParamValue(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
 function parseStatus(value: string | undefined): ProductStatus | undefined {
-  return statuses.some((entry) => entry.value === value) ? (value as ProductStatus) : undefined;
+  return statuses.includes(value as ProductStatus) ? (value as ProductStatus) : undefined;
 }
 
 export default function AdminProductsPage({ searchParams }: PageProps<"/admin/products">) {
@@ -56,15 +59,14 @@ async function AdminProductsContent({
 }: {
   searchParams: PageProps<"/admin/products">["searchParams"];
 }) {
-  const [admin, query] = await Promise.all([requireAdmin(), searchParams]);
+  const [admin, query, { t }] = await Promise.all([requireAdmin(), searchParams, getServerI18n()]);
   const status = parseStatus(searchParamValue(query.status));
   const search = parseSearchTerm(query.q);
   const page = parsePage(searchParamValue(query.page));
-  const [productResult, counts] = await Promise.all([
+  const [{ products, total, page: currentPage }, counts] = await Promise.all([
     listAdminProducts({ status, search, page }),
     getAdminProductCounts(),
   ]);
-  const { products, total, page: currentPage } = productResult;
   const reviewed = searchParamValue(query.reviewed);
   const featuredUpdated = searchParamValue(query.featured) === "1";
 
@@ -72,79 +74,61 @@ async function AdminProductsContent({
     <PageShell className="pt-10 sm:pt-14">
       <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow text-muted-foreground">Administration</p>
+          <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] text-balance sm:text-5xl">
-            Catalog moderation.
+            {t("admin.catalogModeration")}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Publish objects submitted by studios, return them with a note, or curate what appears in
-            the featured edit. Every decision is recorded in the audit log.
+            {t("admin.productsIntro")}
           </p>
           <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            Signed in as {admin.name}
+            {t("admin.signedInAs", { name: admin.name })}
           </p>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
-          <div>
-            <dt className="eyebrow text-muted-foreground">Review</dt>
-            <dd className="mt-1 font-display text-2xl font-medium">{counts.PENDING_REVIEW}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow text-muted-foreground">Published</dt>
-            <dd className="mt-1 font-display text-2xl font-medium">{counts.PUBLISHED}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow text-muted-foreground">Drafts</dt>
-            <dd className="mt-1 font-display text-2xl font-medium">{counts.DRAFT}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow text-muted-foreground">Returned</dt>
-            <dd className="mt-1 font-display text-2xl font-medium">{counts.REJECTED}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow text-muted-foreground">Archived</dt>
-            <dd className="mt-1 font-display text-2xl font-medium">{counts.ARCHIVED}</dd>
-          </div>
+          {statuses.map((value) => (
+            <div key={value}>
+              <dt className="eyebrow text-muted-foreground">{t(statusLabelKeys[value])}</dt>
+              <dd className="mt-1 font-display text-2xl font-medium">{counts[value]}</dd>
+            </div>
+          ))}
         </dl>
       </div>
 
       {reviewed === "published" ? (
         <Notice tone="success" className="mt-8">
-          Object published. It is visible on the storefront now.
+          {t("admin.pages.products.publishedNotice")}
         </Notice>
       ) : null}
       {reviewed === "rejected" ? (
         <Notice tone="warning" className="mt-8">
-          Object returned to the studio with your note.
+          {t("admin.pages.products.returnedNotice")}
         </Notice>
       ) : null}
       {featuredUpdated ? (
         <Notice tone="success" className="mt-8">
-          Featured selection updated.
+          {t("admin.pages.products.featuredNotice")}
         </Notice>
       ) : null}
 
-      <nav aria-label="Filter by status" className="mt-8 flex flex-wrap items-center gap-2">
+      <nav
+        aria-label={t("admin.pages.products.filterByStatus")}
+        className="mt-8 flex flex-wrap items-center gap-2"
+      >
         <FilterLink
           href={paginationHref("/admin/products", { q: search }, 1)}
           active={status === undefined}
-          label="All"
-          count={
-            counts.PENDING_REVIEW +
-            counts.PUBLISHED +
-            counts.DRAFT +
-            counts.REJECTED +
-            counts.ARCHIVED
-          }
+          label={t("admin.pages.products.all")}
+          count={statuses.reduce((sum, value) => sum + counts[value], 0)}
         />
         {statuses.map((entry) => (
           <FilterLink
-            key={entry.value}
-            href={paginationHref("/admin/products", { status: entry.value, q: search }, 1)}
-            active={status === entry.value}
-            label={entry.label}
-            count={counts[entry.value]}
+            key={entry}
+            href={paginationHref("/admin/products", { status: entry, q: search }, 1)}
+            active={status === entry}
+            label={t(statusLabelKeys[entry])}
+            count={counts[entry]}
           />
         ))}
       </nav>
@@ -153,30 +137,30 @@ async function AdminProductsContent({
         <form action="/admin/products" className="flex flex-wrap items-end gap-3">
           {status ? <input type="hidden" name="status" value={status} /> : null}
           <label className="grid gap-2 text-sm">
-            Product, SKU, studio, or department
+            {t("admin.pages.products.searchLabel")}
             <Input name="q" defaultValue={search} maxLength={80} />
           </label>
           <Button type="submit" size="sm">
-            Search
+            {t("admin.pages.products.search")}
           </Button>
         </form>
         <Button asChild variant="secondary" size="sm">
           <Link
             href={`/api/admin/products/export?${new URLSearchParams({ ...(status ? { status } : {}), ...(search ? { q: search } : {}) }).toString()}`}
           >
-            Export catalog
+            {t("admin.pages.products.exportCatalog")}
           </Link>
         </Button>
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        {total.toLocaleString()} matching products.
+        {t("admin.pages.products.matching", { count: total.toLocaleString() })}
       </p>
 
       {products.length === 0 ? (
         <EmptyState
           icon={<Package className="size-5" aria-hidden="true" />}
-          title="Nothing in this view."
-          description="Objects appear here when studios create drafts or submit them for review."
+          title={t("admin.pages.products.emptyTitle")}
+          description={t("admin.pages.products.emptyBody")}
           className="mt-8"
         />
       ) : (
@@ -200,7 +184,7 @@ async function AdminProductsContent({
                       <ProductStatusBadge status={product.status} />
                       {product.featured ? (
                         <span className="font-mono text-[0.625rem] tracking-[0.14em] text-clay uppercase">
-                          Featured
+                          {t("admin.pages.products.featured")}
                         </span>
                       ) : null}
                     </div>
@@ -216,17 +200,25 @@ async function AdminProductsContent({
                     <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
                       {product.reviewNote ? (
                         <>
-                          <span className="font-medium text-foreground">Last note: </span>
+                          <span className="font-medium text-foreground">
+                            {t("admin.pages.products.lastNote")}{" "}
+                          </span>
                           {product.reviewNote}
                         </>
                       ) : (
-                        `${formatMoney(product.priceCents, product.currency)} · ${product.stock} ${
-                          product.stock === 1 ? "unit" : "units"
-                        } on hand`
+                        t("admin.pages.products.stockOnHand", {
+                          price: formatMoney(product.priceCents, product.currency),
+                          count: product.stock,
+                          unit: t(
+                            product.stock === 1
+                              ? "admin.pages.products.unit"
+                              : "admin.pages.products.units",
+                          ),
+                        })
                       )}
                     </p>
                     <p className="mt-2 text-xs text-muted-foreground">
-                      Updated {formatDate(product.updatedAt)}
+                      {t("admin.pages.products.updated", { date: formatDate(product.updatedAt) })}
                     </p>
                   </div>
                   {product.status === "PUBLISHED" ? (
@@ -234,7 +226,7 @@ async function AdminProductsContent({
                       href={`/products/${product.slug}`}
                       className="text-sm font-medium text-accent underline-offset-4 hover:underline"
                     >
-                      View public page
+                      {t("admin.pages.products.viewPublic")}
                     </Link>
                   ) : null}
                 </div>
@@ -289,7 +281,7 @@ function FilterLink({
 function AdminProductsSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading catalog moderation">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="mt-4 h-12 w-96 max-w-full" />
@@ -301,7 +293,6 @@ function AdminProductsSkeleton() {
           <Skeleton className="h-56 w-full rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

@@ -35,13 +35,12 @@ async function FeatureFlagsContent() {
   return (
     <PageShell className="pt-10 sm:pt-14">
       <div className="border-b border-border pb-8">
-        <p className="eyebrow text-muted-foreground">Administration</p>
+        <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
         <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em]">
-          Phase 7 feature flags
+          {t("admin.pages.featureFlags.title")}
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Roll out ecosystem features deliberately. Every change writes a transactional outbox event
-          and an audit record.
+          {t("admin.pages.featureFlags.intro")}
         </p>
         <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
           {t("admin.signedInAs", { name: admin.name })}
@@ -51,10 +50,12 @@ async function FeatureFlagsContent() {
       <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section aria-labelledby="feature-flags-heading">
           <h2 id="feature-flags-heading" className="font-display text-xl font-medium">
-            Flags
+            {t("admin.pages.featureFlags.flags")}
           </h2>
           {flags.length === 0 ? (
-            <p className="mt-3 text-sm text-muted-foreground">No feature flags yet.</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {t("admin.pages.featureFlags.empty")}
+            </p>
           ) : (
             <ul className="mt-4 space-y-3">
               {flags.map((flag) => (
@@ -64,7 +65,9 @@ async function FeatureFlagsContent() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-sm font-medium">{flag.name}</span>
                         <Badge tone={flag.enabled ? "success" : "neutral"}>
-                          {flag.enabled ? "Enabled" : "Disabled"}
+                          {flag.enabled
+                            ? t("admin.pages.featureFlags.enabled")
+                            : t("admin.pages.featureFlags.disabled")}
                         </Badge>
                       </div>
                       <p className="mt-1 font-mono text-xs text-muted-foreground">{flag.key}</p>
@@ -82,7 +85,7 @@ async function FeatureFlagsContent() {
 
         <aside aria-labelledby="create-flag-heading">
           <h2 id="create-flag-heading" className="font-display text-xl font-medium">
-            Create flag
+            {t("admin.pages.featureFlags.createTitle")}
           </h2>
           <div className="mt-4">
             <FeatureFlagForm />
@@ -95,7 +98,7 @@ async function FeatureFlagsContent() {
 
 function FeatureFlagsSkeleton() {
   return (
-    <PageShell className="space-y-6 py-10" role="status" aria-label="Loading feature flags">
+    <PageShell className="space-y-6 py-10" role="status" aria-busy="true">
       <Skeleton className="h-10 w-72" />
       <Skeleton className="h-64 w-full" />
     </PageShell>

@@ -9,6 +9,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Notice } from "@/components/ui/notice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { listAdminCategories } from "@/features/catalog/admin-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -34,10 +35,11 @@ async function AdminCategoriesContent({
 }: {
   searchParams: PageProps<"/admin/categories">["searchParams"];
 }) {
-  const [admin, query, categories] = await Promise.all([
+  const [admin, query, categories, { t }] = await Promise.all([
     requireAdmin(),
     searchParams,
     listAdminCategories(),
+    getServerI18n(),
   ]);
 
   const archived = searchParamValue(query.archived) === "1";
@@ -46,16 +48,15 @@ async function AdminCategoriesContent({
     <PageShell className="pt-10 sm:pt-14">
       <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow text-muted-foreground">Administration</p>
+          <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] text-balance sm:text-5xl">
-            Departments.
+            {t("admin.pages.departments.title")}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Departments organize the storefront navigation and category pages. Archiving a
-            department hides it and its objects from the public catalog.
+            {t("admin.categoriesIntro")}
           </p>
           <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            Signed in as {admin.name}
+            {t("admin.signedInAs", { name: admin.name })}
           </p>
         </div>
 
@@ -64,21 +65,21 @@ async function AdminCategoriesContent({
           className="inline-flex h-10 w-fit items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           <Plus className="size-4" aria-hidden="true" />
-          New department
+          {t("admin.pages.departments.new")}
         </Link>
       </div>
 
       {archived ? (
         <Notice tone="warning" className="mt-8">
-          Department archived. It no longer appears on the storefront.
+          {t("admin.pages.departments.archivedNotice")}
         </Notice>
       ) : null}
 
       {categories.length === 0 ? (
         <EmptyState
           icon={<FolderTree className="size-5" aria-hidden="true" />}
-          title="No departments yet."
-          description="Create a department before studios can list objects."
+          title={t("admin.pages.departments.emptyTitle")}
+          description={t("admin.pages.departments.emptyBody")}
           className="mt-8"
         >
           <Link
@@ -86,7 +87,7 @@ async function AdminCategoriesContent({
             className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <Plus className="size-4" aria-hidden="true" />
-            Create the first department
+            {t("admin.pages.departments.createFirst")}
           </Link>
         </EmptyState>
       ) : (
@@ -100,7 +101,9 @@ async function AdminCategoriesContent({
                       {category.name}
                     </h2>
                     <Badge tone={category.status === "ACTIVE" ? "success" : "neutral"}>
-                      {category.status === "ACTIVE" ? "Active" : "Archived"}
+                      {category.status === "ACTIVE"
+                        ? t("admin.pages.departments.status.active")
+                        : t("admin.pages.departments.status.archived")}
                     </Badge>
                   </div>
                   <p className="mt-1 font-mono text-[0.6875rem] tracking-[0.1em] text-muted-foreground">
@@ -114,13 +117,17 @@ async function AdminCategoriesContent({
                 <div className="flex items-center gap-6">
                   <dl className="flex gap-6 text-sm">
                     <div>
-                      <dt className="eyebrow text-muted-foreground">Published</dt>
+                      <dt className="eyebrow text-muted-foreground">
+                        {t("admin.pages.departments.published")}
+                      </dt>
                       <dd className="mt-1 font-display text-xl font-medium">
                         {category.publishedCount}
                       </dd>
                     </div>
                     <div>
-                      <dt className="eyebrow text-muted-foreground">All objects</dt>
+                      <dt className="eyebrow text-muted-foreground">
+                        {t("admin.pages.departments.allObjects")}
+                      </dt>
                       <dd className="mt-1 font-display text-xl font-medium">
                         {category.productCount}
                       </dd>
@@ -130,7 +137,7 @@ async function AdminCategoriesContent({
                     href={`/admin/categories/${category.id}`}
                     className="rounded-md border border-border px-3 py-1.5 text-sm font-medium transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                   >
-                    Manage
+                    {t("admin.pages.common.manage")}
                   </Link>
                 </div>
               </div>
@@ -145,7 +152,7 @@ async function AdminCategoriesContent({
 function AdminCategoriesSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading departments">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="mt-4 h-12 w-72 max-w-full" />
@@ -157,7 +164,6 @@ function AdminCategoriesSkeleton() {
           <Skeleton className="h-24 w-full rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

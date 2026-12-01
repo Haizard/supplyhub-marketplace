@@ -31,7 +31,7 @@ async function AdminSubscriptionsContent() {
   return (
     <PageShell className="pt-10 sm:pt-14">
       <div className="border-b border-border pb-8">
-        <p className="eyebrow text-muted-foreground">Administration</p>
+        <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
         <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] text-balance sm:text-5xl">
           {t("subscriptions.adminTitle")}
         </h1>
@@ -136,7 +136,7 @@ async function AdminSubscriptionsContent() {
 function AdminSubscriptionsSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading subscription plans" className="space-y-6">
+      <div role="status" aria-busy="true" className="space-y-6">
         <Skeleton className="h-10 w-64" />
         <Skeleton className="h-5 w-full max-w-xl" />
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_26rem]">

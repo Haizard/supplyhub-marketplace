@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isFeatureEnabled } from "@/features/flags/service";
 import { listAllInstallmentFinancingApplications } from "@/features/installments/contract-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -16,36 +17,41 @@ export const metadata: Metadata = {
 
 export default function AdminInstallmentFinancingPage() {
   return (
-    <Suspense fallback={<Skeleton className="m-8 h-80" />}>
+    <Suspense
+      fallback={
+        <PageShell className="py-8" role="status" aria-busy="true">
+          <Skeleton className="h-80" />
+        </PageShell>
+      }
+    >
       <Content />
     </Suspense>
   );
 }
 
 async function Content() {
-  await requireAdmin();
-  const enabled = await isFeatureEnabled("phase10.installmentFinancing");
-  const applications = await listAllInstallmentFinancingApplications();
+  const [, enabled, applications, { t }] = await Promise.all([
+    requireAdmin(),
+    isFeatureEnabled("phase10.installmentFinancing"),
+    listAllInstallmentFinancingApplications(),
+    getServerI18n(),
+  ]);
 
   return (
     <PageShell className="space-y-6 py-8">
       <header>
-        <h1 className="font-display text-3xl tracking-tight">Installment financing</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Request, decision, acceptance and funding records for the partner interface. This page
-          never disburses funds or makes a credit decision for the platform.
-        </p>
+        <h1 className="font-display text-3xl tracking-tight">{t("admin.pages.financing.title")}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t("admin.pages.financing.intro")}</p>
       </header>
 
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The <code>phase10.installmentFinancing</code> flag is disabled. Enable it only after
-          compliance approval.
+          {t("admin.pages.financing.flagDisabled")}
         </p>
       ) : null}
 
       {applications.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No financing applications yet.</p>
+        <p className="text-sm text-muted-foreground">{t("admin.pages.financing.empty")}</p>
       ) : null}
 
       {applications.map((application) => (
@@ -57,10 +63,16 @@ async function Content() {
             <div>
               <p className="font-mono">{application.applicationNumber}</p>
               <p className="text-xs text-muted-foreground">
-                {application.sellerName} · buyer {application.buyerEmail} · partner{" "}
-                {application.partnerCode} · requested {application.requestedAmount}{" "}
-                {application.currency}
-                {application.offeredAmount ? ` · offered ${application.offeredAmount}` : ""}
+                {t("admin.pages.financing.detail", {
+                  seller: application.sellerName,
+                  email: application.buyerEmail,
+                  partner: application.partnerCode,
+                  amount: application.requestedAmount,
+                  currency: application.currency,
+                })}
+                {application.offeredAmount
+                  ? t("admin.pages.financing.offered", { amount: application.offeredAmount })
+                  : ""}
               </p>
             </div>
             <Badge tone={application.status === "FUNDED" ? "success" : "neutral"}>
@@ -75,7 +87,9 @@ async function Content() {
           ) : null}
           {application.providerReference ? (
             <p className="text-xs text-muted-foreground">
-              Partner reference: {application.providerReference}
+              {t("admin.pages.financing.partnerReference", {
+                ref: application.providerReference,
+              })}
             </p>
           ) : null}
         </article>

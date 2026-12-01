@@ -32,13 +32,12 @@ async function OutboxContent() {
   return (
     <PageShell className="pt-10 sm:pt-14">
       <div className="border-b border-border pb-8">
-        <p className="eyebrow text-muted-foreground">Administration</p>
+        <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
         <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em]">
-          Transactional outbox
+          {t("admin.pages.outbox.title")}
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Domain events are stored with the write that produced them. Dispatch publishes pending
-          events to registered handlers with bounded retries.
+          {t("admin.pages.outbox.intro")}
         </p>
         <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
           {t("admin.signedInAs", { name: admin.name })}
@@ -46,12 +45,12 @@ async function OutboxContent() {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-xl font-medium">Recent events</h2>
+        <h2 className="font-display text-xl font-medium">{t("admin.pages.outbox.recent")}</h2>
         <DispatchOutboxButton />
       </div>
 
       {events.length === 0 ? (
-        <p className="mt-4 text-sm text-muted-foreground">No outbox events yet.</p>
+        <p className="mt-4 text-sm text-muted-foreground">{t("admin.pages.outbox.empty")}</p>
       ) : (
         <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-surface">
           {events.map((event) => (
@@ -60,7 +59,8 @@ async function OutboxContent() {
                 <p className="font-mono text-sm font-medium">{event.eventType}</p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {event.aggregateType}
-                  {event.aggregateId ? ` · ${event.aggregateId}` : ""} · {event.attempts} attempt(s)
+                  {event.aggregateId ? ` · ${event.aggregateId}` : ""} ·{" "}
+                  {t("admin.pages.outbox.attempts", { count: event.attempts })}
                 </p>
                 {event.lastError ? (
                   <p className="mt-1 text-xs text-danger">{event.lastError}</p>
@@ -94,7 +94,7 @@ async function OutboxContent() {
 
 function OutboxSkeleton() {
   return (
-    <PageShell className="space-y-6 py-10" role="status" aria-label="Loading outbox events">
+    <PageShell className="space-y-6 py-10" role="status" aria-busy="true">
       <Skeleton className="h-10 w-72" />
       <Skeleton className="h-64 w-full" />
     </PageShell>

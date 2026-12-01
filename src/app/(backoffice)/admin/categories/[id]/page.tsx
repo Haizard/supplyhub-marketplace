@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Notice } from "@/components/ui/notice";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getAdminCategory } from "@/features/catalog/admin-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 const uuidSchema = z.uuid();
@@ -44,7 +45,12 @@ async function AdminCategoryContent({
   params: PageProps<"/admin/categories/[id]">["params"];
   searchParams: PageProps<"/admin/categories/[id]">["searchParams"];
 }) {
-  const [, routeParams, query] = await Promise.all([requireAdmin(), params, searchParams]);
+  const [, routeParams, query, { t }] = await Promise.all([
+    requireAdmin(),
+    params,
+    searchParams,
+    getServerI18n(),
+  ]);
 
   if (!uuidSchema.safeParse(routeParams.id).success) {
     notFound();
@@ -65,7 +71,7 @@ async function AdminCategoryContent({
         className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Departments
+        {t("admin.pages.departments.back")}
       </Link>
 
       <div className="mt-8 flex flex-wrap items-center gap-3 border-b border-border pb-8">
@@ -73,19 +79,21 @@ async function AdminCategoryContent({
           {category.name}
         </h1>
         <Badge tone={category.status === "ACTIVE" ? "success" : "neutral"}>
-          {category.status === "ACTIVE" ? "Active" : "Archived"}
+          {category.status === "ACTIVE"
+            ? t("admin.pages.departments.status.active")
+            : t("admin.pages.departments.status.archived")}
         </Badge>
       </div>
 
       {saved ? (
         <Notice tone="success" className="mt-6">
-          Department saved.
+          {t("admin.pages.departments.saved")}
         </Notice>
       ) : null}
 
       {category.status === "ARCHIVED" ? (
         <Notice tone="warning" className="mt-6">
-          This department is archived. Its objects are hidden from the storefront.
+          {t("admin.pages.departments.archivedBanner")}
         </Notice>
       ) : null}
 
@@ -104,19 +112,25 @@ async function AdminCategoryContent({
           ) : (
             <dl className="space-y-5 text-sm">
               <div>
-                <dt className="eyebrow text-muted-foreground">Handle</dt>
+                <dt className="eyebrow text-muted-foreground">
+                  {t("admin.pages.departments.handle")}
+                </dt>
                 <dd className="mt-1 font-mono text-xs tracking-[0.08em]">
                   /categories/{category.slug}
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow text-muted-foreground">Headline</dt>
-                <dd className="mt-1">{category.headline || "None"}</dd>
+                <dt className="eyebrow text-muted-foreground">
+                  {t("admin.pages.departments.headline")}
+                </dt>
+                <dd className="mt-1">{category.headline || t("admin.pages.departments.none")}</dd>
               </div>
               <div>
-                <dt className="eyebrow text-muted-foreground">Description</dt>
+                <dt className="eyebrow text-muted-foreground">
+                  {t("admin.pages.departments.description")}
+                </dt>
                 <dd className="mt-1 leading-6 whitespace-pre-line">
-                  {category.description || "None"}
+                  {category.description || t("admin.pages.departments.none")}
                 </dd>
               </div>
             </dl>
@@ -126,17 +140,21 @@ async function AdminCategoryContent({
         <aside className="space-y-6">
           <section className="rounded-xl border border-border bg-surface p-6 text-sm">
             <h2 className="font-display text-lg font-medium tracking-[-0.02em]">
-              Catalog footprint
+              {t("admin.pages.departments.footprint")}
             </h2>
             <dl className="mt-4 grid grid-cols-2 gap-4">
               <div>
-                <dt className="eyebrow text-muted-foreground">Published</dt>
+                <dt className="eyebrow text-muted-foreground">
+                  {t("admin.pages.departments.published")}
+                </dt>
                 <dd className="mt-1 font-display text-2xl font-medium">
                   {category.publishedCount}
                 </dd>
               </div>
               <div>
-                <dt className="eyebrow text-muted-foreground">All objects</dt>
+                <dt className="eyebrow text-muted-foreground">
+                  {t("admin.pages.departments.allObjects")}
+                </dt>
                 <dd className="mt-1 font-display text-2xl font-medium">{category.productCount}</dd>
               </div>
             </dl>
@@ -144,9 +162,11 @@ async function AdminCategoryContent({
 
           {category.status === "ACTIVE" ? (
             <section className="rounded-xl border border-border bg-surface p-6">
-              <h2 className="font-display text-lg font-medium tracking-[-0.02em]">Archive</h2>
+              <h2 className="font-display text-lg font-medium tracking-[-0.02em]">
+                {t("admin.pages.departments.archiveTitle")}
+              </h2>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                Archiving hides the department without deleting its objects.
+                {t("admin.pages.departments.archiveBody")}
               </p>
               <div className="mt-4">
                 <CategoryArchiveAction
@@ -165,7 +185,7 @@ async function AdminCategoryContent({
 function CategorySkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading the department">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="mt-4 h-12 w-72 max-w-full" />
@@ -175,7 +195,6 @@ function CategorySkeleton() {
           <Skeleton className="h-40 w-full rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

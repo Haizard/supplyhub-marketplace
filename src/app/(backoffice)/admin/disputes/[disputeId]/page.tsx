@@ -9,7 +9,8 @@ import { PageShell } from "@/components/storefront/page-shell";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getDispute, listDisputeMessages } from "@/features/disputes/queries";
-import { DISPUTE_STATUS_LABELS, isDisputeClosed } from "@/features/disputes/status";
+import { isDisputeClosed } from "@/features/disputes/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 const uuidSchema = z.uuid();
@@ -25,7 +26,13 @@ export default function AdminDisputeDetailPage({
   params: Promise<{ disputeId: string }>;
 }) {
   return (
-    <Suspense fallback={<Skeleton className="m-8 h-96" />}>
+    <Suspense
+      fallback={
+        <PageShell className="py-8" role="status" aria-busy="true">
+          <Skeleton className="h-96" />
+        </PageShell>
+      }
+    >
       <AdminDisputeDetailContent params={params} />
     </Suspense>
   );
@@ -34,16 +41,17 @@ export default function AdminDisputeDetailPage({
 async function AdminDisputeDetailContent({ params }: { params: Promise<{ disputeId: string }> }) {
   const { disputeId } = await params;
   if (!uuidSchema.safeParse(disputeId).success) notFound();
-  await requireAdmin();
+  const [, { t }] = await Promise.all([requireAdmin(), getServerI18n()]);
 
   const dispute = await getDispute(disputeId);
   if (!dispute) notFound();
   const messages = await listDisputeMessages(disputeId);
+  const statusLabel = t(`admin.pages.disputes.status.${dispute.status.toLowerCase()}`);
 
   return (
     <PageShell className="space-y-6 py-8">
       <Link href="/admin/disputes" className="text-sm text-muted-foreground hover:text-foreground">
-        ← Dispute centre
+        ← {t("admin.pages.disputes.back")}
       </Link>
 
       <header className="flex flex-wrap items-start justify-between gap-3">
@@ -53,20 +61,20 @@ async function AdminDisputeDetailContent({ params }: { params: Promise<{ dispute
             {dispute.reason} · {dispute.buyerName} · {dispute.vendorName}
           </p>
         </div>
-        <Badge tone={dispute.status === "RESOLVED" ? "success" : "neutral"}>
-          {DISPUTE_STATUS_LABELS[dispute.status]}
-        </Badge>
+        <Badge tone={dispute.status === "RESOLVED" ? "success" : "neutral"}>{statusLabel}</Badge>
       </header>
 
       <div className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Report</h2>
+        <h2 className="font-display text-lg font-medium">{t("admin.pages.disputes.report")}</h2>
         <p className="mt-2 text-sm leading-6 whitespace-pre-line text-muted-foreground">
           {dispute.description}
         </p>
       </div>
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-medium">Conversation</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("admin.pages.disputes.conversation")}
+        </h2>
         <ul className="space-y-2">
           {messages.map((message) => (
             <li key={message.id} className="rounded-xl border border-border bg-surface p-4">
@@ -81,14 +89,14 @@ async function AdminDisputeDetailContent({ params }: { params: Promise<{ dispute
 
       {!isDisputeClosed(dispute.status) ? (
         <section className="max-w-xl rounded-xl border border-border bg-surface p-6">
-          <h2 className="font-display text-lg font-medium">Decision</h2>
+          <h2 className="font-display text-lg font-medium">{t("admin.pages.disputes.decision")}</h2>
           <div className="mt-4">
             <DisputeStatusForm disputeId={dispute.id} status={dispute.status} />
           </div>
         </section>
       ) : (
         <p className="text-sm text-muted-foreground">
-          Closed as {DISPUTE_STATUS_LABELS[dispute.status].toLowerCase()}.
+          {t("admin.pages.disputes.closedAs", { status: statusLabel.toLowerCase() })}
           {dispute.resolutionNote ? ` ${dispute.resolutionNote}` : ""}
         </p>
       )}

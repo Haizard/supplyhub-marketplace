@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { formatMoney } from "@/features/catalog/money";
 import { paymentMethodLabel } from "@/features/payments/methods";
 import { listPaymentReconciliation } from "@/features/payments/queries";
+import { getServerI18n } from "@/i18n/server";
 import { formatDateTime } from "@/lib/utils/format-date";
 import { requireAdmin } from "@/server/auth/guards";
 
@@ -30,8 +31,11 @@ export default function AdminPaymentsPage() {
 }
 
 async function AdminPaymentsContent() {
-  const admin = await requireAdmin();
-  const report = await listPaymentReconciliation();
+  const [admin, report, { t }] = await Promise.all([
+    requireAdmin(),
+    listPaymentReconciliation(),
+    getServerI18n(),
+  ]);
   const { totals, rows } = report;
   const currency = rows[0]?.currency ?? "TZS";
 
@@ -39,65 +43,79 @@ async function AdminPaymentsContent() {
     <PageShell className="pt-10 sm:pt-14">
       <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow text-muted-foreground">Administration</p>
+          <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] text-balance sm:text-5xl">
-            Payments and reconciliation.
+            {t("admin.paymentsReconciliation")}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Every confirmed LynxPay payment is checked against its order total and the commission
-            ledger. Refunds reverse vendor earnings and platform commission in the same ratio.
+            {t("admin.paymentsIntro")}
           </p>
           <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            Signed in as {admin.name}
+            {t("admin.signedInAs", { name: admin.name })}
           </p>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm sm:grid-cols-3 lg:gap-x-10">
           <div>
-            <dt className="eyebrow text-muted-foreground">Confirmed</dt>
+            <dt className="eyebrow text-muted-foreground">{t("admin.pages.payments.confirmed")}</dt>
             <dd className="mt-1 font-display text-2xl font-medium">{totals.successfulPayments}</dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Merchant net</dt>
+            <dt className="eyebrow text-muted-foreground">
+              {t("admin.pages.payments.merchantNet")}
+            </dt>
             <dd className="mt-1 font-display text-2xl font-medium tabular-nums">
               {formatMoney(totals.netCents, currency)}
             </dd>
           </div>
           <div>
-            <dt className="eyebrow text-muted-foreground">Flagged</dt>
+            <dt className="eyebrow text-muted-foreground">{t("admin.pages.payments.flagged")}</dt>
             <dd className="mt-1 font-display text-2xl font-medium">{totals.flaggedPayments}</dd>
           </div>
         </dl>
       </div>
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <SummaryCard label="Customer paid" value={formatMoney(totals.grossCents, currency)} />
-        <SummaryCard label="Provider fees" value={formatMoney(totals.feeCents, currency)} />
-        <SummaryCard label="Refunded" value={formatMoney(totals.refundedCents, currency)} />
         <SummaryCard
-          label="Ledger net"
+          label={t("admin.pages.payments.customerPaid")}
+          value={formatMoney(totals.grossCents, currency)}
+        />
+        <SummaryCard
+          label={t("admin.pages.payments.providerFees")}
+          value={formatMoney(totals.feeCents, currency)}
+        />
+        <SummaryCard
+          label={t("admin.pages.payments.refunded")}
+          value={formatMoney(totals.refundedCents, currency)}
+        />
+        <SummaryCard
+          label={t("admin.pages.payments.ledgerNet")}
           value={formatMoney(totals.ledgerNetCents, currency)}
-          detail={`${formatMoney(totals.vendorEarningCents, currency)} studios · ${formatMoney(totals.platformCommissionCents, currency)} platform`}
+          detail={t("admin.pages.payments.ledgerDetail", {
+            studios: formatMoney(totals.vendorEarningCents, currency),
+            platform: formatMoney(totals.platformCommissionCents, currency),
+          })}
         />
       </div>
 
       {totals.reconciled ? (
         <Notice tone="success" className="mt-6">
-          Ledger net matches provider net after refunds. Financial totals reconcile.
+          {t("admin.pages.payments.reconciled")}
         </Notice>
       ) : (
         <Notice tone="danger" className="mt-6">
-          Ledger net {formatMoney(totals.ledgerNetCents, currency)} does not match provider net
-          after refunds {formatMoney(totals.netCents - totals.refundedCents, currency)}. Review the
-          flagged payments below.
+          {t("admin.pages.payments.mismatch", {
+            ledger: formatMoney(totals.ledgerNetCents, currency),
+            net: formatMoney(totals.netCents - totals.refundedCents, currency),
+          })}
         </Notice>
       )}
 
       {rows.length === 0 ? (
         <EmptyState
           icon={<ReceiptText className="size-5" aria-hidden="true" />}
-          title="No payments yet."
-          description="Once a customer starts a LynxPay payment, every attempt and its reconciliation state appears here."
+          title={t("admin.pages.payments.emptyTitle")}
+          description={t("admin.pages.payments.emptyBody")}
           className="mt-8"
         />
       ) : (
@@ -123,45 +141,73 @@ async function AdminPaymentsContent() {
                         </Link>
                         <PaymentStatusBadge status={payment.status} />
                         <span className="font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-                          Attempt {payment.attempt}
+                          {t("admin.pages.payments.attempt", { attempt: payment.attempt })}
                         </span>
                       </div>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {paymentMethodLabel(payment.method)} · started{" "}
-                        {formatDateTime(payment.initiatedAt)}
+                        {paymentMethodLabel(payment.method)} ·{" "}
+                        {t("admin.pages.payments.started", {
+                          date: formatDateTime(payment.initiatedAt),
+                        })}
                         {payment.completedAt
-                          ? ` · confirmed ${formatDateTime(payment.completedAt)}`
+                          ? ` · ${t("admin.pages.payments.confirmedAt", {
+                              date: formatDateTime(payment.completedAt),
+                            })}`
                           : ""}
                       </p>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Order status: {payment.orderStatus.replaceAll("_", " ").toLowerCase()}
+                      {t("admin.pages.payments.orderStatusLabel", {
+                        status: payment.orderStatus.replaceAll("_", " ").toLowerCase(),
+                      })}
                     </p>
                   </div>
 
                   <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-4 text-sm sm:grid-cols-3 lg:grid-cols-6">
                     <Amount
-                      label="Order total"
+                      label={t("admin.pages.payments.orderTotal")}
                       cents={payment.orderTotalCents}
                       currency={currency}
                     />
-                    <Amount label="Customer paid" cents={payment.grossCents} currency={currency} />
-                    <Amount label="Provider fee" cents={payment.feeCents} currency={currency} />
-                    <Amount label="Merchant net" cents={payment.netCents} currency={currency} />
-                    <Amount label="Refunded" cents={payment.refundedCents} currency={currency} />
-                    <Amount label="Ledger net" cents={payment.ledgerNetCents} currency={currency} />
+                    <Amount
+                      label={t("admin.pages.payments.customerPaid")}
+                      cents={payment.grossCents}
+                      currency={currency}
+                    />
+                    <Amount
+                      label={t("admin.pages.payments.providerFee")}
+                      cents={payment.feeCents}
+                      currency={currency}
+                    />
+                    <Amount
+                      label={t("admin.pages.payments.merchantNet")}
+                      cents={payment.netCents}
+                      currency={currency}
+                    />
+                    <Amount
+                      label={t("admin.pages.payments.refunded")}
+                      cents={payment.refundedCents}
+                      currency={currency}
+                    />
+                    <Amount
+                      label={t("admin.pages.payments.ledgerNet")}
+                      cents={payment.ledgerNetCents}
+                      currency={currency}
+                    />
                   </dl>
 
                   {payment.failureMessage ? (
                     <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                      <span className="text-danger">Provider message: </span>
+                      <span className="text-danger">
+                        {t("admin.pages.payments.providerMessage")}{" "}
+                      </span>
                       {payment.failureMessage}
                     </p>
                   ) : null}
 
                   {payment.issues.length > 0 ? (
                     <div className="mt-4 rounded-md border border-danger/25 bg-danger/10 px-3.5 py-2.5 text-sm leading-5 text-danger">
-                      <p className="font-medium">Not reconciled</p>
+                      <p className="font-medium">{t("admin.pages.payments.notReconciled")}</p>
                       <ul className="mt-1 list-disc space-y-1 pl-4">
                         {payment.issues.map((issue) => (
                           <li key={issue}>{issue}</li>
@@ -172,7 +218,9 @@ async function AdminPaymentsContent() {
 
                   {payment.refunds.length > 0 ? (
                     <div className="mt-5 border-t border-border pt-4">
-                      <p className="eyebrow text-muted-foreground">Refunds</p>
+                      <p className="eyebrow text-muted-foreground">
+                        {t("admin.pages.payments.refunds")}
+                      </p>
                       <ul className="mt-2 space-y-2 text-sm">
                         {payment.refunds.map((refund) => (
                           <li
@@ -202,8 +250,9 @@ async function AdminPaymentsContent() {
 
                   {payment.pendingRefundCents > 0 ? (
                     <p className="mt-4 text-xs text-muted-foreground">
-                      {formatMoney(payment.pendingRefundCents, currency)} is awaiting provider
-                      confirmation.
+                      {t("admin.pages.payments.pendingRefund", {
+                        amount: formatMoney(payment.pendingRefundCents, currency),
+                      })}
                     </p>
                   ) : null}
                 </article>
@@ -215,9 +264,7 @@ async function AdminPaymentsContent() {
 
       <p className="mt-8 flex items-start gap-2 text-xs leading-5 text-muted-foreground">
         <Link2 className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-        Reconciliation compares provider gross, fee, and net amounts with the order total and the
-        immutable commission ledger. It never edits ledger entries; corrective actions are new
-        refunds or payout adjustments.
+        {t("admin.pages.payments.footer")}
       </p>
     </PageShell>
   );
@@ -245,7 +292,7 @@ function SummaryCard({ label, value, detail }: { label: string; value: string; d
 function AdminPaymentsSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading payment reconciliation">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="mt-4 h-12 w-96 max-w-full" />
@@ -262,7 +309,6 @@ function AdminPaymentsSkeleton() {
           <Skeleton className="h-56 w-full rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

@@ -6,6 +6,7 @@ import { PageShell } from "@/components/storefront/page-shell";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { listPendingLogisticsCompanies } from "@/features/logistics-companies/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -15,29 +16,40 @@ export const metadata: Metadata = {
 
 export default function AdminLogisticsPage() {
   return (
-    <Suspense fallback={<Skeleton className="m-8 h-80" />}>
+    <Suspense
+      fallback={
+        <PageShell className="py-8" role="status" aria-busy="true">
+          <Skeleton className="h-80" />
+        </PageShell>
+      }
+    >
       <AdminLogisticsContent />
     </Suspense>
   );
 }
 
 async function AdminLogisticsContent() {
-  await requireAdmin();
-  const companies = await listPendingLogisticsCompanies();
+  const [, companies, { t }] = await Promise.all([
+    requireAdmin(),
+    listPendingLogisticsCompanies(),
+    getServerI18n(),
+  ]);
 
   return (
     <PageShell className="space-y-6 py-8">
       <header>
-        <h1 className="font-display text-3xl tracking-tight">Logistics companies</h1>
+        <h1 className="font-display text-3xl tracking-tight">
+          {t("admin.pages.logisticsCompanies.title")}
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Review submitted companies before they can accept live deliveries.
+          {t("admin.pages.logisticsCompanies.intro")}
         </p>
       </header>
 
       {companies.length === 0 ? (
         <EmptyState
-          title="Nothing to review"
-          description="Submitted logistics companies will appear here."
+          title={t("admin.pages.common.nothingToReview")}
+          description={t("admin.pages.common.nothingToReviewBody")}
         />
       ) : (
         <ul className="space-y-3">
@@ -45,7 +57,8 @@ async function AdminLogisticsContent() {
             <li key={company.id} className="rounded-xl border border-border bg-surface p-5">
               <p className="font-medium">{company.name}</p>
               <p className="text-xs text-muted-foreground">
-                {company.companyCode} · {company.city ?? "—"} · {company.memberCount} member(s)
+                {company.companyCode} · {company.city ?? "—"} ·{" "}
+                {t("admin.pages.logisticsCompanies.members", { count: company.memberCount })}
               </p>
               {company.description ? (
                 <p className="mt-2 text-sm text-muted-foreground">{company.description}</p>

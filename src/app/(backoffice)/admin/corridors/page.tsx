@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isFeatureEnabled } from "@/features/flags/service";
 import { listAllCorridors } from "@/features/logistics-regional/queries";
-import { CORRIDOR_STATUS_LABELS } from "@/features/logistics-regional/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -33,26 +33,26 @@ export default function AdminCorridorsPage() {
 }
 
 async function AdminCorridorsContent() {
-  const [admin, enabled, corridors] = await Promise.all([
+  const [admin, enabled, corridors, { t }] = await Promise.all([
     requireAdmin(),
     isFeatureEnabled("phase7.regionalLogistics"),
     listAllCorridors(),
+    getServerI18n(),
   ]);
 
   return (
     <PageShell className="pt-10 sm:pt-14">
       <div className="flex flex-col gap-6 border-b border-border pb-8 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-2xl">
-          <p className="eyebrow text-muted-foreground">Administration</p>
+          <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] text-balance sm:text-5xl">
-            Regional Corridors.
+            {t("admin.pages.corridors.title")}
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">
-            Manage delivery corridors that connect business branches. Create a corridor, add
-            intermediate stops, then activate it to make it publicly browsable.
+            {t("admin.pages.corridors.intro")}
           </p>
           <p className="mt-3 font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            Signed in as {admin.name}
+            {t("admin.signedInAs", { name: admin.name })}
           </p>
         </div>
 
@@ -61,22 +61,21 @@ async function AdminCorridorsContent() {
           className="inline-flex h-10 w-fit items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
           <Plus className="size-4" aria-hidden="true" />
-          New corridor
+          {t("admin.pages.corridors.new")}
         </Link>
       </div>
 
       {!enabled ? (
         <div className="mt-8 rounded-xl border border-dashed border-border-strong/70 bg-surface/60 px-6 py-8 text-sm text-muted-foreground">
-          The regional logistics feature flag is disabled. Corridors can be created but will not
-          appear on the storefront until enabled.
+          {t("admin.pages.corridors.flagOff")}
         </div>
       ) : null}
 
       {corridors.length === 0 ? (
         <EmptyState
           icon={<Route className="size-5" aria-hidden="true" />}
-          title="No corridors yet."
-          description="Create a corridor to connect business branches with a delivery route."
+          title={t("admin.pages.corridors.emptyTitle")}
+          description={t("admin.pages.corridors.emptyBody")}
           className="mt-8"
         >
           <Link
@@ -84,7 +83,7 @@ async function AdminCorridorsContent() {
             className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <Plus className="size-4" aria-hidden="true" />
-            Create the first corridor
+            {t("admin.pages.corridors.createFirst")}
           </Link>
         </EmptyState>
       ) : (
@@ -98,7 +97,7 @@ async function AdminCorridorsContent() {
                       {corridor.name}
                     </h2>
                     <Badge tone={statusTone(corridor.status)}>
-                      {CORRIDOR_STATUS_LABELS[corridor.status as "DRAFT" | "ACTIVE" | "INACTIVE"]}
+                      {t(`admin.pages.corridors.status.${corridor.status.toLowerCase()}`)}
                     </Badge>
                   </div>
                   <p className="mt-1 font-mono text-[0.6875rem] tracking-[0.1em] text-muted-foreground">
@@ -108,7 +107,12 @@ async function AdminCorridorsContent() {
                     {corridor.originBranchName} → {corridor.destBranchName}
                     {" · "}
                     {corridor.estimatedKm} km · {corridor.estimatedHours} h{" · "}
-                    {corridor.stopCount} stop{corridor.stopCount === 1 ? "" : "s"}
+                    {t(
+                      corridor.stopCount === 1
+                        ? "admin.pages.corridors.stop"
+                        : "admin.pages.corridors.stops",
+                      { count: corridor.stopCount },
+                    )}
                   </p>
                 </div>
 
@@ -116,7 +120,7 @@ async function AdminCorridorsContent() {
                   href={`/admin/corridors/${corridor.id}`}
                   className="rounded-md border border-border px-3 py-1.5 text-sm font-medium transition-colors hover:border-border-strong hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
-                  Manage
+                  {t("admin.pages.common.manage")}
                 </Link>
               </div>
             </li>
@@ -130,7 +134,7 @@ async function AdminCorridorsContent() {
 function AdminCorridorsSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading corridors">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="mt-4 h-12 w-72 max-w-full" />
@@ -142,7 +146,6 @@ function AdminCorridorsSkeleton() {
           <Skeleton className="h-24 w-full rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

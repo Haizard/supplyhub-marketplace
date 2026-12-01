@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { listRecentReconciliationRuns } from "@/features/reconciliation/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -17,23 +18,34 @@ export const metadata: Metadata = {
 
 export default function AdminReconciliationPage() {
   return (
-    <Suspense fallback={<Skeleton className="m-8 h-80" />}>
+    <Suspense
+      fallback={
+        <PageShell className="py-8" role="status" aria-busy="true">
+          <Skeleton className="h-80" />
+        </PageShell>
+      }
+    >
       <AdminReconciliationContent />
     </Suspense>
   );
 }
 
 async function AdminReconciliationContent() {
-  await requireAdmin();
-  const runs = await listRecentReconciliationRuns();
+  const [, runs, { t }] = await Promise.all([
+    requireAdmin(),
+    listRecentReconciliationRuns(),
+    getServerI18n(),
+  ]);
 
   return (
     <PageShell className="space-y-6 py-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl tracking-tight">Payment reconciliation</h1>
+          <h1 className="font-display text-3xl tracking-tight">
+            {t("admin.pages.reconciliationPage.title")}
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Compare completed payments with the commission ledger and refund reversals.
+            {t("admin.pages.reconciliationPage.intro")}
           </p>
         </div>
         <ReconciliationRunButton />
@@ -41,8 +53,8 @@ async function AdminReconciliationContent() {
 
       {runs.length === 0 ? (
         <EmptyState
-          title="No runs yet"
-          description="Run reconciliation to check payments against the ledger."
+          title={t("admin.pages.reconciliationPage.emptyTitle")}
+          description={t("admin.pages.reconciliationPage.emptyBody")}
         />
       ) : (
         <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
@@ -56,12 +68,13 @@ async function AdminReconciliationContent() {
                   {run.runNumber}
                 </Link>
                 <p className="text-xs text-muted-foreground">
-                  {new Date(run.createdAt).toLocaleString()} · {run.checkedCount} checked
+                  {new Date(run.createdAt).toLocaleString()} ·{" "}
+                  {t("admin.pages.reconciliationPage.checked", { count: run.checkedCount })}
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <Badge tone={run.findingCount === 0 ? "success" : "neutral"}>
-                  {run.findingCount} finding(s)
+                  {t("admin.pages.reconciliationPage.findings", { count: run.findingCount })}
                 </Badge>
                 <span className="text-xs text-muted-foreground">{run.status}</span>
               </div>

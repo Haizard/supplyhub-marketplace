@@ -3,9 +3,10 @@ import type { Metadata } from "next";
 import { VerifyFarmerForm } from "@/components/agriculture/forms";
 import { VerifySupplierForm } from "@/components/agriculture/supplier-forms";
 import { PageShell } from "@/components/storefront/page-shell";
-import { isFeatureEnabled } from "@/features/flags/service";
 import { listPendingFarmers } from "@/features/agriculture/queries";
 import { listPendingSuppliers } from "@/features/agriculture/supplier-queries";
+import { isFeatureEnabled } from "@/features/flags/service";
+import { getServerI18n } from "@/i18n/server";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -14,21 +15,25 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminAgriculturePage() {
-  await requireAdmin();
-  const enabled = await isFeatureEnabled("phase11.agricultureNetwork");
-  const [farmers, suppliers] = await Promise.all([listPendingFarmers(), listPendingSuppliers()]);
+  const [, enabled, farmers, suppliers, { t }] = await Promise.all([
+    requireAdmin(),
+    isFeatureEnabled("phase11.agricultureNetwork"),
+    listPendingFarmers(),
+    listPendingSuppliers(),
+    getServerI18n(),
+  ]);
 
   return (
     <PageShell className="space-y-6 py-8">
       <header>
-        <h1 className="font-display text-3xl tracking-tight">Agriculture verification</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Farmers must be verified before they can publish produce listings or submit offers.
-        </p>
+        <h1 className="font-display text-3xl tracking-tight">
+          {t("admin.pages.agriculture.title")}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t("admin.pages.agriculture.intro")}</p>
       </header>
       {!enabled ? (
         <p className="rounded-lg border border-border bg-surface-muted p-4 text-sm text-muted-foreground">
-          The agriculture network is not enabled yet.
+          {t("admin.pages.agriculture.disabled")}
         </p>
       ) : null}
       {farmers.map((farmer) => (
@@ -40,17 +45,20 @@ export default async function AdminAgriculturePage() {
             {farmer.name} · {farmer.email}
           </p>
           <p className="text-xs text-muted-foreground">
-            {[farmer.region, farmer.district].filter(Boolean).join(", ") || "Location not recorded"}
+            {[farmer.region, farmer.district].filter(Boolean).join(", ") ||
+              t("admin.pages.agriculture.locationMissing")}
           </p>
           <VerifyFarmerForm farmerId={farmer.id} />
         </article>
       ))}
       {farmers.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No pending farmers.</p>
+        <p className="text-sm text-muted-foreground">{t("admin.pages.agriculture.noFarmers")}</p>
       ) : null}
 
       <section className="space-y-3">
-        <h2 className="font-display text-lg font-medium">Suppliers awaiting verification</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("admin.pages.agriculture.suppliersTitle")}
+        </h2>
         {suppliers.map((supplier) => (
           <article
             key={supplier.id}
@@ -66,7 +74,9 @@ export default async function AdminAgriculturePage() {
           </article>
         ))}
         {suppliers.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No pending suppliers.</p>
+          <p className="text-sm text-muted-foreground">
+            {t("admin.pages.agriculture.noSuppliers")}
+          </p>
         ) : null}
       </section>
     </PageShell>

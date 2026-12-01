@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { PageShell } from "@/components/storefront/page-shell";
+import { Button } from "@/components/ui/button";
 import { PagedNav } from "@/components/ui/paged-nav";
 import { Select } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { AuditAction } from "@/generated/prisma/enums";
 import { parseEnumParam, searchParamValue } from "@/features/admin/filters";
 import { listAdminAuditEvents } from "@/features/admin/queries";
-import { pageCount, parsePage } from "@/lib/utils/pagination";
+import { AuditAction } from "@/generated/prisma/enums";
+import { getServerI18n } from "@/i18n/server";
 import { formatDate } from "@/lib/utils/format-date";
+import { pageCount, parsePage } from "@/lib/utils/pagination";
 import { requireAdmin } from "@/server/auth/guards";
 
 export const metadata: Metadata = { title: "Audit log", robots: { index: false, follow: false } };
@@ -17,7 +18,13 @@ const actions = Object.values(AuditAction);
 
 export default function AdminAuditPage({ searchParams }: PageProps<"/admin/audit">) {
   return (
-    <Suspense fallback={<PageShell className="pt-12">Loading audit events…</PageShell>}>
+    <Suspense
+      fallback={
+        <PageShell className="pt-12" role="status" aria-busy="true">
+          <div className="h-10 w-64 animate-pulse rounded-md bg-surface-muted" />
+        </PageShell>
+      }
+    >
       <AuditContent searchParams={searchParams} />
     </Suspense>
   );
@@ -29,7 +36,7 @@ async function AuditContent({
   searchParams: PageProps<"/admin/audit">["searchParams"];
 }) {
   await requireAdmin();
-  const params = await searchParams;
+  const [params, { t }] = await Promise.all([searchParams, getServerI18n()]);
   const action = parseEnumParam(params.action, actions);
   const page = parsePage(searchParamValue(params.page));
   const { total, events, page: currentPage } = await listAdminAuditEvents({ page, action });
@@ -37,19 +44,21 @@ async function AuditContent({
 
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <p className="eyebrow text-muted-foreground">Administration</p>
-      <h1 className="mt-3 font-display text-4xl font-medium tracking-[-0.04em]">Audit log.</h1>
+      <p className="eyebrow text-muted-foreground">{t("admin.eyebrow")}</p>
+      <h1 className="mt-3 font-display text-4xl font-medium tracking-[-0.04em]">
+        {t("admin.pages.audit.title")}
+      </h1>
       <p className="mt-3 text-sm text-muted-foreground">
-        {total.toLocaleString()} recorded events · newest first.
+        {t("admin.auditIntro", { count: total.toLocaleString() })}
       </p>
       <form
         action="/admin/audit"
         className="mt-7 grid max-w-xl gap-3 sm:grid-cols-[1fr_auto] sm:items-end"
       >
         <label className="grid gap-2 text-sm">
-          Action
+          {t("admin.pages.audit.action")}
           <Select name="action" defaultValue={action ?? ""}>
-            <option value="">All actions</option>
+            <option value="">{t("admin.pages.audit.allActions")}</option>
             {actions.map((value) => (
               <option key={value} value={value}>
                 {value.replaceAll("_", " ")}
@@ -58,7 +67,7 @@ async function AuditContent({
           </Select>
         </label>
         <Button type="submit" size="sm">
-          Filter
+          {t("admin.pages.common.filter")}
         </Button>
       </form>
       <ol className="mt-6 space-y-3">
@@ -68,9 +77,9 @@ async function AuditContent({
               <div>
                 <p className="font-mono text-xs tracking-wide">{event.action}</p>
                 <p className="mt-1 text-sm">
-                  {event.actor?.name ?? "System"}{" "}
+                  {event.actor?.name ?? t("admin.pages.audit.system")}{" "}
                   <span className="text-muted-foreground">
-                    on {event.targetType}
+                    {t("admin.pages.audit.onTarget", { type: event.targetType })}
                     {event.targetId ? ` · ${event.targetId}` : ""}
                   </span>
                 </p>
@@ -87,7 +96,7 @@ async function AuditContent({
       </ol>
       {events.length === 0 ? (
         <p className="mt-6 rounded-xl border border-border bg-surface p-8 text-center text-sm text-muted-foreground">
-          No audit events match this filter.
+          {t("admin.pages.audit.empty")}
         </p>
       ) : null}
       <PagedNav pathname="/admin/audit" params={{ action }} page={currentPage} pageCount={pages} />
