@@ -10,9 +10,11 @@ import { FormMessage } from "@/components/ui/form-message";
 import { Input } from "@/components/ui/input";
 import { signInAction } from "@/features/identity/actions";
 import { initialFormState } from "@/features/identity/form-state";
+import { useI18n } from "@/i18n/client";
 
 export function SignInForm({ next }: { next?: string }) {
   const [state, action] = useActionState(signInAction, initialFormState);
+  const { t } = useI18n();
   const emailError = state.fieldErrors?.email;
   const passwordError = state.fieldErrors?.password;
   const twoFactorError = state.fieldErrors?.twoFactorCode;
@@ -22,7 +24,7 @@ export function SignInForm({ next }: { next?: string }) {
       {next ? <input type="hidden" name="next" value={next} /> : null}
       <FormMessage state={state} />
 
-      <Field label="Email" htmlFor="sign-in-email" error={emailError}>
+      <Field label={t("auth.emailLabel")} htmlFor="sign-in-email" error={emailError}>
         <Input
           id="sign-in-email"
           name="email"
@@ -35,7 +37,7 @@ export function SignInForm({ next }: { next?: string }) {
         />
       </Field>
 
-      <Field label="Password" htmlFor="sign-in-password" error={passwordError}>
+      <Field label={t("auth.passwordLabel")} htmlFor="sign-in-password" error={passwordError}>
         <PasswordInput
           id="sign-in-password"
           name="password"
@@ -46,18 +48,14 @@ export function SignInForm({ next }: { next?: string }) {
         />
       </Field>
 
-      <Field
-        label="Authenticator or backup code (if enabled)"
-        htmlFor="sign-in-two-factor"
-        error={twoFactorError}
-      >
+      <Field label={t("auth.twoFactorLabel")} htmlFor="sign-in-two-factor" error={twoFactorError}>
         <Input
           id="sign-in-two-factor"
           name="twoFactorCode"
           type="text"
           autoComplete="one-time-code"
           maxLength={64}
-          placeholder="6-digit code or backup code"
+          placeholder={t("auth.codePlaceholder")}
           aria-invalid={twoFactorError ? true : undefined}
           aria-describedby={twoFactorError ? "sign-in-two-factor-error" : undefined}
         />
@@ -68,11 +66,11 @@ export function SignInForm({ next }: { next?: string }) {
           href="/forgot-password"
           className="rounded-sm text-sm font-medium text-accent underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
         >
-          Forgot password?
+          {t("auth.forgot")}
         </Link>
       </div>
 
-      <SubmitButton pendingLabel="Signing in…">Sign in</SubmitButton>
+      <SubmitButton pendingLabel={t("auth.signingIn")}>{t("auth.signInTitle")}</SubmitButton>
     </form>
   );
 }

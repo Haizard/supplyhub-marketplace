@@ -6,6 +6,10 @@ import { BottomNavSkeleton } from "@/components/storefront/skeletons";
 import { SkipLink } from "@/components/storefront/skip-link";
 import { listVendorSummaries } from "@/features/catalog/queries";
 
+// The registry copy is rendered in the reader's language, so these screens read
+// the locale cookie per request instead of forcing a static prerender.
+export const instant = false;
+
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <>

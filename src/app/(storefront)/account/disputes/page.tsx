@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { listBuyerDisputes, listDisputableOrders } from "@/features/disputes/queries";
-import { DISPUTE_STATUS_LABELS } from "@/features/disputes/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireCustomer } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -26,24 +26,23 @@ export default function AccountDisputesPage() {
 
 async function AccountDisputesContent() {
   const actor = await requireCustomer("/account/disputes");
-  const [disputes, orders] = await Promise.all([
+  const [disputes, orders, { t, formatDate }] = await Promise.all([
     listBuyerDisputes(actor.id),
     listDisputableOrders(actor.id),
+    getServerI18n(),
   ]);
 
   return (
     <PageShell className="space-y-6 py-8">
       <header>
-        <h1 className="font-display text-3xl tracking-tight">My disputes</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Raise a problem with an order and track the administrator&apos;s response.
-        </p>
+        <h1 className="font-display text-3xl tracking-tight">{t("account.disputes.title")}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t("account.disputes.intro")}</p>
       </header>
 
       {disputes.length === 0 ? (
         <EmptyState
-          title="No disputes"
-          description="If something is wrong with an order, open a dispute below."
+          title={t("account.disputes.emptyTitle")}
+          description={t("account.disputes.emptyBody")}
         />
       ) : (
         <ul className="space-y-3">
@@ -63,11 +62,14 @@ async function AccountDisputesContent() {
                   {dispute.reason} · {dispute.vendorName}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  Order {dispute.orderNumber} · {new Date(dispute.createdAt).toLocaleDateString()}
+                  {t("account.disputes.orderMeta", {
+                    number: dispute.orderNumber,
+                    date: formatDate(dispute.createdAt, { dateStyle: "medium" }),
+                  })}
                 </p>
               </div>
               <Badge tone={dispute.status === "RESOLVED" ? "success" : "neutral"}>
-                {DISPUTE_STATUS_LABELS[dispute.status]}
+                {t(`account.enums.disputeStatus.${dispute.status}`)}
               </Badge>
             </li>
           ))}
@@ -75,10 +77,8 @@ async function AccountDisputesContent() {
       )}
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Open a dispute</h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Choose an eligible order line and describe what went wrong.
-        </p>
+        <h2 className="font-display text-lg font-medium">{t("account.disputes.formTitle")}</h2>
+        <p className="mt-1 text-sm text-muted-foreground">{t("account.disputes.formBody")}</p>
         <div className="mt-4 max-w-xl">
           <OpenDisputeForm orders={orders} />
         </div>

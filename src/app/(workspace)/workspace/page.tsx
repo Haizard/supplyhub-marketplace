@@ -56,6 +56,7 @@ async function WorkspaceContent({
     ? availableExperiences({
         seller: Boolean(snapshot.seller),
         farmer: Boolean(snapshot.farmer),
+        supplier: Boolean(snapshot.supplier),
         logistics: Boolean(snapshot.logistics),
         buyer: true,
         courier: Boolean(snapshot.courier),
@@ -98,6 +99,8 @@ async function WorkspaceContent({
     buyerOpenOrders: snapshot.buyer.openOrders,
     savedProducts: snapshot.buyer.savedProducts,
     pendingAgreements: snapshot.farmer?.pendingAgreements ?? 0,
+    supplierQuotes: snapshot.supplier?.openQuotes ?? 0,
+    supplierOrders: snapshot.supplier?.paidOrders ?? 0,
     openOpportunities: snapshot.logistics?.openOpportunities ?? 0,
     logisticsCompanyId: snapshot.logistics?.companyId ?? null,
   });
@@ -360,6 +363,19 @@ function todaySummary(
       stats: [
         { label: t("workspace.pendingAgreements"), value: snapshot.farmer.pendingAgreements },
         { label: t("workspace.activeGroups"), value: snapshot.farmer.activeGroups },
+      ],
+    };
+  }
+
+  if (experience === "supplier" && snapshot.supplier) {
+    return {
+      eyebrow: t("workspace.supplierToday"),
+      value: String(snapshot.supplier.publishedServices),
+      label: t("workspace.publishedServices"),
+      note: t("workspace.supplierTodayNote"),
+      stats: [
+        { label: t("workspace.openQuotes"), value: snapshot.supplier.openQuotes },
+        { label: t("workspace.paidInputOrders"), value: snapshot.supplier.paidOrders },
       ],
     };
   }

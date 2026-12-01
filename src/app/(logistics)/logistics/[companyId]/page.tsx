@@ -295,10 +295,6 @@ async function PublicCompanyProfile({
 
   return (
     <PageShell className="space-y-8 py-8">
-      <Link href="/logistics" className="text-sm text-muted-foreground hover:text-foreground">
-        ← {t("logistics.public.back")}
-      </Link>
-
       <header className="rounded-2xl border border-border bg-surface p-6 sm:p-8">
         {company.coverImageUrl ? (
           <div className="relative mb-6 aspect-[16/7] overflow-hidden rounded-xl bg-surface-muted">

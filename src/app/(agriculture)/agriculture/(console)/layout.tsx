@@ -1,17 +1,26 @@
 import { Suspense } from "react";
 
 import { AgricultureConsole } from "@/components/agriculture/agriculture-shell";
+import { SkipLink } from "@/components/storefront/skip-link";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ToasterProvider } from "@/components/ui/toaster";
 import { getFarmerSummary } from "@/features/agriculture/queries";
 import { getSupplierProfile } from "@/features/agriculture/supplier-queries";
 import { getServerI18n } from "@/i18n/server";
 import { getSessionActor } from "@/server/auth/session";
 
+/**
+ * The farm console is a workspace, not a shop page: it carries its own rails and
+ * drops the storefront header, cart, and buyer bottom bar.
+ */
 export default function AgricultureConsoleLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<Skeleton className="mx-auto my-8 h-96 w-full max-w-[88rem]" />}>
-      <AgricultureConsoleChrome>{children}</AgricultureConsoleChrome>
-    </Suspense>
+    <ToasterProvider>
+      <SkipLink />
+      <Suspense fallback={<Skeleton className="mx-auto my-8 h-96 w-full max-w-[88rem]" />}>
+        <AgricultureConsoleChrome>{children}</AgricultureConsoleChrome>
+      </Suspense>
+    </ToasterProvider>
   );
 }
 

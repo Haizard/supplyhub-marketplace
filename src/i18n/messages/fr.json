@@ -145,7 +145,224 @@
     "signedIn": "Connecté",
     "studioWorkspace": "Espace studio",
     "b2bWorkspace": "Espace B2B",
-    "vendorApplications": "Candidatures vendeur"
+    "vendorApplications": "Candidatures vendeur",
+    "myDay": "Ma journée",
+    "home": {
+      "eyebrow": "Compte",
+      "greeting": "Ravi de vous revoir, {name}.",
+      "introVendor": "Votre profil, la vérification de votre e-mail, vos commandes et l'état de votre studio au même endroit.",
+      "introDefault": "Votre profil, la vérification de votre e-mail et vos commandes au même endroit.",
+      "role": {
+        "CUSTOMER": "Client",
+        "VENDOR": "Propriétaire de studio",
+        "ADMIN": "Administrateur"
+      },
+      "statusActive": "Actif",
+      "statusSuspended": "Suspendu",
+      "emailVerifiedBadge": "E-mail vérifié",
+      "noticeVerified": "Votre adresse e-mail est vérifiée. Merci.",
+      "noticeSent": "E-mail de vérification envoyé. Cherchez le lien dans votre boîte de réception ; il expire dans 24 heures.",
+      "noticeSlow": "Vous avez demandé des e-mails de vérification trop souvent. Patientez avant de réessayer.",
+      "noticeInvalid": "Ce lien de vérification est invalide ou a expiré. Demandez-en un nouveau ci-dessous.",
+      "noticeDeniedAdmin": "Cette page nécessite un accès administrateur.",
+      "noticeDeniedVendor": "Seuls les comptes clients sans studio existant peuvent demander un espace vendeur.",
+      "noticeDeniedCheckout": "Seuls les comptes clients peuvent passer commande. Les comptes studio et administrateur conservent leur rôle opérationnel.",
+      "noticeDeniedStudio": "Votre rôle professionnel n'inclut pas cette action. Demandez au propriétaire de l'entreprise de l'accorder.",
+      "identityTitle": "Identité",
+      "accountType": "Type de compte",
+      "phone": "Téléphone",
+      "phoneEmpty": "Non renseigné",
+      "memberSince": "Membre depuis",
+      "emailStatus": "État de l'e-mail",
+      "verified": "Vérifié",
+      "unverified": "Non vérifié",
+      "ordersTitle": "Commandes",
+      "ordersBody": "Chaque commande enregistre les prix et le stock vérifiés à cet instant. Les réservations sont libérées automatiquement à leur expiration.",
+      "viewOrders": "Voir vos commandes",
+      "installments": "Accords échelonnés",
+      "openCart": "Ouvrir votre panier",
+      "businessesTitle": "Entreprises",
+      "businessesBody": "Enregistrez une entreprise pour gérer succursales, personnel et rôles. Les propriétaires invitent les membres ; le personnel ne voit que l'entreprise à laquelle il appartient.",
+      "yourBusinesses": "Vos entreprises",
+      "registerBusiness": "Enregistrer une entreprise",
+      "emailTitle": "Vérification de l'e-mail",
+      "emailBody": "Une adresse vérifiée garantit la récupération du mot de passe et les notifications de compte.",
+      "confirmedAt": "Confirmé le {date}",
+      "emailPendingNotice": "Cette adresse n'est pas encore vérifiée. Demandez un lien et ouvrez-le sous 24 heures.",
+      "sendVerification": "Envoyer l'e-mail de vérification",
+      "sending": "Envoi…",
+      "studioTitle": "Studio",
+      "studioBody": "Votre espace de travail studio, examiné par un administrateur SupplyHub.",
+      "appliedAt": "Demandé le {date}",
+      "openStudio": "Ouvrir l'espace studio",
+      "securityTitle": "Sécurité",
+      "securityBody": "Les sessions durent sept jours. Réinitialiser votre mot de passe met fin à toutes les autres sessions.",
+      "resetLink": "Envoyer un lien de réinitialisation",
+      "sessionsTitle": "Sessions",
+      "sessionsBody": "Déconnectez-vous ici, ou terminez toutes les sessions, y compris sur d'autres appareils.",
+      "signingOut": "Déconnexion…",
+      "endingSessions": "Fin des sessions…",
+      "signOutEverywhere": "Se déconnecter partout",
+      "loadingAccount": "Chargement de votre compte",
+      "loading": "Chargement…"
+    },
+    "orders": {
+      "eyebrow": "Commandes",
+      "title": "Vos commandes",
+      "intro": "Chaque commande enregistre les prix et les stocks vérifiés au moment du paiement. Les réservations impayées sont libérées automatiquement à leur expiration.",
+      "trackDelivery": "Suivre la livraison",
+      "continueBrowsing": "Continuer les achats",
+      "emptyTitle": "Aucune commande pour l'instant",
+      "emptyBody": "Après le paiement, votre commande et sa réservation de stock apparaissent ici avec les prix exacts de ce moment.",
+      "browseCatalog": "Parcourir le catalogue",
+      "reviewCart": "Vérifier votre panier",
+      "meta": "{date} · {items} de {vendors}",
+      "itemsOne": "1 article",
+      "itemsOther": "{count} articles",
+      "studiosOne": "1 atelier",
+      "studiosOther": "{count} ateliers",
+      "loading": "Chargement de vos commandes"
+    },
+    "disputes": {
+      "title": "Mes litiges",
+      "intro": "Signalez un problème lié à une commande et suivez la réponse de l'administrateur.",
+      "emptyTitle": "Aucun litige",
+      "emptyBody": "Si une commande pose problème, ouvrez un litige ci-dessous.",
+      "formTitle": "Ouvrir un litige",
+      "formBody": "Choisissez une ligne de commande éligible et décrivez le problème.",
+      "orderMeta": "Commande {number} · {date}",
+      "loading": "Chargement de vos litiges",
+      "back": "Mes litiges",
+      "headerMeta": "{reason} · {vendor} · Commande {number}",
+      "originalTitle": "Signalement initial",
+      "conversationTitle": "Conversation",
+      "closed": "Statut du litige : {status}.",
+      "resolution": "Résolution : {note}"
+    },
+    "installments": {
+      "title": "Mes échéanciers",
+      "intro": "Consultez les conditions, l'acompte et l'échéancier. Aucun montant n'est débité depuis cette page.",
+      "empty": "Aucun échéancier pour l'instant.",
+      "seller": "Vendeur : {name}",
+      "outstanding": "Solde restant {amount} {currency}",
+      "nextDue": "prochaine échéance {date}",
+      "view": "Voir l'accord",
+      "summaryTitle": "Résumé du contrat",
+      "cashPrice": "Prix comptant",
+      "deposit": "Acompte ({mode})",
+      "totalPayable": "Total à payer",
+      "outstandingBalance": "Solde restant",
+      "schedule": "Échéancier",
+      "possession": "Remise",
+      "gracePeriod": "Délai de grâce",
+      "graceDays": "{count} jours",
+      "source": "Origine",
+      "latePolicy": "Politique de retard : {policy}",
+      "cancelled": "Annulé : {reason}",
+      "itemsTitle": "Articles",
+      "scheduleTitle": "Échéancier de paiement",
+      "colIndex": "#",
+      "colDue": "Échéance",
+      "colAmount": "Montant",
+      "colStatus": "Statut",
+      "paymentTitle": "Effectuer un paiement",
+      "historyTitle": "Historique des paiements",
+      "verified": "Vérifié le {date}",
+      "awaitingVerification": "En attente de vérification du prestataire",
+      "allocated": "affecté à l'échéance #{list}",
+      "continueAtProvider": "Continuer chez le prestataire",
+      "downloadReceipt": "Télécharger le reçu ({number})",
+      "noPayments": "Aucun paiement enregistré.",
+      "versionsTitle": "Versions du contrat",
+      "signatures": "Signatures : {list}",
+      "noSignatures": "aucune",
+      "readContract": "Lire le texte du contrat",
+      "noVersions": "Aucune version du contrat pour l'instant.",
+      "amendmentsTitle": "Avenants",
+      "noAmendments": "Aucun avenant proposé.",
+      "financingTitle": "Offres de financement",
+      "offered": "proposé {amount}",
+      "disputeTitle": "Ouvrir un litige",
+      "eventsTitle": "Historique de l'accord",
+      "snapshot": "Instantané figé du contrat"
+    },
+    "enums": {
+      "orderStatus": {
+        "AWAITING_PAYMENT": "En attente de paiement",
+        "PAID": "Payée",
+        "PROCESSING": "En préparation",
+        "SHIPPED": "Expédiée",
+        "DELIVERED": "Livrée",
+        "CANCELLED": "Annulée",
+        "EXPIRED": "Expirée"
+      },
+      "disputeStatus": {
+        "OPEN": "Ouvert",
+        "UNDER_REVIEW": "En cours d'examen",
+        "RESOLVED": "Résolu",
+        "REJECTED": "Rejeté"
+      },
+      "agreementStatus": {
+        "DRAFT": "Brouillon",
+        "PENDING_CUSTOMER_ACCEPTANCE": "En attente de votre accord",
+        "PENDING_DEPOSIT": "En attente de l'acompte",
+        "ACTIVE": "Active",
+        "OVERDUE": "En retard",
+        "COMPLETED": "Terminée",
+        "DEFAULTED": "En défaut",
+        "CANCELLED": "Annulée",
+        "DISPUTED": "Contestée"
+      },
+      "scheduleStatus": {
+        "PENDING": "En attente",
+        "PAID": "Payée",
+        "OVERDUE": "En retard",
+        "WAIVED": "Exonérée"
+      },
+      "paymentStatus": {
+        "PENDING": "En attente",
+        "VERIFIED": "Vérifié",
+        "FAILED": "Échoué",
+        "REFUNDED": "Remboursé"
+      },
+      "depositMode": {
+        "FIXED": "Montant fixe",
+        "PERCENTAGE": "Pourcentage"
+      },
+      "frequency": {
+        "WEEKLY": "Chaque semaine",
+        "BIWEEKLY": "Toutes les deux semaines",
+        "MONTHLY": "Chaque mois"
+      },
+      "possession": {
+        "IMMEDIATE": "Immédiate",
+        "AFTER_FULL_PAYMENT": "Après paiement intégral"
+      },
+      "source": {
+        "MARKETPLACE": "Place de marché",
+        "OFFLINE": "Hors ligne"
+      },
+      "documentStatus": {
+        "DRAFT": "Brouillon",
+        "PENDING_SIGNATURES": "En attente de signatures",
+        "SIGNED": "Signé",
+        "VOID": "Annulé"
+      },
+      "amendmentStatus": {
+        "PROPOSED": "Proposé",
+        "ACCEPTED": "Accepté",
+        "REJECTED": "Refusé"
+      },
+      "financingStatus": {
+        "DRAFT": "Brouillon",
+        "SUBMITTED": "Soumis",
+        "APPROVED": "Approuvé",
+        "DECLINED": "Refusé",
+        "ACCEPTED": "Accepté",
+        "FUNDED": "Financé",
+        "CANCELLED": "Annulée"
+      }
+    }
   },
   "cart": {
     "cart": "Panier",
@@ -501,7 +718,8 @@
     "verifying": "Vérification en cours…",
     "verifyEmail": "Vérifier l'e-mail",
     "wrongAccount": "Mauvais compte ?",
-    "signInAgain": "Se reconnecter"
+    "signInAgain": "Se reconnecter",
+    "twoFactorLabel": "Code d'authentification ou code de secours (si activé)"
   },
   "studio": {
     "nav": "Navigation du studio",
@@ -658,7 +876,22 @@
     "reconciliation": "Reconciliation",
     "logistics": "Logistics",
     "logisticsMarketplace": "Dispatch marketplace",
-    "providers": "Prestataires"
+    "providers": "Prestataires",
+    "overview": "Vue d'ensemble",
+    "backOffice": "Back-office",
+    "storefront": "Boutique",
+    "sections": "Sections",
+    "groups": {
+      "operations": "Opérations",
+      "money": "Finances",
+      "trust": "Confiance",
+      "catalog": "Catalogue",
+      "platform": "Plateforme"
+    },
+    "gateSignedOutTitle": "Connectez-vous pour ouvrir le back-office.",
+    "gateSignedOutBody": "L'administration est réservée aux comptes du personnel connectés.",
+    "gateDeniedTitle": "L'accès au back-office est restreint.",
+    "gateDeniedBody": "Votre compte n'a pas accès à l'administration. Votre espace de travail contient tout ce que votre rôle permet."
   },
   "experience": {
     "eyebrow": "Confiance & expérience",
@@ -1303,7 +1536,8 @@
       "logistics": "Logistique",
       "seller": "Vendre",
       "buyer": "Acheter",
-      "courier": "Livrer"
+      "courier": "Livrer",
+      "supplier": "Fournitures"
     },
     "tasksTitle": "Que voulez-vous faire ?",
     "tasksSubtitle": "Choisissez une tâche, le reste est à un geste.",
@@ -1345,7 +1579,15 @@
       "myDeliveries": "Mes livraisons",
       "myDeliveriesBody": "Récupérez, livrez et confirmez",
       "myEarnings": "Mes gains",
-      "myEarningsBody": "Chaque course terminée et sa rémunération"
+      "myEarningsBody": "Chaque course terminée et sa rémunération",
+      "quoteRequests": "Répondre aux demandes de devis",
+      "quoteRequestsBody": "Des agriculteurs attendent votre prix pour une réservation.",
+      "inputOrders": "Traiter les commandes d'intrants",
+      "inputOrdersBody": "Semences, engrais et outils payés, en attente de préparation.",
+      "publishService": "Publier un service",
+      "publishServiceBody": "Proposez machines, main-d'œuvre ou conseil avec un tarif et une zone.",
+      "myInputs": "Gérer votre catalogue d'intrants",
+      "myInputsBody": "Stock, prix et minimum de commande pour chaque intrant vendu."
     },
     "actions": {
       "farmDelivery": "Transporter la récolte",
@@ -1367,7 +1609,9 @@
       "requestQuantities": "Demander des quantités",
       "requestQuantitiesBody": "Demandez un prix de gros",
       "messageSeller": "Écrire au vendeur",
-      "messageSellerBody": "Posez vos questions avant d'acheter"
+      "messageSellerBody": "Posez vos questions avant d'acheter",
+      "addInput": "Ajouter un intrant",
+      "addInputBody": "Mettez en ligne semences, engrais ou matériel à commander."
     },
     "attentionTitle": "Demande votre attention",
     "attentionBody": "Seulement l'urgent aujourd'hui.",
@@ -1390,7 +1634,11 @@
       "buyerOrders": "{count} commandes en route",
       "buyerOrdersBody": "Suivez-les depuis votre compte.",
       "saved": "{count} produits enregistrés",
-      "savedBody": "Ils vous attendent dans vos favoris."
+      "savedBody": "Ils vous attendent dans vos favoris.",
+      "quotes": "{count} demandes de devis en attente",
+      "quotesBody": "Un agriculteur attend votre prix pour une réservation.",
+      "inputOrders": "{count} commandes d'intrants payées à préparer",
+      "inputOrdersBody": "Paiement reçu ; préparez la commande pour livraison ou retrait."
     },
     "startHereTitle": "Commencez ici",
     "startHereBody": "Trois petites étapes pour lancer votre activité.",
@@ -1463,7 +1711,12 @@
       "activities": "Activités",
       "messages": "Messages",
       "more": "Plus"
-    }
+    },
+    "supplierToday": "L'activité fournitures aujourd'hui",
+    "supplierTodayNote": "Les demandes de devis et les commandes payées font avancer votre activité.",
+    "publishedServices": "Services publiés",
+    "openQuotes": "Devis en attente",
+    "paidInputOrders": "Commandes d'intrants payées"
   },
   "agriculture": {
     "sell": "Vendez votre production",
@@ -1602,6 +1855,7 @@
       "title": "Votre activité d'intrants",
       "description": "Services, catalogue d'intrants et réservations assurés pour les fermes du réseau.",
       "manageProfile": "Modifier le profil",
+      "publishLocked": "La publication s'active dès qu'un administrateur vérifie votre activité. Vous pouvez préparer les détails dès maintenant.",
       "disabled": "Le réseau agricole n'est pas encore activé.",
       "stats": {
         "verification": "Vérification",
@@ -1924,5 +2178,28 @@
     "reject": "Rejeter",
     "deciding": "Enregistrement...",
     "decisionsTitle": "Décisions récentes"
+  },
+  "courier": {
+    "backToWorkspace": "Espace de travail",
+    "title": "Studio coursier",
+    "signInTitle": "Connectez-vous pour voir votre studio coursier.",
+    "signInBody": "Les coursiers se connectent avec leur compte SupplyHub pour consulter et mettre à jour les livraisons.",
+    "signInAction": "Se connecter",
+    "registerIntro": "Inscrivez-vous comme coursier pour recevoir les livraisons du marché et de ses entreprises.",
+    "meta": "{name} · {code} · {trips} courses terminées · note {rating}",
+    "verification": "Vérification : {status}",
+    "vehicle": "Véhicule {type} {plate}",
+    "noVehicle": "Aucun véhicule enregistré",
+    "awaitingApproval": "En attente de l'approbation de l'administrateur.",
+    "myDeliveries": "Mes livraisons",
+    "noDeliveries": "Aucune livraison attribuée.",
+    "noDeliveriesBody": "Lorsqu'un administrateur vous attribue une course, son suivi et ses actions apparaissent ici.",
+    "jobMeta": "{distance} km · {fee} {currency} · attribuée {date}",
+    "openTracking": "Ouvrir le suivi en direct",
+    "lastPing": "Dernier signal : {coords}",
+    "myEarnings": "Mes gains",
+    "noEarnings": "Pas encore de gains.",
+    "noEarningsBody": "Les livraisons terminées apparaîtront ici.",
+    "loading": "Chargement du studio coursier"
   }
 }

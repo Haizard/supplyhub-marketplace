@@ -145,7 +145,224 @@
     "signedIn": "تم تسجيل الدخول",
     "studioWorkspace": "مساحة عمل الاستوديو",
     "b2bWorkspace": "مساحة عمل B2B",
-    "vendorApplications": "طلبات انضمام البائعين"
+    "vendorApplications": "طلبات انضمام البائعين",
+    "myDay": "يومي",
+    "home": {
+      "eyebrow": "الحساب",
+      "greeting": "سعيد برؤيتك، {name}.",
+      "introVendor": "ملفك وتأكيد بريدك وطلباتك وحالة استوديوك في مكان واحد.",
+      "introDefault": "ملفك وتأكيد بريدك وطلباتك في مكان واحد.",
+      "role": {
+        "CUSTOMER": "عميل",
+        "VENDOR": "مالك استوديو",
+        "ADMIN": "مسؤول"
+      },
+      "statusActive": "نشط",
+      "statusSuspended": "موقوف",
+      "emailVerifiedBadge": "البريد مؤكَّد",
+      "noticeVerified": "تم تأكيد عنوان بريدك. شكرًا لك.",
+      "noticeSent": "أُرسل بريد التأكيد. تحقق من صندوقك بحثًا عن الرابط، وينتهي خلال 24 ساعة.",
+      "noticeSlow": "طلبت رسائل تأكيد أكثر من اللازم. انتظر قليلًا قبل المحاولة مجددًا.",
+      "noticeInvalid": "رابط التأكيد غير صالح أو منتهي الصلاحية. اطلب رابطًا جديدًا أدناه.",
+      "noticeDeniedAdmin": "تلك الصفحة تتطلب صلاحية مسؤول.",
+      "noticeDeniedVendor": "يمكن لحسابات العملاء التي لا تملك استوديو فقط التقديم على مساحة بائع.",
+      "noticeDeniedCheckout": "حسابات العملاء فقط يمكنها تقديم الطلبات. تحتفظ حسابات الاستوديو والمسؤولين بدورها التشغيلي.",
+      "noticeDeniedStudio": "دورك في العمل لا يتضمن هذا الإجراء. اطلب من مالك العمل منحك إياه.",
+      "identityTitle": "الهوية",
+      "accountType": "نوع الحساب",
+      "phone": "الهاتف",
+      "phoneEmpty": "غير مضاف",
+      "memberSince": "عضو منذ",
+      "emailStatus": "حالة البريد",
+      "verified": "مؤكَّد",
+      "unverified": "غير مؤكَّد",
+      "ordersTitle": "الطلبات",
+      "ordersBody": "كل عملية شراء تسجّل الأسعار والمخزون كما كانت لحظتها. تُحرَّر الحجوزات تلقائيًا عند انتهائها.",
+      "viewOrders": "عرض طلباتك",
+      "installments": "اتفاقيات التقسيط",
+      "openCart": "افتح سلتك",
+      "businessesTitle": "الأعمال",
+      "businessesBody": "سجّل عملًا لإدارة الفروع والموظفين والأدوار. المالكون يدعون الأعضاء؛ والموظفون يرون العمل الذي ينتمون إليه فقط.",
+      "yourBusinesses": "أعمالك",
+      "registerBusiness": "تسجيل عمل",
+      "emailTitle": "تأكيد البريد الإلكتروني",
+      "emailBody": "العنوان المؤكَّد يبقي استعادة كلمة المرور وإشعارات الحساب عاملة.",
+      "confirmedAt": "تم التأكيد {date}",
+      "emailPendingNotice": "هذا العنوان غير مؤكَّد بعد. اطلب رابطًا وافتحه خلال 24 ساعة.",
+      "sendVerification": "إرسال بريد التأكيد",
+      "sending": "جارٍ الإرسال…",
+      "studioTitle": "الاستوديو",
+      "studioBody": "مساحة عملك في الاستوديو، يراجعها مسؤول SupplyHub.",
+      "appliedAt": "قُدِّم {date}",
+      "openStudio": "فتح مساحة عمل الاستوديو",
+      "securityTitle": "الأمان",
+      "securityBody": "تدوم الجلسات سبعة أيام. إعادة تعيين كلمة المرور تُنهي كل جلسة أخرى.",
+      "resetLink": "إرسال رابط إعادة تعيين كلمة المرور",
+      "sessionsTitle": "الجلسات",
+      "sessionsBody": "سجّل الخروج هنا، أو أنهِ كل الجلسات بما فيها الأجهزة الأخرى.",
+      "signingOut": "جارٍ تسجيل الخروج…",
+      "endingSessions": "جارٍ إنهاء الجلسات…",
+      "signOutEverywhere": "تسجيل الخروج من كل مكان",
+      "loadingAccount": "جارٍ تحميل حسابك",
+      "loading": "جارٍ التحميل…"
+    },
+    "orders": {
+      "eyebrow": "الطلبات",
+      "title": "طلباتك",
+      "intro": "يسجّل كل طلب الأسعار والمخزون اللذين تم التحقق منهما عند الدفع. يُحرَّر الحجز غير المدفوع تلقائيًا عند انتهاء صلاحيته.",
+      "trackDelivery": "تتبّع التوصيل",
+      "continueBrowsing": "متابعة التصفح",
+      "emptyTitle": "لا توجد طلبات بعد",
+      "emptyBody": "عند إتمام الدفع، يظهر طلبك وحجز المخزون هنا بالأسعار الدقيقة في تلك اللحظة.",
+      "browseCatalog": "تصفّح الكتالوج",
+      "reviewCart": "راجع سلّتك",
+      "meta": "{date} · {items} من {vendors}",
+      "itemsOne": "عنصر واحد",
+      "itemsOther": "{count} عناصر",
+      "studiosOne": "استوديو واحد",
+      "studiosOther": "{count} استوديوهات",
+      "loading": "جارٍ تحميل طلباتك"
+    },
+    "disputes": {
+      "title": "نزاعاتي",
+      "intro": "أبلغ عن مشكلة في طلب وتابع ردّ المسؤول.",
+      "emptyTitle": "لا توجد نزاعات",
+      "emptyBody": "إذا كان هناك خطب ما في طلب، افتح نزاعًا أدناه.",
+      "formTitle": "فتح نزاع",
+      "formBody": "اختر بندًا مؤهلًا من الطلب وصف ما حدث.",
+      "orderMeta": "الطلب {number} · {date}",
+      "loading": "جارٍ تحميل نزاعاتك",
+      "back": "نزاعاتي",
+      "headerMeta": "{reason} · {vendor} · الطلب {number}",
+      "originalTitle": "التقرير الأصلي",
+      "conversationTitle": "المحادثة",
+      "closed": "حالة النزاع: {status}.",
+      "resolution": "الحل: {note}"
+    },
+    "installments": {
+      "title": "اتفاقيات الأقساط",
+      "intro": "راجع الشروط والعربون وجداول الدفع. لا يتم تحصيل أي مبلغ من هذه الصفحة.",
+      "empty": "لا توجد اتفاقيات أقساط بعد.",
+      "seller": "البائع: {name}",
+      "outstanding": "المتبقي {amount} {currency}",
+      "nextDue": "الدفعة القادمة {date}",
+      "view": "عرض الاتفاقية",
+      "summaryTitle": "ملخص العقد",
+      "cashPrice": "السعر النقدي",
+      "deposit": "العربون ({mode})",
+      "totalPayable": "إجمالي المستحق",
+      "outstandingBalance": "الرصيد المتبقي",
+      "schedule": "الجدول",
+      "possession": "التسليم",
+      "gracePeriod": "فترة السماح",
+      "graceDays": "{count} يومًا",
+      "source": "المصدر",
+      "latePolicy": "سياسة التأخر في السداد: {policy}",
+      "cancelled": "ملغاة: {reason}",
+      "itemsTitle": "العناصر",
+      "scheduleTitle": "جدول الدفع",
+      "colIndex": "#",
+      "colDue": "تاريخ الاستحقاق",
+      "colAmount": "المبلغ",
+      "colStatus": "الحالة",
+      "paymentTitle": "إجراء دفعة",
+      "historyTitle": "سجل المدفوعات",
+      "verified": "تم التحقق {date}",
+      "awaitingVerification": "بانتظار تحقق المزوّد",
+      "allocated": "مخصصة للقسط #{list}",
+      "continueAtProvider": "المتابعة لدى المزوّد",
+      "downloadReceipt": "تنزيل الإيصال ({number})",
+      "noPayments": "لا توجد مدفوعات مسجلة.",
+      "versionsTitle": "إصدارات العقد",
+      "signatures": "التوقيعات: {list}",
+      "noSignatures": "لا يوجد",
+      "readContract": "قراءة نص العقد",
+      "noVersions": "لا توجد إصدارات للعقد بعد.",
+      "amendmentsTitle": "التعديلات",
+      "noAmendments": "لا توجد تعديلات مقترحة.",
+      "financingTitle": "عروض التمويل",
+      "offered": "معروض {amount}",
+      "disputeTitle": "فتح نزاع",
+      "eventsTitle": "سجل الاتفاقية",
+      "snapshot": "لقطة العقد المجمّدة"
+    },
+    "enums": {
+      "orderStatus": {
+        "AWAITING_PAYMENT": "بانتظار الدفع",
+        "PAID": "مدفوع",
+        "PROCESSING": "قيد المعالجة",
+        "SHIPPED": "تم الشحن",
+        "DELIVERED": "تم التوصيل",
+        "CANCELLED": "ملغى",
+        "EXPIRED": "منتهي"
+      },
+      "disputeStatus": {
+        "OPEN": "مفتوح",
+        "UNDER_REVIEW": "قيد المراجعة",
+        "RESOLVED": "تم الحل",
+        "REJECTED": "مرفوض"
+      },
+      "agreementStatus": {
+        "DRAFT": "مسودة",
+        "PENDING_CUSTOMER_ACCEPTANCE": "بانتظار موافقتك",
+        "PENDING_DEPOSIT": "بانتظار العربون",
+        "ACTIVE": "نشط",
+        "OVERDUE": "متأخر السداد",
+        "COMPLETED": "مكتمل",
+        "DEFAULTED": "متعثر",
+        "CANCELLED": "ملغى",
+        "DISPUTED": "متنازع عليه"
+      },
+      "scheduleStatus": {
+        "PENDING": "معلّق",
+        "PAID": "مدفوع",
+        "OVERDUE": "متأخر",
+        "WAIVED": "معفى"
+      },
+      "paymentStatus": {
+        "PENDING": "معلّق",
+        "VERIFIED": "موثّق",
+        "FAILED": "فشل",
+        "REFUNDED": "مسترد"
+      },
+      "depositMode": {
+        "FIXED": "مبلغ ثابت",
+        "PERCENTAGE": "نسبة مئوية"
+      },
+      "frequency": {
+        "WEEKLY": "أسبوعيًا",
+        "BIWEEKLY": "كل أسبوعين",
+        "MONTHLY": "شهريًا"
+      },
+      "possession": {
+        "IMMEDIATE": "فورًا",
+        "AFTER_FULL_PAYMENT": "بعد السداد الكامل"
+      },
+      "source": {
+        "MARKETPLACE": "السوق",
+        "OFFLINE": "خارج الإنترنت"
+      },
+      "documentStatus": {
+        "DRAFT": "مسودة",
+        "PENDING_SIGNATURES": "بانتظار التوقيعات",
+        "SIGNED": "موقّع",
+        "VOID": "لاغٍ"
+      },
+      "amendmentStatus": {
+        "PROPOSED": "مقترح",
+        "ACCEPTED": "مقبول",
+        "REJECTED": "مرفوض"
+      },
+      "financingStatus": {
+        "DRAFT": "مسودة",
+        "SUBMITTED": "مقدّم",
+        "APPROVED": "معتمد",
+        "DECLINED": "مرفوض",
+        "ACCEPTED": "مقبول",
+        "FUNDED": "ممول",
+        "CANCELLED": "ملغى"
+      }
+    }
   },
   "cart": {
     "cart": "السلة",
@@ -501,7 +718,8 @@
     "verifying": "جارٍ التحقق…",
     "verifyEmail": "التحقق من البريد الإلكتروني",
     "wrongAccount": "حساب خاطئ؟",
-    "signInAgain": "تسجيل الدخول مجدداً"
+    "signInAgain": "تسجيل الدخول مجدداً",
+    "twoFactorLabel": "رمز المصادقة أو رمز احتياطي (إن كان مفعّلًا)"
   },
   "studio": {
     "nav": "تنقّل الاستوديو",
@@ -658,7 +876,22 @@
     "reconciliation": "Reconciliation",
     "logistics": "Logistics",
     "logisticsMarketplace": "Dispatch marketplace",
-    "providers": "المزوّدون"
+    "providers": "المزوّدون",
+    "overview": "نظرة عامة",
+    "backOffice": "المكتب الإداري",
+    "storefront": "المتجر",
+    "sections": "الأقسام",
+    "groups": {
+      "operations": "العمليات",
+      "money": "المال",
+      "trust": "الثقة",
+      "catalog": "الكتالوج",
+      "platform": "المنصة"
+    },
+    "gateSignedOutTitle": "سجّل الدخول لفتح المكتب الخلفي.",
+    "gateSignedOutBody": "الإدارة مقصورة على حسابات الموظفين المسجّلة.",
+    "gateDeniedTitle": "الوصول إلى المكتب الخلفي مقيّد.",
+    "gateDeniedBody": "لا يملك حسابك صلاحية الإدارة. مساحة عملك تضم كل ما يمكن لدورك القيام به."
   },
   "experience": {
     "eyebrow": "الثقة والتجربة",
@@ -1303,7 +1536,8 @@
       "logistics": "الخدمات اللوجستية",
       "seller": "البيع",
       "buyer": "الشراء",
-      "courier": "التوصيل"
+      "courier": "التوصيل",
+      "supplier": "المستلزمات"
     },
     "tasksTitle": "ماذا تريد أن تفعل؟",
     "tasksSubtitle": "اختر مهمة واحدة، والباقي على بُعد نقرة.",
@@ -1345,7 +1579,15 @@
       "myDeliveries": "توصيلاتي",
       "myDeliveriesBody": "استلم، وصّل، وأكّد التسليم",
       "myEarnings": "أرباحي",
-      "myEarningsBody": "كل رحلة مكتملة وأجرتها"
+      "myEarningsBody": "كل رحلة مكتملة وأجرتها",
+      "quoteRequests": "الرد على طلبات الأسعار",
+      "quoteRequestsBody": "مزارعون ينتظرون سعرك لحجز.",
+      "inputOrders": "تنفيذ طلبات المستلزمات",
+      "inputOrdersBody": "بذور وأسمدة وأدوات مدفوعة وبانتظار التنفيذ.",
+      "publishService": "نشر خدمة",
+      "publishServiceBody": "أدرج آلات أو عمالة أو استشارة مع السعر ومنطقة الخدمة.",
+      "myInputs": "إدارة كتالوج المستلزمات",
+      "myInputsBody": "المخزون والأسعار والحد الأدنى للطلب لكل مستلزم يُباع."
     },
     "actions": {
       "farmDelivery": "انقل المحصول",
@@ -1367,7 +1609,9 @@
       "requestQuantities": "اطلب كميات",
       "requestQuantitiesBody": "اسأل عن سعر الجملة",
       "messageSeller": "راسل البائع",
-      "messageSellerBody": "اسأل قبل الشراء"
+      "messageSellerBody": "اسأل قبل الشراء",
+      "addInput": "إضافة مستلزم",
+      "addInputBody": "أدرج بذورًا أو أسمدة أو معدات ليطلبها المزارعون."
     },
     "attentionTitle": "يحتاج انتباهك",
     "attentionBody": "ما هو عاجل اليوم فقط.",
@@ -1390,7 +1634,11 @@
       "buyerOrders": "{count} طلبات في الطريق",
       "buyerOrdersBody": "تابعها من حسابك.",
       "saved": "{count} منتجات محفوظة",
-      "savedBody": "تنتظرك في قائمة الأمنيات."
+      "savedBody": "تنتظرك في قائمة الأمنيات.",
+      "quotes": "{count} طلب سعر بانتظارك",
+      "quotesBody": "مزارع طلب سعرك لحجز.",
+      "inputOrders": "{count} طلب مستلزمات مدفوع للتحضير",
+      "inputOrdersBody": "تم الدفع؛ جهّز الطلب للتوصيل أو الاستلام."
     },
     "startHereTitle": "ابدأ من هنا",
     "startHereBody": "ثلاث خطوات صغيرة لتحريك عملك.",
@@ -1463,7 +1711,12 @@
       "activities": "الأنشطة",
       "messages": "الرسائل",
       "more": "المزيد"
-    }
+    },
+    "supplierToday": "أعمال المستلزمات اليوم",
+    "supplierTodayNote": "طلبات الأسعار والطلبات المدفوعة هي العمل الذي يحرّك أعمالك.",
+    "publishedServices": "الخدمات المنشورة",
+    "openQuotes": "عروض أسعار مفتوحة",
+    "paidInputOrders": "طلبات مستلزمات مدفوعة"
   },
   "agriculture": {
     "sell": "بِع محاصيلك",
@@ -1602,6 +1855,7 @@
       "title": "أعمال مستلزماتك",
       "description": "الخدمات وكتالوج المستلزمات والحجوزات التي تنفذها للمزارع في الشبكة.",
       "manageProfile": "تعديل الملف",
+      "publishLocked": "يتاح النشر بعد أن يتحقق المسؤول من نشاطك. يمكنك تجهيز التفاصيل الآن.",
       "disabled": "شبكة الزراعة غير مفعّلة بعد.",
       "stats": {
         "verification": "التحقق",
@@ -1924,5 +2178,28 @@
     "reject": "رفض",
     "deciding": "جارٍ الحفظ...",
     "decisionsTitle": "القرارات الأخيرة"
+  },
+  "courier": {
+    "backToWorkspace": "مساحة العمل",
+    "title": "استوديو التوصيل",
+    "signInTitle": "سجّل الدخول لعرض استوديو التوصيل.",
+    "signInBody": "يسجّل المندوبون الدخول بحساب SupplyHub لعرض التوصيلات وتحديثها.",
+    "signInAction": "تسجيل الدخول",
+    "registerIntro": "سجّل كمندوب توصيل لتصلك التوصيلات من السوق وأعماله.",
+    "meta": "{name} · {code} · {trips} رحلة مكتملة · التقييم {rating}",
+    "verification": "التحقق: {status}",
+    "vehicle": "مركبة {type} {plate}",
+    "noVehicle": "لا مركبة مسجّلة",
+    "awaitingApproval": "بانتظار موافقة المسؤول.",
+    "myDeliveries": "توصيلاتي",
+    "noDeliveries": "لا توجد توصيلات مسندة.",
+    "noDeliveriesBody": "عندما يسند إليك المسؤول مهمة، سيظهر تتبعها وإجراءاتها هنا.",
+    "jobMeta": "{distance} كم · {fee} {currency} · أُسندت {date}",
+    "openTracking": "فتح التتبع المباشر",
+    "lastPing": "آخر إشارة: {coords}",
+    "myEarnings": "أرباحي",
+    "noEarnings": "لا أرباح بعد.",
+    "noEarningsBody": "ستظهر التوصيلات المكتملة هنا.",
+    "loading": "جارٍ تحميل استوديو التوصيل"
   }
 }

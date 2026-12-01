@@ -69,6 +69,12 @@ export function AccountMenuView({ actor }: { actor: Actor | null }) {
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
+          <Link href="/workspace" className="w-full">
+            <LayoutDashboard className="size-4" aria-hidden="true" />
+            {t("account.myDay")}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem asChild>
           <Link href="/account" className="w-full">
             <UserRound className="size-4" aria-hidden="true" />
             {t("account.account")}

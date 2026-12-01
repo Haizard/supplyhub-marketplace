@@ -85,18 +85,20 @@ export function ConsoleShell({
         </PageShell>
       </div>
 
-      <PageShell className="grid gap-6 py-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
-        <aside className="min-w-0 self-start lg:sticky lg:top-32">
-          <ConsoleSidebar groups={groups} sectionsLabel={sectionsLabel} />
-          {footnote ? (
-            <p className="mt-3 hidden px-1 font-mono text-[0.5625rem] leading-5 tracking-[0.12em] text-muted-foreground uppercase lg:block">
-              {footnote}
-            </p>
-          ) : null}
-        </aside>
+      <main id="main">
+        <PageShell className="grid gap-6 py-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
+          <aside className="min-w-0 self-start lg:sticky lg:top-32">
+            <ConsoleSidebar groups={groups} sectionsLabel={sectionsLabel} />
+            {footnote ? (
+              <p className="mt-3 hidden px-1 font-mono text-[0.5625rem] leading-5 tracking-[0.12em] text-muted-foreground uppercase lg:block">
+                {footnote}
+              </p>
+            ) : null}
+          </aside>
 
-        <div className="min-w-0">{children}</div>
-      </PageShell>
+          <div className="min-w-0">{children}</div>
+        </PageShell>
+      </main>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { PageShell } from "@/components/storefront/page-shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { listBuyerInstallments } from "@/features/installments/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireActor } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -15,19 +16,26 @@ export const metadata: Metadata = {
 
 export default async function BuyerInstallmentsPage() {
   const actor = await requireActor("/account/installments");
-  const agreements = await listBuyerInstallments(actor.id);
+  const [agreements, { t, formatDate }] = await Promise.all([
+    listBuyerInstallments(actor.id),
+    getServerI18n(),
+  ]);
+
+  function label(group: string, value: string): string {
+    const key = `account.enums.${group}.${value}`;
+    const translated = t(key);
+    return translated === key ? value : translated;
+  }
 
   return (
     <PageShell className="space-y-6 py-8">
       <header>
-        <h1 className="font-display text-3xl tracking-tight">My installment agreements</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Review terms, deposits and payment schedules. Nothing is charged from this page.
-        </p>
+        <h1 className="font-display text-3xl tracking-tight">{t("account.installments.title")}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{t("account.installments.intro")}</p>
       </header>
 
       {agreements.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No installment agreements yet.</p>
+        <p className="text-sm text-muted-foreground">{t("account.installments.empty")}</p>
       ) : null}
 
       {agreements.map((agreement) => (
@@ -38,21 +46,30 @@ export default async function BuyerInstallmentsPage() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p className="font-mono text-sm">{agreement.agreementNumber}</p>
-              <p className="text-sm text-muted-foreground">Seller: {agreement.counterpartyName}</p>
+              <p className="text-sm text-muted-foreground">
+                {t("account.installments.seller", { name: agreement.counterpartyName })}
+              </p>
               <p className="text-xs text-muted-foreground">
-                Outstanding {agreement.outstandingBalance} {agreement.currency}
+                {t("account.installments.outstanding", {
+                  amount: agreement.outstandingBalance,
+                  currency: agreement.currency,
+                })}
                 {agreement.nextDueDate
-                  ? ` · next due ${new Date(agreement.nextDueDate).toLocaleDateString()}`
+                  ? ` · ${t("account.installments.nextDue", {
+                      date: formatDate(agreement.nextDueDate, { dateStyle: "medium" }),
+                    })}`
                   : ""}
               </p>
             </div>
             <Badge tone={agreement.status === "ACTIVE" ? "success" : "neutral"}>
-              {agreement.status}
+              {label("agreementStatus", agreement.status)}
             </Badge>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild variant="secondary" size="sm">
-              <Link href={`/account/installments/${agreement.id}`}>View agreement</Link>
+              <Link href={`/account/installments/${agreement.id}`}>
+                {t("account.installments.view")}
+              </Link>
             </Button>
             {agreement.status === "PENDING_CUSTOMER_ACCEPTANCE" ? (
               <AcceptInstallmentForm agreementId={agreement.id} />

@@ -49,6 +49,16 @@ export interface FarmerSnapshot {
   activeGroups: number;
 }
 
+export interface SupplierSnapshot {
+  supplierId: string;
+  businessName: string;
+  verificationStatus: string;
+  publishedServices: number;
+  publishedInputs: number;
+  openQuotes: number;
+  paidOrders: number;
+}
+
 export interface LogisticsSnapshot {
   companyId: string;
   companyName: string;
@@ -62,6 +72,7 @@ export interface WorkspaceSnapshot {
   business: { id: string; name: string } | null;
   seller: SellerSnapshot | null;
   farmer: FarmerSnapshot | null;
+  supplier: SupplierSnapshot | null;
   logistics: LogisticsSnapshot | null;
   buyer: BuyerSnapshot;
   courier: CourierSnapshot | null;
@@ -89,7 +100,7 @@ export async function getWorkspaceSnapshot(actor: Actor): Promise<WorkspaceSnaps
     vendor: actor.vendor,
   });
 
-  const [memberships, agent, farmer, logisticsMember] = await Promise.all([
+  const [memberships, agent, farmer, supplierRow, logisticsMember] = await Promise.all([
     listBusinessesForUser(actor.id),
     database.deliveryAgent.findFirst({
       where: { userId: actor.id },
@@ -98,6 +109,10 @@ export async function getWorkspaceSnapshot(actor: Actor): Promise<WorkspaceSnaps
     database.agricultureFarmer.findUnique({
       where: { userId: actor.id },
       select: { id: true, verificationStatus: true, region: true },
+    }),
+    database.agriculturalSupplier.findUnique({
+      where: { userId: actor.id },
+      select: { id: true, businessName: true, verificationStatus: true },
     }),
     database.logisticsCompanyMember.findFirst({
       where: { userId: actor.id, status: "ACTIVE" },
@@ -113,6 +128,7 @@ export async function getWorkspaceSnapshot(actor: Actor): Promise<WorkspaceSnaps
     buyerConversations,
     activeDeliveries,
     farmerSnapshot,
+    supplierSnapshot,
     logisticsSnapshot,
   ] = await Promise.all([
     studio
@@ -131,6 +147,13 @@ export async function getWorkspaceSnapshot(actor: Actor): Promise<WorkspaceSnaps
     farmer
       ? loadFarmerSnapshot(farmer.id, farmer.verificationStatus, farmer.region)
       : Promise.resolve<FarmerSnapshot | null>(null),
+    supplierRow
+      ? loadSupplierSnapshot(
+          supplierRow.id,
+          supplierRow.businessName,
+          supplierRow.verificationStatus,
+        )
+      : Promise.resolve<SupplierSnapshot | null>(null),
     logisticsMember
       ? loadLogisticsSnapshot(logisticsMember.companyId, logisticsMember.company.name)
       : Promise.resolve<LogisticsSnapshot | null>(null),
@@ -144,6 +167,7 @@ export async function getWorkspaceSnapshot(actor: Actor): Promise<WorkspaceSnaps
     business: actor.business ? { id: actor.business.id, name: actor.business.name } : null,
     seller,
     farmer: farmerSnapshot,
+    supplier: supplierSnapshot,
     logistics: logisticsSnapshot,
     buyer: {
       openOrders: buyerOrders,
@@ -176,6 +200,33 @@ async function loadFarmerSnapshot(
   ]);
 
   return { farmerId, verificationStatus, region, activeCrops, pendingAgreements, activeGroups };
+}
+
+async function loadSupplierSnapshot(
+  supplierId: string,
+  businessName: string,
+  verificationStatus: string,
+): Promise<SupplierSnapshot> {
+  const database = getDatabase();
+
+  const [publishedServices, publishedInputs, openQuotes, paidOrders] = await Promise.all([
+    database.agriculturalService.count({ where: { supplierId, status: "PUBLISHED" } }),
+    database.agriculturalInput.count({ where: { supplierId, status: "PUBLISHED" } }),
+    database.agriculturalServiceBooking.count({
+      where: { supplierId, status: "REQUESTED" },
+    }),
+    database.agriculturalInputOrder.count({ where: { supplierId, status: "PAID" } }),
+  ]);
+
+  return {
+    supplierId,
+    businessName,
+    verificationStatus,
+    publishedServices,
+    publishedInputs,
+    openQuotes,
+    paidOrders,
+  };
 }
 
 async function loadLogisticsSnapshot(

@@ -145,7 +145,224 @@
     "signedIn": "Signed in",
     "studioWorkspace": "Studio workspace",
     "b2bWorkspace": "B2B workspace",
-    "vendorApplications": "Vendor applications"
+    "vendorApplications": "Vendor applications",
+    "myDay": "My day",
+    "home": {
+      "eyebrow": "Account",
+      "greeting": "Good to see you, {name}.",
+      "introVendor": "Your profile, email verification, orders, and studio status in one place.",
+      "introDefault": "Your profile, email verification, and orders in one place.",
+      "role": {
+        "CUSTOMER": "Customer",
+        "VENDOR": "Studio owner",
+        "ADMIN": "Administrator"
+      },
+      "statusActive": "Active",
+      "statusSuspended": "Suspended",
+      "emailVerifiedBadge": "Email verified",
+      "noticeVerified": "Your email address is verified. Thank you.",
+      "noticeSent": "Verification email sent. Check your inbox for the link, which expires in 24 hours.",
+      "noticeSlow": "You requested verification emails too often. Wait a little while before trying again.",
+      "noticeInvalid": "That verification link is invalid or has expired. Request a new one below.",
+      "noticeDeniedAdmin": "Administrator access is required for that page.",
+      "noticeDeniedVendor": "Only customer accounts without an existing studio can apply for a vendor workspace.",
+      "noticeDeniedCheckout": "Only customer accounts can place orders. Studio and administrator accounts keep their operational role.",
+      "noticeDeniedStudio": "Your business role does not include that action. Ask the business owner to grant it.",
+      "identityTitle": "Identity",
+      "accountType": "Account type",
+      "phone": "Phone",
+      "phoneEmpty": "Not added",
+      "memberSince": "Member since",
+      "emailStatus": "Email status",
+      "verified": "Verified",
+      "unverified": "Not verified",
+      "ordersTitle": "Orders",
+      "ordersBody": "Every checkout records the prices and stock checked at that moment. Reservations release automatically when they expire.",
+      "viewOrders": "View your orders",
+      "installments": "Installment agreements",
+      "openCart": "Open your cart",
+      "businessesTitle": "Businesses",
+      "businessesBody": "Register a business to manage branches, staff, and roles. Owners invite members; staff only see the business they belong to.",
+      "yourBusinesses": "Your businesses",
+      "registerBusiness": "Register a business",
+      "emailTitle": "Email verification",
+      "emailBody": "A verified address keeps password recovery and account notices working.",
+      "confirmedAt": "Confirmed {date}",
+      "emailPendingNotice": "This address is not verified yet. Request a link and open it within 24 hours.",
+      "sendVerification": "Send verification email",
+      "sending": "Sending…",
+      "studioTitle": "Studio",
+      "studioBody": "Your studio workspace, reviewed by a SupplyHub administrator.",
+      "appliedAt": "Applied {date}",
+      "openStudio": "Open studio workspace",
+      "securityTitle": "Security",
+      "securityBody": "Sessions last seven days. Resetting your password ends every other session.",
+      "resetLink": "Send a password reset link",
+      "sessionsTitle": "Sessions",
+      "sessionsBody": "Sign out here, or end every session including other devices.",
+      "signingOut": "Signing out…",
+      "endingSessions": "Ending sessions…",
+      "signOutEverywhere": "Sign out everywhere",
+      "loadingAccount": "Loading your account",
+      "loading": "Loading…"
+    },
+    "orders": {
+      "eyebrow": "Orders",
+      "title": "Your orders",
+      "intro": "Each order records the prices and stock checked at checkout. Unpaid reservations release automatically when they expire.",
+      "trackDelivery": "Track delivery",
+      "continueBrowsing": "Continue browsing",
+      "emptyTitle": "No orders yet",
+      "emptyBody": "When you check out, your order and its stock reservation appear here with the exact prices from that moment.",
+      "browseCatalog": "Browse the catalog",
+      "reviewCart": "Review your cart",
+      "meta": "{date} · {items} from {vendors}",
+      "itemsOne": "1 object",
+      "itemsOther": "{count} objects",
+      "studiosOne": "1 studio",
+      "studiosOther": "{count} studios",
+      "loading": "Loading your orders"
+    },
+    "disputes": {
+      "title": "My disputes",
+      "intro": "Raise a problem with an order and track the administrator's response.",
+      "emptyTitle": "No disputes",
+      "emptyBody": "If something is wrong with an order, open a dispute below.",
+      "formTitle": "Open a dispute",
+      "formBody": "Choose an eligible order line and describe what went wrong.",
+      "orderMeta": "Order {number} · {date}",
+      "loading": "Loading your disputes",
+      "back": "My disputes",
+      "headerMeta": "{reason} · {vendor} · Order {number}",
+      "originalTitle": "Original report",
+      "conversationTitle": "Conversation",
+      "closed": "Dispute status: {status}.",
+      "resolution": "Resolution: {note}"
+    },
+    "installments": {
+      "title": "My installment agreements",
+      "intro": "Review terms, deposits and payment schedules. Nothing is charged from this page.",
+      "empty": "No installment agreements yet.",
+      "seller": "Seller: {name}",
+      "outstanding": "Outstanding {amount} {currency}",
+      "nextDue": "next due {date}",
+      "view": "View agreement",
+      "summaryTitle": "Contract summary",
+      "cashPrice": "Cash price",
+      "deposit": "Deposit ({mode})",
+      "totalPayable": "Total payable",
+      "outstandingBalance": "Outstanding balance",
+      "schedule": "Schedule",
+      "possession": "Possession",
+      "gracePeriod": "Grace period",
+      "graceDays": "{count} days",
+      "source": "Source",
+      "latePolicy": "Late-payment policy: {policy}",
+      "cancelled": "Cancelled: {reason}",
+      "itemsTitle": "Items",
+      "scheduleTitle": "Payment schedule",
+      "colIndex": "#",
+      "colDue": "Due date",
+      "colAmount": "Amount",
+      "colStatus": "Status",
+      "paymentTitle": "Make a payment",
+      "historyTitle": "Payment history",
+      "verified": "Verified {date}",
+      "awaitingVerification": "Awaiting provider verification",
+      "allocated": "allocated to #{list}",
+      "continueAtProvider": "Continue at provider",
+      "downloadReceipt": "Download receipt ({number})",
+      "noPayments": "No payments recorded.",
+      "versionsTitle": "Contract versions",
+      "signatures": "Signatures: {list}",
+      "noSignatures": "none",
+      "readContract": "Read contract text",
+      "noVersions": "No contract versions yet.",
+      "amendmentsTitle": "Amendments",
+      "noAmendments": "No amendments proposed.",
+      "financingTitle": "Financing offers",
+      "offered": "offered {amount}",
+      "disputeTitle": "Open a dispute",
+      "eventsTitle": "Agreement history",
+      "snapshot": "Frozen contract snapshot"
+    },
+    "enums": {
+      "orderStatus": {
+        "AWAITING_PAYMENT": "Awaiting payment",
+        "PAID": "Paid",
+        "PROCESSING": "Processing",
+        "SHIPPED": "Shipped",
+        "DELIVERED": "Delivered",
+        "CANCELLED": "Cancelled",
+        "EXPIRED": "Expired"
+      },
+      "disputeStatus": {
+        "OPEN": "Open",
+        "UNDER_REVIEW": "Under review",
+        "RESOLVED": "Resolved",
+        "REJECTED": "Rejected"
+      },
+      "agreementStatus": {
+        "DRAFT": "Draft",
+        "PENDING_CUSTOMER_ACCEPTANCE": "Awaiting your acceptance",
+        "PENDING_DEPOSIT": "Awaiting deposit",
+        "ACTIVE": "Active",
+        "OVERDUE": "Overdue",
+        "COMPLETED": "Completed",
+        "DEFAULTED": "Defaulted",
+        "CANCELLED": "Cancelled",
+        "DISPUTED": "Disputed"
+      },
+      "scheduleStatus": {
+        "PENDING": "Pending",
+        "PAID": "Paid",
+        "OVERDUE": "Overdue",
+        "WAIVED": "Waived"
+      },
+      "paymentStatus": {
+        "PENDING": "Pending",
+        "VERIFIED": "Verified",
+        "FAILED": "Failed",
+        "REFUNDED": "Refunded"
+      },
+      "depositMode": {
+        "FIXED": "Fixed amount",
+        "PERCENTAGE": "Percentage"
+      },
+      "frequency": {
+        "WEEKLY": "Weekly",
+        "BIWEEKLY": "Every two weeks",
+        "MONTHLY": "Monthly"
+      },
+      "possession": {
+        "IMMEDIATE": "Immediate",
+        "AFTER_FULL_PAYMENT": "After full payment"
+      },
+      "source": {
+        "MARKETPLACE": "Marketplace",
+        "OFFLINE": "Offline"
+      },
+      "documentStatus": {
+        "DRAFT": "Draft",
+        "PENDING_SIGNATURES": "Awaiting signatures",
+        "SIGNED": "Signed",
+        "VOID": "Void"
+      },
+      "amendmentStatus": {
+        "PROPOSED": "Proposed",
+        "ACCEPTED": "Accepted",
+        "REJECTED": "Rejected"
+      },
+      "financingStatus": {
+        "DRAFT": "Draft",
+        "SUBMITTED": "Submitted",
+        "APPROVED": "Approved",
+        "DECLINED": "Declined",
+        "ACCEPTED": "Accepted",
+        "FUNDED": "Funded",
+        "CANCELLED": "Cancelled"
+      }
+    }
   },
   "cart": {
     "cart": "Cart",
@@ -501,7 +718,8 @@
     "verifying": "Verifying…",
     "verifyEmail": "Verify email",
     "wrongAccount": "Wrong account?",
-    "signInAgain": "Sign in again"
+    "signInAgain": "Sign in again",
+    "twoFactorLabel": "Authenticator or backup code (if enabled)"
   },
   "studio": {
     "nav": "Studio navigation",
@@ -658,7 +876,22 @@
     "reconciliation": "Reconciliation",
     "logistics": "Logistics",
     "logisticsMarketplace": "Dispatch marketplace",
-    "providers": "Providers"
+    "providers": "Providers",
+    "overview": "Overview",
+    "backOffice": "Back office",
+    "storefront": "Storefront",
+    "sections": "Sections",
+    "groups": {
+      "operations": "Operations",
+      "money": "Money",
+      "trust": "Trust",
+      "catalog": "Catalog",
+      "platform": "Platform"
+    },
+    "gateSignedOutTitle": "Sign in to open the back office.",
+    "gateSignedOutBody": "Administration is limited to signed-in staff accounts.",
+    "gateDeniedTitle": "Back office access is restricted.",
+    "gateDeniedBody": "Your account does not have administrator access. Your workspace holds everything your role can do."
   },
   "experience": {
     "eyebrow": "Trust & experience",
@@ -1303,7 +1536,8 @@
       "logistics": "Logistics",
       "seller": "Selling",
       "buyer": "Buying",
-      "courier": "Delivering"
+      "courier": "Delivering",
+      "supplier": "Supplies"
     },
     "tasksTitle": "What would you like to do?",
     "tasksSubtitle": "Pick one task. Everything else is one tap away.",
@@ -1345,7 +1579,15 @@
       "myDeliveries": "My deliveries",
       "myDeliveriesBody": "Pick up, deliver and confirm hand-overs",
       "myEarnings": "My earnings",
-      "myEarningsBody": "Every completed trip and its fee"
+      "myEarningsBody": "Every completed trip and its fee",
+      "quoteRequests": "Answer quote requests",
+      "quoteRequestsBody": "Farmers waiting on your price for a booking.",
+      "inputOrders": "Fulfil input orders",
+      "inputOrdersBody": "Seed, fertiliser and tool orders that are paid and waiting.",
+      "publishService": "Publish a service",
+      "publishServiceBody": "List machinery, labour or advice with a rate and service area.",
+      "myInputs": "Manage your input catalogue",
+      "myInputsBody": "Stock, prices and minimum order for every input you sell."
     },
     "actions": {
       "farmDelivery": "Move produce",
@@ -1367,7 +1609,9 @@
       "requestQuantities": "Request quantities",
       "requestQuantitiesBody": "Ask for a wholesale price",
       "messageSeller": "Message a seller",
-      "messageSellerBody": "Ask before you buy"
+      "messageSellerBody": "Ask before you buy",
+      "addInput": "Add an input",
+      "addInputBody": "List seed, fertiliser or equipment for farmers to order."
     },
     "attentionTitle": "Needs your attention",
     "attentionBody": "Only what is urgent today.",
@@ -1390,7 +1634,11 @@
       "buyerOrders": "{count} orders on the way",
       "buyerOrdersBody": "Track them from your account.",
       "saved": "{count} products saved",
-      "savedBody": "They are waiting in your wishlist."
+      "savedBody": "They are waiting in your wishlist.",
+      "quotes": "{count} quote requests waiting",
+      "quotesBody": "A farmer asked for your price on a booking.",
+      "inputOrders": "{count} paid input orders to prepare",
+      "inputOrdersBody": "Payment cleared; prepare the order for delivery or pickup."
     },
     "startHereTitle": "Start here",
     "startHereBody": "Three small steps to get your business moving.",
@@ -1463,7 +1711,12 @@
       "activities": "Activities",
       "messages": "Messages",
       "more": "More"
-    }
+    },
+    "supplierToday": "Supply business today",
+    "supplierTodayNote": "Quote requests and paid orders are the work that moves your business.",
+    "publishedServices": "Published services",
+    "openQuotes": "Open quotes",
+    "paidInputOrders": "Paid input orders"
   },
   "agriculture": {
     "sell": "Sell your produce",
@@ -1602,6 +1855,7 @@
       "title": "Your supplies business",
       "description": "Services, input catalogue and bookings you fulfil for farms in the network.",
       "manageProfile": "Edit profile",
+      "publishLocked": "Publishing unlocks once an administrator verifies your business. You can prepare the details now.",
       "disabled": "The agriculture network is not enabled yet.",
       "stats": {
         "verification": "Verification",
@@ -1924,5 +2178,28 @@
     "reject": "Reject",
     "deciding": "Saving...",
     "decisionsTitle": "Recent decisions"
+  },
+  "courier": {
+    "backToWorkspace": "Workspace",
+    "title": "Courier studio",
+    "signInTitle": "Sign in to see your courier studio.",
+    "signInBody": "Couriers sign in with their SupplyHub account to view and update deliveries.",
+    "signInAction": "Sign in",
+    "registerIntro": "Register as a courier to receive deliveries from the marketplace and its businesses.",
+    "meta": "{name} · {code} · {trips} completed trips · rating {rating}",
+    "verification": "Verification: {status}",
+    "vehicle": "Vehicle {type} {plate}",
+    "noVehicle": "No vehicle on file",
+    "awaitingApproval": "Awaiting administrator approval.",
+    "myDeliveries": "My deliveries",
+    "noDeliveries": "No deliveries assigned.",
+    "noDeliveriesBody": "Once an administrator dispatches a job to you, its tracking and actions will appear here.",
+    "jobMeta": "{distance} km · {fee} {currency} · assigned {date}",
+    "openTracking": "Open live tracking",
+    "lastPing": "Last ping: {coords}",
+    "myEarnings": "My earnings",
+    "noEarnings": "No earnings yet.",
+    "noEarningsBody": "Completed deliveries will appear here.",
+    "loading": "Loading courier studio"
   }
 }

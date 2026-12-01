@@ -145,7 +145,224 @@
     "signedIn": "已登录",
     "studioWorkspace": "工作室工作台",
     "b2bWorkspace": "B2B 工作台",
-    "vendorApplications": "卖家申请"
+    "vendorApplications": "卖家申请",
+    "myDay": "我的一天",
+    "home": {
+      "eyebrow": "账户",
+      "greeting": "很高兴见到你，{name}。",
+      "introVendor": "个人资料、邮箱验证、订单和工作室状态，集中在一处。",
+      "introDefault": "个人资料、邮箱验证和订单，集中在一处。",
+      "role": {
+        "CUSTOMER": "客户",
+        "VENDOR": "工作室所有者",
+        "ADMIN": "管理员"
+      },
+      "statusActive": "正常",
+      "statusSuspended": "已停用",
+      "emailVerifiedBadge": "邮箱已验证",
+      "noticeVerified": "你的邮箱地址已验证。谢谢。",
+      "noticeSent": "验证邮件已发送。请在收件箱中查收链接，链接 24 小时后失效。",
+      "noticeSlow": "你请求验证邮件的次数过多。请稍后再试。",
+      "noticeInvalid": "该验证链接无效或已过期。请在下方重新申请。",
+      "noticeDeniedAdmin": "该页面需要管理员权限。",
+      "noticeDeniedVendor": "只有没有工作室的客户账户才能申请卖家工作区。",
+      "noticeDeniedCheckout": "只有客户账户可以下单。工作室和管理员账户保留其运营角色。",
+      "noticeDeniedStudio": "你的业务角色不包含该操作。请让业务所有者授予权限。",
+      "identityTitle": "身份",
+      "accountType": "账户类型",
+      "phone": "电话",
+      "phoneEmpty": "未添加",
+      "memberSince": "加入时间",
+      "emailStatus": "邮箱状态",
+      "verified": "已验证",
+      "unverified": "未验证",
+      "ordersTitle": "订单",
+      "ordersBody": "每次结账都会记录当时的定价与库存。预留过期后会自动释放。",
+      "viewOrders": "查看你的订单",
+      "installments": "分期协议",
+      "openCart": "打开购物车",
+      "businessesTitle": "企业",
+      "businessesBody": "注册企业以管理门店、员工和角色。所有者邀请成员；员工只能看到自己所属的企业。",
+      "yourBusinesses": "你的企业",
+      "registerBusiness": "注册企业",
+      "emailTitle": "邮箱验证",
+      "emailBody": "验证过的地址能保证密码找回和账户通知正常送达。",
+      "confirmedAt": "已于 {date} 确认",
+      "emailPendingNotice": "该地址尚未验证。申请链接并在 24 小时内打开。",
+      "sendVerification": "发送验证邮件",
+      "sending": "发送中…",
+      "studioTitle": "工作室",
+      "studioBody": "你的工作室工作区，由 SupplyHub 管理员审核。",
+      "appliedAt": "申请于 {date}",
+      "openStudio": "打开工作室工作区",
+      "securityTitle": "安全",
+      "securityBody": "登录状态持续七天。重置密码会结束其他所有登录。",
+      "resetLink": "发送密码重置链接",
+      "sessionsTitle": "登录会话",
+      "sessionsBody": "在此退出登录，或结束包括其他设备在内的所有会话。",
+      "signingOut": "正在退出…",
+      "endingSessions": "正在结束会话…",
+      "signOutEverywhere": "在所有设备退出",
+      "loadingAccount": "正在加载你的账户",
+      "loading": "加载中…"
+    },
+    "orders": {
+      "eyebrow": "订单",
+      "title": "你的订单",
+      "intro": "每笔订单都会记录结账时核对的商品和库存。未支付的预留会在到期后自动释放。",
+      "trackDelivery": "跟踪配送",
+      "continueBrowsing": "继续浏览",
+      "emptyTitle": "还没有订单",
+      "emptyBody": "结账后，你的订单和库存预留会显示在这里，并附带下单时的准确价格。",
+      "browseCatalog": "浏览商品目录",
+      "reviewCart": "查看购物车",
+      "meta": "{date} · 来自 {vendors} 的 {items}",
+      "itemsOne": "1 件商品",
+      "itemsOther": "{count} 件商品",
+      "studiosOne": "1 家工作室",
+      "studiosOther": "{count} 家工作室",
+      "loading": "正在加载你的订单"
+    },
+    "disputes": {
+      "title": "我的争议",
+      "intro": "就订单提出问题并跟踪管理员的回复。",
+      "emptyTitle": "没有争议",
+      "emptyBody": "如果订单有问题，请在下方发起争议。",
+      "formTitle": "发起争议",
+      "formBody": "选择符合条件的订单项目并说明问题所在。",
+      "orderMeta": "订单 {number} · {date}",
+      "loading": "正在加载你的争议",
+      "back": "我的争议",
+      "headerMeta": "{reason} · {vendor} · 订单 {number}",
+      "originalTitle": "原始报告",
+      "conversationTitle": "对话",
+      "closed": "该争议状态：{status}。",
+      "resolution": "处理结果：{note}"
+    },
+    "installments": {
+      "title": "我的分期协议",
+      "intro": "查看条款、首付和还款计划。本页面不会扣款。",
+      "empty": "还没有分期协议。",
+      "seller": "卖家：{name}",
+      "outstanding": "未结余额 {amount} {currency}",
+      "nextDue": "下次到期 {date}",
+      "view": "查看协议",
+      "summaryTitle": "合同摘要",
+      "cashPrice": "现金价",
+      "deposit": "首付（{mode}）",
+      "totalPayable": "应付总额",
+      "outstandingBalance": "未结余额",
+      "schedule": "还款安排",
+      "possession": "交付方式",
+      "gracePeriod": "宽限期",
+      "graceDays": "{count} 天",
+      "source": "来源",
+      "latePolicy": "逾期付款政策：{policy}",
+      "cancelled": "已取消：{reason}",
+      "itemsTitle": "商品",
+      "scheduleTitle": "还款计划",
+      "colIndex": "#",
+      "colDue": "到期日",
+      "colAmount": "金额",
+      "colStatus": "状态",
+      "paymentTitle": "进行付款",
+      "historyTitle": "付款记录",
+      "verified": "已验证 {date}",
+      "awaitingVerification": "等待服务商验证",
+      "allocated": "已分配至第 {list} 期",
+      "continueAtProvider": "前往服务商继续",
+      "downloadReceipt": "下载收据（{number}）",
+      "noPayments": "暂无付款记录。",
+      "versionsTitle": "合同版本",
+      "signatures": "签署方：{list}",
+      "noSignatures": "无",
+      "readContract": "阅读合同正文",
+      "noVersions": "还没有合同版本。",
+      "amendmentsTitle": "变更",
+      "noAmendments": "没有提议的变更。",
+      "financingTitle": "融资方案",
+      "offered": "提供 {amount}",
+      "disputeTitle": "发起争议",
+      "eventsTitle": "协议记录",
+      "snapshot": "合同快照（已冻结）"
+    },
+    "enums": {
+      "orderStatus": {
+        "AWAITING_PAYMENT": "待付款",
+        "PAID": "已付款",
+        "PROCESSING": "处理中",
+        "SHIPPED": "已发货",
+        "DELIVERED": "已送达",
+        "CANCELLED": "已取消",
+        "EXPIRED": "已过期"
+      },
+      "disputeStatus": {
+        "OPEN": "待处理",
+        "UNDER_REVIEW": "审核中",
+        "RESOLVED": "已解决",
+        "REJECTED": "已驳回"
+      },
+      "agreementStatus": {
+        "DRAFT": "草稿",
+        "PENDING_CUSTOMER_ACCEPTANCE": "等待你接受",
+        "PENDING_DEPOSIT": "等待首付",
+        "ACTIVE": "生效中",
+        "OVERDUE": "逾期",
+        "COMPLETED": "已完成",
+        "DEFAULTED": "违约",
+        "CANCELLED": "已取消",
+        "DISPUTED": "争议中"
+      },
+      "scheduleStatus": {
+        "PENDING": "待付款",
+        "PAID": "已付款",
+        "OVERDUE": "逾期",
+        "WAIVED": "已免除"
+      },
+      "paymentStatus": {
+        "PENDING": "待处理",
+        "VERIFIED": "已验证",
+        "FAILED": "失败",
+        "REFUNDED": "已退款"
+      },
+      "depositMode": {
+        "FIXED": "固定金额",
+        "PERCENTAGE": "百分比"
+      },
+      "frequency": {
+        "WEEKLY": "每周",
+        "BIWEEKLY": "每两周",
+        "MONTHLY": "每月"
+      },
+      "possession": {
+        "IMMEDIATE": "立即交付",
+        "AFTER_FULL_PAYMENT": "全额付款后"
+      },
+      "source": {
+        "MARKETPLACE": "市场",
+        "OFFLINE": "线下"
+      },
+      "documentStatus": {
+        "DRAFT": "草稿",
+        "PENDING_SIGNATURES": "等待签署",
+        "SIGNED": "已签署",
+        "VOID": "已作废"
+      },
+      "amendmentStatus": {
+        "PROPOSED": "已提议",
+        "ACCEPTED": "已接受",
+        "REJECTED": "已拒绝"
+      },
+      "financingStatus": {
+        "DRAFT": "草稿",
+        "SUBMITTED": "已提交",
+        "APPROVED": "已批准",
+        "DECLINED": "已拒绝",
+        "ACCEPTED": "已接受",
+        "FUNDED": "已放款",
+        "CANCELLED": "已取消"
+      }
+    }
   },
   "cart": {
     "cart": "购物车",
@@ -501,7 +718,8 @@
     "verifying": "正在验证…",
     "verifyEmail": "验证邮箱",
     "wrongAccount": "账户不对？",
-    "signInAgain": "重新登录"
+    "signInAgain": "重新登录",
+    "twoFactorLabel": "验证器或备用代码（如已启用）"
   },
   "studio": {
     "nav": "工作室导航",
@@ -658,7 +876,22 @@
     "reconciliation": "Reconciliation",
     "logistics": "Logistics",
     "logisticsMarketplace": "Dispatch marketplace",
-    "providers": "服务提供方"
+    "providers": "服务提供方",
+    "overview": "概览",
+    "backOffice": "后台",
+    "storefront": "店铺",
+    "sections": "分区",
+    "groups": {
+      "operations": "运营",
+      "money": "资金",
+      "trust": "信任与审核",
+      "catalog": "目录",
+      "platform": "平台"
+    },
+    "gateSignedOutTitle": "登录后打开后台。",
+    "gateSignedOutBody": "管理后台仅限已登录的员工账号使用。",
+    "gateDeniedTitle": "后台访问受限。",
+    "gateDeniedBody": "你的账号没有管理员权限。你的工作台包含该角色可执行的全部操作。"
   },
   "experience": {
     "eyebrow": "信任与体验",
@@ -1303,7 +1536,8 @@
       "logistics": "物流",
       "seller": "销售",
       "buyer": "采购",
-      "courier": "配送"
+      "courier": "配送",
+      "supplier": "农资供应"
     },
     "tasksTitle": "你想做什么？",
     "tasksSubtitle": "选一个任务，其他只需一步。",
@@ -1345,7 +1579,15 @@
       "myDeliveries": "我的配送",
       "myDeliveriesBody": "取件、送达并确认交接",
       "myEarnings": "我的收入",
-      "myEarningsBody": "每一趟完成的配送和费用"
+      "myEarningsBody": "每一趟完成的配送和费用",
+      "quoteRequests": "回复报价请求",
+      "quoteRequestsBody": "农户正在等待你对预订的报价。",
+      "inputOrders": "处理农资订单",
+      "inputOrdersBody": "已付款、待处理的种子、肥料和工具订单。",
+      "publishService": "发布服务",
+      "publishServiceBody": "列出机械、劳务或咨询，并注明价格和服务区域。",
+      "myInputs": "管理农资目录",
+      "myInputsBody": "你销售的每种农资的库存、价格和起订量。"
     },
     "actions": {
       "farmDelivery": "运输农产品",
@@ -1367,7 +1609,9 @@
       "requestQuantities": "批量询价",
       "requestQuantitiesBody": "询问批发价格",
       "messageSeller": "联系卖家",
-      "messageSellerBody": "购买前先问一问"
+      "messageSellerBody": "购买前先问一问",
+      "addInput": "添加农资",
+      "addInputBody": "上架种子、肥料或设备供农户订购。"
     },
     "attentionTitle": "需要你处理",
     "attentionBody": "只看今天紧急的事。",
@@ -1390,7 +1634,11 @@
       "buyerOrders": "{count} 个订单在途",
       "buyerOrdersBody": "在账户中跟踪。",
       "saved": "{count} 个商品已收藏",
-      "savedBody": "它们在你的心愿单里。"
+      "savedBody": "它们在你的心愿单里。",
+      "quotes": "{count} 条报价请求等待处理",
+      "quotesBody": "农户要求你为预订报价。",
+      "inputOrders": "{count} 个已付款农资订单待备货",
+      "inputOrdersBody": "款项已到账，请备货待配送或自提。"
     },
     "startHereTitle": "从这里开始",
     "startHereBody": "三个小步骤，让生意动起来。",
@@ -1463,7 +1711,12 @@
       "activities": "动态",
       "messages": "消息",
       "more": "更多"
-    }
+    },
+    "supplierToday": "今日农资业务",
+    "supplierTodayNote": "报价请求和已付款订单是推动业务的工作。",
+    "publishedServices": "已发布服务",
+    "openQuotes": "待报价",
+    "paidInputOrders": "已付款农资订单"
   },
   "agriculture": {
     "sell": "出售你的农产品",
@@ -1602,6 +1855,7 @@
       "title": "你的投入品业务",
       "description": "为网络中农场提供的服务、投入品目录和履约订单。",
       "manageProfile": "编辑资料",
+      "publishLocked": "管理员认证你的企业后即可发布。你现在可以先填写详情。",
       "disabled": "农业网络尚未启用。",
       "stats": {
         "verification": "认证",
@@ -1924,5 +2178,28 @@
     "reject": "拒绝",
     "deciding": "保存中...",
     "decisionsTitle": "最近的决定"
+  },
+  "courier": {
+    "backToWorkspace": "工作台",
+    "title": "配送工作室",
+    "signInTitle": "登录后查看你的配送工作室。",
+    "signInBody": "配送员使用 SupplyHub 账户登录，查看并更新配送任务。",
+    "signInAction": "登录",
+    "registerIntro": "注册为配送员，接收来自市场和商家的配送任务。",
+    "meta": "{name} · {code} · 已完成 {trips} 次配送 · 评分 {rating}",
+    "verification": "认证：{status}",
+    "vehicle": "车辆 {type} {plate}",
+    "noVehicle": "未登记车辆",
+    "awaitingApproval": "等待管理员审核。",
+    "myDeliveries": "我的配送",
+    "noDeliveries": "暂未分配配送任务。",
+    "noDeliveriesBody": "管理员派单后，任务跟踪与操作会显示在这里。",
+    "jobMeta": "{distance} 公里 · {fee} {currency} · 派单于 {date}",
+    "openTracking": "打开实时跟踪",
+    "lastPing": "最后位置：{coords}",
+    "myEarnings": "我的收入",
+    "noEarnings": "暂无收入。",
+    "noEarningsBody": "完成的配送会显示在这里。",
+    "loading": "正在加载配送工作室"
   }
 }

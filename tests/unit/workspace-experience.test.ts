@@ -20,6 +20,8 @@ const noAttention = {
   buyerOpenOrders: 0,
   savedProducts: 0,
   pendingAgreements: 0,
+  supplierQuotes: 0,
+  supplierOrders: 0,
   openOpportunities: 0,
   logisticsCompanyId: null,
 };
@@ -27,6 +29,7 @@ const noAttention = {
 const everyCapability = {
   seller: true,
   farmer: true,
+  supplier: true,
   logistics: true,
   courier: true,
   buyer: true,
@@ -35,6 +38,7 @@ const everyCapability = {
 const noCapability = {
   seller: false,
   farmer: false,
+  supplier: false,
   logistics: false,
   courier: false,
   buyer: false,
@@ -45,6 +49,7 @@ describe("experience resolution", () => {
     expect(availableExperiences(everyCapability)).toEqual([
       "seller",
       "farmer",
+      "supplier",
       "logistics",
       "courier",
       "buyer",
@@ -79,7 +84,14 @@ describe("experience resolution", () => {
 
   it("keeps navigation to five destinations and labels every task", () => {
     const context = { logisticsCompanyId: "3f0c1d9e-0000-4000-8000-000000000000" };
-    for (const experience of ["seller", "farmer", "logistics", "courier", "buyer"] as const) {
+    for (const experience of [
+      "seller",
+      "farmer",
+      "supplier",
+      "logistics",
+      "courier",
+      "buyer",
+    ] as const) {
       const nav = navFor(experience, context);
       expect(nav.length).toBeLessThanOrEqual(5);
       expect(nav[0]?.href).toBe("/workspace");
@@ -119,6 +131,29 @@ describe("needs your attention", () => {
 
     expect(items.map((item) => item.id)).toEqual(["orders", "payments", "stock", "messages"]);
     expect(items[0]?.count).toBe(3);
+  });
+
+  it("opens a service provider on their supply panel, not on shopping", () => {
+    const supplier = availableExperiences({ ...noCapability, supplier: true, buyer: true });
+
+    expect(supplier).toEqual(["supplier", "buyer"]);
+    expect(resolveExperience("supplier", supplier)).toBe("supplier");
+    expect(navFor("supplier")[2]?.href).toBe("/agriculture/suppliers");
+    expect(
+      tasksFor("supplier").every((task) => task.href.startsWith("/agriculture/suppliers")),
+    ).toBe(true);
+  });
+
+  it("asks a service provider for quotes and paid input orders", () => {
+    const items = buildAttention("supplier", {
+      ...noAttention,
+      supplierQuotes: 2,
+      supplierOrders: 1,
+      ordersToPrepare: 9,
+    });
+
+    expect(items.map((item) => item.id)).toEqual(["quotes", "input-orders"]);
+    expect(items[0]?.href).toBe("/agriculture/suppliers#bookings");
   });
 
   it("asks a farmer for the agreements still waiting on them", () => {

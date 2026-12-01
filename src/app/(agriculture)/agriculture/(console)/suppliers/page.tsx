@@ -185,10 +185,26 @@ export default async function SupplierPortalPage() {
                 {supplier.type.replaceAll("_", " ").toLowerCase()}
                 {supplier.region ? ` · ${supplier.region}` : ""}
                 {supplier.district ? `, ${supplier.district}` : ""}
+                {supplier.phone ? ` · ${supplier.phone}` : ""}
               </span>
             </p>
           ) : null}
-          <SupplierProfileForm />
+          <SupplierProfileForm
+            defaults={
+              supplier
+                ? {
+                    businessName: supplier.businessName,
+                    type: supplier.type,
+                    registrationNumber: supplier.registrationNumber,
+                    licenseReference: supplier.licenseReference,
+                    insuranceReference: supplier.insuranceReference,
+                    phone: supplier.phone,
+                    region: supplier.region,
+                    district: supplier.district,
+                  }
+                : undefined
+            }
+          />
         </ConsoleSection>
       </div>
 
@@ -222,11 +238,14 @@ export default async function SupplierPortalPage() {
             </ul>
           )}
 
-          {verified ? (
-            <div className="mt-4 border-t border-border pt-4">
-              <ServiceForm />
-            </div>
-          ) : null}
+          <div className="mt-4 space-y-3 border-t border-border pt-4">
+            {verified ? null : (
+              <p className="text-xs leading-5 text-muted-foreground">
+                {t("agriculture.supplierPortal.publishLocked")}
+              </p>
+            )}
+            <ServiceForm />
+          </div>
         </ConsoleSection>
       </div>
 
@@ -255,11 +274,14 @@ export default async function SupplierPortalPage() {
               ))}
             </ul>
           )}
-          {verified ? (
-            <div className="mt-4 border-t border-border pt-4">
-              <InputForm />
-            </div>
-          ) : null}
+          <div className="mt-4 space-y-3 border-t border-border pt-4">
+            {verified ? null : (
+              <p className="text-xs leading-5 text-muted-foreground">
+                {t("agriculture.supplierPortal.publishLocked")}
+              </p>
+            )}
+            <InputForm />
+          </div>
         </ConsoleSection>
       </div>
 
@@ -313,7 +335,7 @@ export default async function SupplierPortalPage() {
           title={t("agriculture.supplierPortal.orders.title")}
           description={t("agriculture.supplierPortal.orders.body")}
         >
-          {orders.length === 0 ? (
+          {openOrders.length === 0 ? (
             <ConsoleEmpty>{t("agriculture.supplierPortal.orders.empty")}</ConsoleEmpty>
           ) : (
             <ul className="divide-y divide-border">

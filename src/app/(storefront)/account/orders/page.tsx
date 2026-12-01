@@ -10,8 +10,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatMoney } from "@/features/catalog/money";
 import { listCustomerOrders } from "@/features/checkout/queries";
-import { ORDER_STATUS_LABELS, ORDER_STATUS_TONES } from "@/features/checkout/status";
-import { formatDateTime } from "@/lib/utils/format-date";
+import { ORDER_STATUS_TONES } from "@/features/checkout/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireActor } from "@/server/auth/guards";
 
 export const metadata: Metadata = {
@@ -30,7 +30,10 @@ export default function AccountOrdersPage() {
 
 async function OrdersContent() {
   const actor = await requireActor("/account/orders");
-  const orders = await listCustomerOrders(actor.id);
+  const [orders, { t, formatDate }] = await Promise.all([
+    listCustomerOrders(actor.id),
+    getServerI18n(),
+  ]);
 
   return (
     <PageShell className="pt-10 sm:pt-14">
@@ -39,26 +42,25 @@ async function OrdersContent() {
         className="inline-flex items-center gap-1.5 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
       >
         <ArrowLeft className="size-4" aria-hidden="true" />
-        Account
+        {t("account.account")}
       </Link>
 
       <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-b border-border pb-8">
         <div>
-          <p className="eyebrow text-muted-foreground">Orders</p>
+          <p className="eyebrow text-muted-foreground">{t("account.orders.eyebrow")}</p>
           <h1 className="mt-3 font-display text-4xl leading-none font-medium tracking-[-0.04em] sm:text-5xl">
-            Your orders
+            {t("account.orders.title")}
           </h1>
           <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-            Each order records the prices and stock checked at checkout. Unpaid reservations release
-            automatically when they expire.
+            {t("account.orders.intro")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild size="sm">
-            <Link href="/delivery/request">Track delivery</Link>
+            <Link href="/delivery/request">{t("account.orders.trackDelivery")}</Link>
           </Button>
           <Button asChild variant="secondary" size="sm">
-            <Link href="/products">Continue browsing</Link>
+            <Link href="/products">{t("account.orders.continueBrowsing")}</Link>
           </Button>
         </div>
       </div>
@@ -67,14 +69,14 @@ async function OrdersContent() {
         {orders.length === 0 ? (
           <EmptyState
             icon={<PackageSearch className="size-5" aria-hidden="true" />}
-            title="No orders yet"
-            description="When you check out, your order and its stock reservation appear here with the exact prices from that moment."
+            title={t("account.orders.emptyTitle")}
+            description={t("account.orders.emptyBody")}
           >
             <Button asChild>
-              <Link href="/products">Browse the catalog</Link>
+              <Link href="/products">{t("account.orders.browseCatalog")}</Link>
             </Button>
             <Button asChild variant="secondary">
-              <Link href="/cart">Review your cart</Link>
+              <Link href="/cart">{t("account.orders.reviewCart")}</Link>
             </Button>
           </EmptyState>
         ) : (
@@ -89,13 +91,23 @@ async function OrdersContent() {
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="font-medium tabular-nums">{order.orderNumber}</p>
                       <Badge tone={ORDER_STATUS_TONES[order.status]}>
-                        {ORDER_STATUS_LABELS[order.status]}
+                        {t(`account.enums.orderStatus.${order.status}`)}
                       </Badge>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
-                      {formatDateTime(order.placedAt)} · {order.itemCount}{" "}
-                      {order.itemCount === 1 ? "object" : "objects"} from {order.vendorNames.length}{" "}
-                      {order.vendorNames.length === 1 ? "studio" : "studios"}
+                      {t("account.orders.meta", {
+                        date: formatDate(order.placedAt, { dateStyle: "medium" }),
+                        items:
+                          order.itemCount === 1
+                            ? t("account.orders.itemsOne")
+                            : t("account.orders.itemsOther", { count: order.itemCount }),
+                        vendors:
+                          order.vendorNames.length === 1
+                            ? t("account.orders.studiosOne")
+                            : t("account.orders.studiosOther", {
+                                count: order.vendorNames.length,
+                              }),
+                      })}
                     </p>
                     <p className="mt-1 truncate text-xs text-muted-foreground">
                       {order.vendorNames.join(", ")}
@@ -120,7 +132,7 @@ async function OrdersContent() {
 function OrdersSkeleton() {
   return (
     <PageShell className="pt-10 sm:pt-14">
-      <div role="status" aria-label="Loading your orders">
+      <div role="status" aria-busy="true">
         <div className="border-b border-border pb-8">
           <Skeleton className="h-3 w-16" />
           <Skeleton className="mt-4 h-12 w-72 max-w-full" />
@@ -132,7 +144,6 @@ function OrdersSkeleton() {
           <Skeleton className="mt-3 h-24 w-full rounded-xl" />
         </div>
       </div>
-      <span className="sr-only">Loading…</span>
     </PageShell>
   );
 }

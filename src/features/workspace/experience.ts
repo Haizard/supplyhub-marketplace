@@ -10,13 +10,21 @@
  * locales.
  */
 
-export const EXPERIENCES = ["seller", "farmer", "logistics", "courier", "buyer"] as const;
+export const EXPERIENCES = [
+  "seller",
+  "farmer",
+  "supplier",
+  "logistics",
+  "courier",
+  "buyer",
+] as const;
 
 export type ExperienceId = (typeof EXPERIENCES)[number];
 
 export interface ExperienceAvailability {
   seller: boolean;
   farmer: boolean;
+  supplier: boolean;
   logistics: boolean;
   courier: boolean;
   buyer: boolean;
@@ -204,6 +212,41 @@ const FARMER_TASKS: WorkspaceTask[] = [
   },
 ];
 
+/**
+ * A service provider sells work and inputs rather than produce, so the tasks
+ * lead with the two things customers are waiting on: a quote and a paid order.
+ */
+const SUPPLIER_TASKS: WorkspaceTask[] = [
+  {
+    id: "quote-requests",
+    labelKey: "workspace.tasks.quoteRequests",
+    bodyKey: "workspace.tasks.quoteRequestsBody",
+    href: "/agriculture/suppliers#bookings",
+    icon: "list",
+  },
+  {
+    id: "input-orders",
+    labelKey: "workspace.tasks.inputOrders",
+    bodyKey: "workspace.tasks.inputOrdersBody",
+    href: "/agriculture/suppliers#orders",
+    icon: "package",
+  },
+  {
+    id: "publish-service",
+    labelKey: "workspace.tasks.publishService",
+    bodyKey: "workspace.tasks.publishServiceBody",
+    href: "/agriculture/suppliers#services",
+    icon: "store",
+  },
+  {
+    id: "my-inputs",
+    labelKey: "workspace.tasks.myInputs",
+    bodyKey: "workspace.tasks.myInputsBody",
+    href: "/agriculture/suppliers#catalogue",
+    icon: "list",
+  },
+];
+
 /** A logistics company member works inside one company, so links carry its id. */
 function logisticsHref(companyId: string | null, path = ""): string {
   return companyId ? `/logistics/${companyId}${path}` : "/logistics";
@@ -261,6 +304,7 @@ export function tasksFor(
 ): WorkspaceTask[] {
   if (experience === "seller") return SELLER_TASKS;
   if (experience === "farmer") return FARMER_TASKS;
+  if (experience === "supplier") return SUPPLIER_TASKS;
   if (experience === "logistics") return logisticsTasks(context.logisticsCompanyId ?? null);
   if (experience === "courier") return COURIER_TASKS;
   return BUYER_TASKS;
@@ -291,6 +335,20 @@ export function actionsFor(
         bodyKey: "workspace.actions.askAssistantBody",
         href: "/agriculture/assistant",
         icon: "compass",
+      },
+    ];
+  }
+
+  if (experience === "supplier") {
+    return [
+      SUPPLIER_TASKS[2]!,
+      SUPPLIER_TASKS[0]!,
+      {
+        id: "add-input",
+        labelKey: "workspace.actions.addInput",
+        bodyKey: "workspace.actions.addInputBody",
+        href: "/agriculture/suppliers#catalogue",
+        icon: "package",
       },
     ];
   }
@@ -411,11 +469,13 @@ export function navFor(
       ? "/vendor/orders"
       : experience === "farmer"
         ? "/agriculture/farm-management"
-        : experience === "logistics"
-          ? logisticsHref(context.logisticsCompanyId ?? null, "/dispatch")
-          : experience === "courier"
-            ? "/courier"
-            : "/account/orders";
+        : experience === "supplier"
+          ? "/agriculture/suppliers"
+          : experience === "logistics"
+            ? logisticsHref(context.logisticsCompanyId ?? null, "/dispatch")
+            : experience === "courier"
+              ? "/courier"
+              : "/account/orders";
   const messagesHref = experience === "seller" ? "/vendor/messages" : "/messages";
 
   return [
@@ -447,6 +507,8 @@ export interface AttentionInput {
   savedProducts: number;
   pendingAgreements: number;
   openOpportunities: number;
+  supplierQuotes: number;
+  supplierOrders: number;
   logisticsCompanyId: string | null;
 }
 
@@ -519,6 +581,40 @@ export function buildAttention(experience: ExperienceId, input: AttentionInput):
         count: input.pendingAgreements,
         href: "/agriculture/contracts",
         tone: "warning",
+      });
+    }
+    if (input.unreadMessages > 0) {
+      items.push({
+        id: "messages",
+        labelKey: "workspace.attention.messages",
+        bodyKey: "workspace.attention.messagesBody",
+        count: input.unreadMessages,
+        href: "/messages",
+        tone: "info",
+      });
+    }
+    return items;
+  }
+
+  if (experience === "supplier") {
+    if (input.supplierQuotes > 0) {
+      items.push({
+        id: "quotes",
+        labelKey: "workspace.attention.quotes",
+        bodyKey: "workspace.attention.quotesBody",
+        count: input.supplierQuotes,
+        href: "/agriculture/suppliers#bookings",
+        tone: "warning",
+      });
+    }
+    if (input.supplierOrders > 0) {
+      items.push({
+        id: "input-orders",
+        labelKey: "workspace.attention.inputOrders",
+        bodyKey: "workspace.attention.inputOrdersBody",
+        count: input.supplierOrders,
+        href: "/agriculture/suppliers#orders",
+        tone: "info",
       });
     }
     if (input.unreadMessages > 0) {

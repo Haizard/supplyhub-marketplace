@@ -4,11 +4,13 @@ import { Suspense } from "react";
 
 import { EmptyState } from "@/components/ui/empty-state";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageShell } from "@/components/storefront/page-shell";
 import { AgentJobActions, JobStatusBadge, LocationPing } from "@/components/logistics/job-actions";
 import { AgentRegistrationForm, PresenceForm } from "@/components/logistics/forms";
 import { listAgentJobs, getAgentView, listAgentEarnings } from "@/features/logistics/queries";
+import { getServerI18n } from "@/i18n/server";
 import { getSessionActor } from "@/server/auth/session";
 import { getDatabase } from "@/server/db/client";
 import { formatDate } from "@/lib/utils/format-date";
@@ -27,15 +29,16 @@ export default function CourierPage() {
 }
 
 async function CourierContent() {
-  const actor = await getSessionActor();
+  const [actor, { t }] = await Promise.all([getSessionActor(), getServerI18n()]);
 
   if (!actor) {
     return (
       <PageShell className="py-10">
-        <EmptyState
-          title="Sign in to see your courier studio."
-          description="Couriers sign in with their SupplyHub account to view and update deliveries."
-        />
+        <EmptyState title={t("courier.signInTitle")} description={t("courier.signInBody")}>
+          <Button asChild>
+            <Link href="/sign-in?next=%2Fcourier">{t("courier.signInAction")}</Link>
+          </Button>
+        </EmptyState>
       </PageShell>
     );
   }
@@ -50,10 +53,8 @@ async function CourierContent() {
     return (
       <PageShell className="space-y-6 py-8">
         <header>
-          <h1 className="text-2xl font-semibold tracking-tight">Courier studio</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Register as a courier to receive deliveries from the marketplace and its businesses.
-          </p>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("courier.title")}</h1>
+          <p className="mt-1 text-sm text-muted-foreground">{t("courier.registerIntro")}</p>
         </header>
         <AgentRegistrationForm />
       </PageShell>
@@ -72,14 +73,23 @@ async function CourierContent() {
     <PageShell className="space-y-8 py-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Courier studio</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">{t("courier.title")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {agent.name} · {agent.agentCode} · {agent.completedTrips} completed trips · Rating{" "}
-            {agent.rating}
+            {t("courier.meta", {
+              name: agent.name,
+              code: agent.agentCode,
+              trips: agent.completedTrips,
+              rating: String(agent.rating),
+            })}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            Verification: {agent.verification.toLowerCase()} ·{" "}
-            {agent.vehicle ? `${agent.vehicle.type} ${agent.vehicle.plate}` : "No vehicle on file"}
+            {t("courier.verification", { status: agent.verification.toLowerCase() })} ·{" "}
+            {agent.vehicle
+              ? t("courier.vehicle", {
+                  type: agent.vehicle.type,
+                  plate: agent.vehicle.plate,
+                })
+              : t("courier.noVehicle")}
           </p>
         </div>
         <div className="space-y-2">
@@ -87,19 +97,19 @@ async function CourierContent() {
           {agent.verification === "APPROVED" ? (
             <PresenceForm presence={agent.presence} />
           ) : (
-            <p className="text-xs text-muted-foreground">Awaiting administrator approval.</p>
+            <p className="text-xs text-muted-foreground">{t("courier.awaitingApproval")}</p>
           )}
         </div>
       </header>
 
       <section aria-labelledby="my-jobs-heading" className="space-y-4">
         <h2 id="my-jobs-heading" className="text-lg font-medium">
-          My deliveries
+          {t("courier.myDeliveries")}
         </h2>
         {jobs.length === 0 ? (
           <EmptyState
-            title="No deliveries assigned."
-            description="Once an administrator dispatches a job to you, its tracking and actions will appear here."
+            title={t("courier.noDeliveries")}
+            description={t("courier.noDeliveriesBody")}
           />
         ) : (
           <ul className="space-y-4">
@@ -117,8 +127,12 @@ async function CourierContent() {
                         {job.pickupAddress} → {job.dropoffAddress}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        {job.distanceKm} km · {job.fee} {job.currency} · assigned{" "}
-                        {formatDate(job.assignedAt)}
+                        {t("courier.jobMeta", {
+                          distance: String(job.distanceKm),
+                          fee: job.fee,
+                          currency: job.currency,
+                          date: formatDate(job.assignedAt),
+                        })}
                       </p>
                     </div>
                     <div className="flex flex-col items-end gap-2">
@@ -127,7 +141,7 @@ async function CourierContent() {
                         href={`/delivery/track/${job.id}`}
                         className="text-xs underline underline-offset-2"
                       >
-                        Open live tracking
+                        {t("courier.openTracking")}
                       </Link>
                     </div>
                   </div>
@@ -137,7 +151,9 @@ async function CourierContent() {
                       <LocationPing jobId={job.id} />
                       {job.latestLocation ? (
                         <p className="text-xs text-muted-foreground">
-                          Last ping: {job.latestLocation.latitude}, {job.latestLocation.longitude}
+                          {t("courier.lastPing", {
+                            coords: `${job.latestLocation.latitude}, ${job.latestLocation.longitude}`,
+                          })}
                         </p>
                       ) : null}
                     </div>
@@ -161,13 +177,10 @@ async function CourierContent() {
 
       <section aria-labelledby="earnings-heading" className="space-y-3">
         <h2 id="earnings-heading" className="text-lg font-medium">
-          My earnings
+          {t("courier.myEarnings")}
         </h2>
         {earnings.length === 0 ? (
-          <EmptyState
-            title="No earnings yet."
-            description="Completed deliveries will appear here."
-          />
+          <EmptyState title={t("courier.noEarnings")} description={t("courier.noEarningsBody")} />
         ) : (
           <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
             {earnings.map((earning) => (
@@ -193,9 +206,11 @@ async function CourierContent() {
   );
 }
 
-function CourierSkeleton() {
+async function CourierSkeleton() {
+  const { t } = await getServerI18n();
+
   return (
-    <PageShell className="space-y-6 py-8" role="status" aria-label="Loading courier studio">
+    <PageShell className="space-y-6 py-8" role="status" aria-label={t("courier.loading")}>
       <Skeleton className="h-8 w-48" />
       <Skeleton className="h-48 w-full" />
     </PageShell>

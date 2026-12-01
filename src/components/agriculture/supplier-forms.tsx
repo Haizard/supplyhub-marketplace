@@ -23,31 +23,65 @@ function Feedback({ message, error }: { message?: string; error?: boolean }) {
   return <p className={error ? "text-xs text-danger" : "text-xs text-success"}>{message}</p>;
 }
 
-export function SupplierProfileForm() {
+export interface SupplierProfileDefaults {
+  businessName?: string | null;
+  type?: string | null;
+  registrationNumber?: string | null;
+  licenseReference?: string | null;
+  insuranceReference?: string | null;
+  phone?: string | null;
+  region?: string | null;
+  district?: string | null;
+}
+
+export function SupplierProfileForm({ defaults }: { defaults?: SupplierProfileDefaults }) {
   const [state, action, pending] = useActionState(registerSupplierAction, initialFormState);
   return (
     <form action={action} className="grid gap-3 sm:grid-cols-2">
       <Field label="Business name" htmlFor="supplierName" error={state.fieldErrors?.businessName}>
-        <Input id="supplierName" name="businessName" required />
+        <Input
+          id="supplierName"
+          name="businessName"
+          defaultValue={defaults?.businessName ?? ""}
+          required
+        />
       </Field>
       <Field label="Type" htmlFor="supplierType" error={state.fieldErrors?.type}>
-        <Select id="supplierType" name="type" defaultValue="BOTH">
+        <Select id="supplierType" name="type" defaultValue={defaults?.type ?? "BOTH"}>
           <option value="INPUT">Inputs</option>
           <option value="SERVICE">Services</option>
           <option value="BOTH">Both</option>
         </Select>
       </Field>
+      <Field label="Region" htmlFor="supplierRegion" error={state.fieldErrors?.region}>
+        <Input id="supplierRegion" name="region" defaultValue={defaults?.region ?? ""} />
+      </Field>
+      <Field label="District" htmlFor="supplierDistrict" error={state.fieldErrors?.district}>
+        <Input id="supplierDistrict" name="district" defaultValue={defaults?.district ?? ""} />
+      </Field>
       <Field label="Registration number" htmlFor="supplierReg">
-        <Input id="supplierReg" name="registrationNumber" />
+        <Input
+          id="supplierReg"
+          name="registrationNumber"
+          defaultValue={defaults?.registrationNumber ?? ""}
+        />
       </Field>
       <Field label="Licence reference" htmlFor="supplierLicense">
-        <Input id="supplierLicense" name="licenseReference" />
+        <Input
+          id="supplierLicense"
+          name="licenseReference"
+          defaultValue={defaults?.licenseReference ?? ""}
+        />
       </Field>
       <Field label="Insurance reference" htmlFor="supplierInsurance">
-        <Input id="supplierInsurance" name="insuranceReference" />
+        <Input
+          id="supplierInsurance"
+          name="insuranceReference"
+          defaultValue={defaults?.insuranceReference ?? ""}
+        />
       </Field>
       <Field label="Phone" htmlFor="supplierPhone">
-        <Input id="supplierPhone" name="phone" />
+        <Input id="supplierPhone" name="phone" defaultValue={defaults?.phone ?? ""} />
       </Field>
       <div className="flex items-end">
         <Button type="submit" variant="accent" disabled={pending}>
@@ -250,11 +284,18 @@ export function BookingQuoteForm({ bookingId }: { bookingId: string }) {
         min="0"
         step="0.01"
         placeholder="Quote"
+        aria-label="Quote amount"
         className="h-9 w-28"
         required
       />
-      <Input name="scheduledAt" type="date" className="h-9 w-40" required />
-      <Input name="note" placeholder="Note" className="h-9 w-36" />
+      <Input
+        name="scheduledAt"
+        type="date"
+        aria-label="Scheduled date"
+        className="h-9 w-40"
+        required
+      />
+      <Input name="note" placeholder="Note" aria-label="Quote note" className="h-9 w-36" />
       <Button type="submit" size="sm" variant="accent" disabled={pending}>
         Send quote
       </Button>

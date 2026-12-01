@@ -145,7 +145,224 @@
     "signedIn": "Umeingia",
     "studioWorkspace": "Nafasi ya kazi ya studio",
     "b2bWorkspace": "Nafasi ya B2B",
-    "vendorApplications": "Maombi ya wauzaji"
+    "vendorApplications": "Maombi ya wauzaji",
+    "myDay": "Siku yangu",
+    "home": {
+      "eyebrow": "Akaunti",
+      "greeting": "Karibu tena, {name}.",
+      "introVendor": "Wasifu wako, uthibitisho wa barua pepe, maagizo, na hali ya studio mahali pamoja.",
+      "introDefault": "Wasifu wako, uthibitisho wa barua pepe, na maagizo mahali pamoja.",
+      "role": {
+        "CUSTOMER": "Mteja",
+        "VENDOR": "Mmiliki wa studio",
+        "ADMIN": "Msimamizi"
+      },
+      "statusActive": "Hai",
+      "statusSuspended": "Imesimamishwa",
+      "emailVerifiedBadge": "Barua pepe imethibitishwa",
+      "noticeVerified": "Barua pepe yako imethibitishwa. Asante.",
+      "noticeSent": "Barua pepe ya uthibitisho imetumwa. Angalia kikasha chako kwa kiungo, ambacho kinaisha baada ya saa 24.",
+      "noticeSlow": "Umeomba barua pepe za uthibitisho mara nyingi mno. Subiri kidogo kabla ya kujaribu tena.",
+      "noticeInvalid": "Kiungo hicho cha uthibitisho si sahihi au kimeisha muda. Omba kipya hapa chini.",
+      "noticeDeniedAdmin": "Ukurasa huo unahitaji ufikiaji wa msimamizi.",
+      "noticeDeniedVendor": "Ni akaunti za wateja zisizo na studio iliyopo tu zinazoweza kuomba nafasi ya muuzaji.",
+      "noticeDeniedCheckout": "Ni akaunti za wateja tu zinazoweza kufanya maagizo. Akaunti za studio na msimamizi hubaki na jukumu lao la uendeshaji.",
+      "noticeDeniedStudio": "Jukumu lako la biashara haliwezi kufanya kitendo hicho. Mwombe mmiliki wa biashara akikupatie.",
+      "identityTitle": "Utambulisho",
+      "accountType": "Aina ya akaunti",
+      "phone": "Simu",
+      "phoneEmpty": "Haijaongezwa",
+      "memberSince": "Mwanachama tangu",
+      "emailStatus": "Hali ya barua pepe",
+      "verified": "Imethibitishwa",
+      "unverified": "Haijathibitishwa",
+      "ordersTitle": "Maagizo",
+      "ordersBody": "Kila malipo hurekodi bei na akiba zilizokaguliwa wakati huo. Uhifadhi hurekebishwa kiotomatiki unapoisha.",
+      "viewOrders": "Tazama maagizo yako",
+      "installments": "Makubaliano ya malipo kwa awamu",
+      "openCart": "Fungua kikapu chako",
+      "businessesTitle": "Biashara",
+      "businessesBody": "Sajili biashara ili kusimamia matawi, wafanyakazi, na majukumu. Wamiliki hualika wanachama; wafanyakazi huona biashara waliyo ndani yake pekee.",
+      "yourBusinesses": "Biashara zako",
+      "registerBusiness": "Sajili biashara",
+      "emailTitle": "Uthibitisho wa barua pepe",
+      "emailBody": "Anwani iliyothibitishwa huweka urejeshaji wa nenosiri na taarifa za akaunti zikifanya kazi.",
+      "confirmedAt": "Ilithibitishwa {date}",
+      "emailPendingNotice": "Anwani hii haijathibitishwa bado. Omba kiungo na uifungue ndani ya saa 24.",
+      "sendVerification": "Tuma barua pepe ya uthibitisho",
+      "sending": "Inatuma…",
+      "studioTitle": "Studio",
+      "studioBody": "Nafasi yako ya kazi ya studio, inayokaguliwa na msimamizi wa SupplyHub.",
+      "appliedAt": "Iliombwa {date}",
+      "openStudio": "Fungua nafasi ya kazi ya studio",
+      "securityTitle": "Usalama",
+      "securityBody": "Vipindi hudumu siku saba. Kubadilisha nenosiri lako hukomesha vipindi vingine vyote.",
+      "resetLink": "Tuma kiungo cha kubadilisha nenosiri",
+      "sessionsTitle": "Vipindi",
+      "sessionsBody": "Toka hapa, au komesha vipindi vyote ikiwa ni pamoja na vifaa vingine.",
+      "signingOut": "Inatoka…",
+      "endingSessions": "Inakomesha vipindi…",
+      "signOutEverywhere": "Toka kwenye vifaa vyote",
+      "loadingAccount": "Inapakia akaunti yako",
+      "loading": "Inapakia…"
+    },
+    "orders": {
+      "eyebrow": "Oda",
+      "title": "Oda zako",
+      "intro": "Kila oda huhifadhi bei na bidhaa zilizohakikiwa wakati wa malipo. Uhifadhi wa hisa usiolipiwa huachiliwa kiotomatiki unapokwisha muda.",
+      "trackDelivery": "Fuatilia usafirishaji",
+      "continueBrowsing": "Endelea kuvinjari",
+      "emptyTitle": "Bado hakuna oda",
+      "emptyBody": "Unapolipa, oda yako na uhifadhi wa hisa huonekana hapa pamoja na bei kamili za wakati huo.",
+      "browseCatalog": "Vinjari orodha ya bidhaa",
+      "reviewCart": "Kagua kikapu chako",
+      "meta": "{date} · {items} kutoka {vendors}",
+      "itemsOne": "kitu 1",
+      "itemsOther": "vitu {count}",
+      "studiosOne": "studio 1",
+      "studiosOther": "studio {count}",
+      "loading": "Inapakia oda zako"
+    },
+    "disputes": {
+      "title": "Migogoro yangu",
+      "intro": "Wasilisha tatizo la oda na fuatilia jibu la msimamizi.",
+      "emptyTitle": "Hakuna migogoro",
+      "emptyBody": "Ikiwa kuna tatizo na oda, fungua mgogoro hapa chini.",
+      "formTitle": "Fungua mgogoro",
+      "formBody": "Chagua kipengele cha oda kinachostahili na eleza kilichokwenda kombo.",
+      "orderMeta": "Oda {number} · {date}",
+      "loading": "Inapakia migogoro yako",
+      "back": "Migogoro yangu",
+      "headerMeta": "{reason} · {vendor} · Oda {number}",
+      "originalTitle": "Ripoti ya awali",
+      "conversationTitle": "Mazungumzo",
+      "closed": "Hali ya mgogoro: {status}.",
+      "resolution": "Uamuzi: {note}"
+    },
+    "installments": {
+      "title": "Makubaliano yangu ya malipo ya awamu",
+      "intro": "Kagua masharti, amana na ratiba za malipo. Hakuna kinachotozwa kwenye ukurasa huu.",
+      "empty": "Bado hakuna makubaliano ya malipo ya awamu.",
+      "seller": "Muuzaji: {name}",
+      "outstanding": "Deni lililobaki {amount} {currency}",
+      "nextDue": "malipo yajayo {date}",
+      "view": "Tazama makubaliano",
+      "summaryTitle": "Muhtasari wa mkataba",
+      "cashPrice": "Bei ya taslimu",
+      "deposit": "Amana ({mode})",
+      "totalPayable": "Jumla inayolipwa",
+      "outstandingBalance": "Salio lililobaki",
+      "schedule": "Ratiba",
+      "possession": "Umelikishwa",
+      "gracePeriod": "Kipindi cha rehema",
+      "graceDays": "siku {count}",
+      "source": "Chanzo",
+      "latePolicy": "Sera ya malipo yaliyochelewa: {policy}",
+      "cancelled": "Imeghairiwa: {reason}",
+      "itemsTitle": "Bidhaa",
+      "scheduleTitle": "Ratiba ya malipo",
+      "colIndex": "#",
+      "colDue": "Tarehe ya malipo",
+      "colAmount": "Kiasi",
+      "colStatus": "Hali",
+      "paymentTitle": "Fanya malipo",
+      "historyTitle": "Historia ya malipo",
+      "verified": "Imethibitishwa {date}",
+      "awaitingVerification": "Inasubiri uthibitisho wa mtoa huduma",
+      "allocated": "imegawiwa kwa #{list}",
+      "continueAtProvider": "Endelea kwa mtoa huduma",
+      "downloadReceipt": "Pakua risiti ({number})",
+      "noPayments": "Hakuna malipo yaliyorekodiwa.",
+      "versionsTitle": "Matoleo ya mkataba",
+      "signatures": "Sahihi: {list}",
+      "noSignatures": "hakuna",
+      "readContract": "Soma maandishi ya mkataba",
+      "noVersions": "Bado hakuna matoleo ya mkataba.",
+      "amendmentsTitle": "Marekebisho",
+      "noAmendments": "Hakuna marekebisho yaliyopendekezwa.",
+      "financingTitle": "Ofa za ufadhili",
+      "offered": "imependekezwa {amount}",
+      "disputeTitle": "Fungua mgogoro",
+      "eventsTitle": "Historia ya makubaliano",
+      "snapshot": "Picha ya mkataba iliyogandishwa"
+    },
+    "enums": {
+      "orderStatus": {
+        "AWAITING_PAYMENT": "Inasubiri malipo",
+        "PAID": "Imelipwa",
+        "PROCESSING": "Inashughulikiwa",
+        "SHIPPED": "Imesafirishwa",
+        "DELIVERED": "Imefikishwa",
+        "CANCELLED": "Imeghairiwa",
+        "EXPIRED": "Muda umeisha"
+      },
+      "disputeStatus": {
+        "OPEN": "Wazi",
+        "UNDER_REVIEW": "Inakaguliwa",
+        "RESOLVED": "Umetatuliwa",
+        "REJECTED": "Umekataliwa"
+      },
+      "agreementStatus": {
+        "DRAFT": "Rasimu",
+        "PENDING_CUSTOMER_ACCEPTANCE": "Inasubiri idhini yako",
+        "PENDING_DEPOSIT": "Inasubiri amana",
+        "ACTIVE": "Inaendelea",
+        "OVERDUE": "Imechelewa",
+        "COMPLETED": "Imekamilika",
+        "DEFAULTED": "Imeshindwa kulipwa",
+        "CANCELLED": "Imeghairiwa",
+        "DISPUTED": "Ina mgogoro"
+      },
+      "scheduleStatus": {
+        "PENDING": "Inasubiri",
+        "PAID": "Imelipwa",
+        "OVERDUE": "Imechelewa",
+        "WAIVED": "Imesamehewa"
+      },
+      "paymentStatus": {
+        "PENDING": "Inasubiri",
+        "VERIFIED": "Imethibitishwa",
+        "FAILED": "Imeshindikana",
+        "REFUNDED": "Imerejeshwa"
+      },
+      "depositMode": {
+        "FIXED": "Kiasi maalum",
+        "PERCENTAGE": "Asilimia"
+      },
+      "frequency": {
+        "WEEKLY": "Kila wiki",
+        "BIWEEKLY": "Kila wiki mbili",
+        "MONTHLY": "Kila mwezi"
+      },
+      "possession": {
+        "IMMEDIATE": "Mara moja",
+        "AFTER_FULL_PAYMENT": "Baada ya malipo kamili"
+      },
+      "source": {
+        "MARKETPLACE": "Soko",
+        "OFFLINE": "Nje ya mtandao"
+      },
+      "documentStatus": {
+        "DRAFT": "Rasimu",
+        "PENDING_SIGNATURES": "Inasubiri sahihi",
+        "SIGNED": "Imesainiwa",
+        "VOID": "Batili"
+      },
+      "amendmentStatus": {
+        "PROPOSED": "Imependekezwa",
+        "ACCEPTED": "Imekubaliwa",
+        "REJECTED": "Imekataliwa"
+      },
+      "financingStatus": {
+        "DRAFT": "Rasimu",
+        "SUBMITTED": "Imewasilishwa",
+        "APPROVED": "Imeidhinishwa",
+        "DECLINED": "Imekataliwa",
+        "ACCEPTED": "Imekubaliwa",
+        "FUNDED": "Imefadhiliwa",
+        "CANCELLED": "Imeghairiwa"
+      }
+    }
   },
   "cart": {
     "cart": "Kikapu",
@@ -501,7 +718,8 @@
     "verifying": "Inathibitisha…",
     "verifyEmail": "Thibitisha barua pepe",
     "wrongAccount": "Akaunti si sahihi?",
-    "signInAgain": "Ingia tena"
+    "signInAgain": "Ingia tena",
+    "twoFactorLabel": "Nambari ya uthibitisho au msimbo wa akiba (ikiwa imewekwa)"
   },
   "studio": {
     "nav": "Urambazaji wa studio",
@@ -658,7 +876,22 @@
     "reconciliation": "Reconciliation",
     "logistics": "Logistics",
     "logisticsMarketplace": "Dispatch marketplace",
-    "providers": "Watoa huduma"
+    "providers": "Watoa huduma",
+    "overview": "Muhtasari",
+    "backOffice": "Ofisi ya nyuma",
+    "storefront": "Duka",
+    "sections": "Sehemu",
+    "groups": {
+      "operations": "Uendeshaji",
+      "money": "Fedha",
+      "trust": "Uaminifu",
+      "catalog": "Orodha ya bidhaa",
+      "platform": "Jukwaa"
+    },
+    "gateSignedOutTitle": "Ingia ili ufungue ofisi ya nyuma.",
+    "gateSignedOutBody": "Utawala unaruhusiwa kwa akaunti za wafanyakazi walioingia tu.",
+    "gateDeniedTitle": "Ufikiaji wa ofisi ya nyuma umezuiwa.",
+    "gateDeniedBody": "Akaunti yako haina ufikiaji wa msimamizi. Eneo lako la kazi lina kila kitu ambacho jukumu lako linaweza kufanya."
   },
   "experience": {
     "eyebrow": "Uaminifu na uzoefu",
@@ -1303,7 +1536,8 @@
       "logistics": "Logistiki",
       "seller": "Kuuza",
       "buyer": "Kununua",
-      "courier": "Usafirishaji"
+      "courier": "Usafirishaji",
+      "supplier": "Vifaa"
     },
     "tasksTitle": "Ungependa kufanya nini?",
     "tasksSubtitle": "Chagua kazi moja. Mengine yako mbali moja tu.",
@@ -1345,7 +1579,15 @@
       "myDeliveries": "Usafirishaji wangu",
       "myDeliveriesBody": "Chukua, peleka na thibitisha makabidhiano",
       "myEarnings": "Mapato yangu",
-      "myEarningsBody": "Safari zote zilizokamilika na ada zake"
+      "myEarningsBody": "Safari zote zilizokamilika na ada zake",
+      "quoteRequests": "Jibu maombi ya bei",
+      "quoteRequestsBody": "Wakulima wanaosubiri bei yako kwa uhifadhi.",
+      "inputOrders": "Tekeleza oda za vifaa",
+      "inputOrdersBody": "Mbegu, mbolea na zana zilizolipwa na zinazosubiri.",
+      "publishService": "Chapisha huduma",
+      "publishServiceBody": "Orodhesha mashine, kazi au ushauri na kiwango na eneo la huduma.",
+      "myInputs": "Simamia orodha yako ya vifaa",
+      "myInputsBody": "Hisa, bei na kiwango cha chini cha oda kwa kila kifaa unachouza."
     },
     "actions": {
       "farmDelivery": "Safirisha mazao",
@@ -1367,7 +1609,9 @@
       "requestQuantities": "Omba kiasi",
       "requestQuantitiesBody": "Uliza bei kwa wingi",
       "messageSeller": "Tuma ujumbe kwa muuzaji",
-      "messageSellerBody": "Uliza kabla ya kununua"
+      "messageSellerBody": "Uliza kabla ya kununua",
+      "addInput": "Ongeza kifaa",
+      "addInputBody": "Orodhesha mbegu, mbolea au zana kwa wakulima kuagiza."
     },
     "attentionTitle": "Vinavyohitaji uangalizi",
     "attentionBody": "Ni vya dharura leo tu.",
@@ -1390,7 +1634,11 @@
       "buyerOrders": "Oda {count} ziko njiani",
       "buyerOrdersBody": "Fuatilia kutoka akaunti yako.",
       "saved": "Bidhaa {count} zimehifadhiwa",
-      "savedBody": "Zinakusubiri kwenye orodha yako."
+      "savedBody": "Zinakusubiri kwenye orodha yako.",
+      "quotes": "Maombi {count} ya bei yanasubiri",
+      "quotesBody": "Mkulima ameomba bei yako kwa uhifadhi.",
+      "inputOrders": "Oda {count} za vifaa zilizolipwa kuandaa",
+      "inputOrdersBody": "Malipo yamekamilika; andaa oda kwa usafirishaji au kuchukua."
     },
     "startHereTitle": "Anza hapa",
     "startHereBody": "Hatua tatu ndogo kuanzisha biashara yako.",
@@ -1463,7 +1711,12 @@
       "activities": "Shughuli",
       "messages": "Ujumbe",
       "more": "Zaidi"
-    }
+    },
+    "supplierToday": "Biashara ya vifaa leo",
+    "supplierTodayNote": "Maombi ya bei na oda zilizolipwa ni kazi inayoendesha biashara yako.",
+    "publishedServices": "Huduma zilizochapishwa",
+    "openQuotes": "Bei zinazosubiri",
+    "paidInputOrders": "Oda za vifaa zilizolipwa"
   },
   "agriculture": {
     "sell": "Uza mazao yako",
@@ -1602,6 +1855,7 @@
       "title": "Biashara yako ya pembejeo",
       "description": "Huduma, orodha ya pembejeo na nafasi za kazi unazotekeleza kwa mashamba katika mtandao.",
       "manageProfile": "Hariri wasifu",
+      "publishLocked": "Kutangaza kunapatikana baada ya msimamizi kuthibitisha biashara yako. Unaweza kuandaa maelezo sasa.",
       "disabled": "Mtandao wa kilimo bado haujawashwa.",
       "stats": {
         "verification": "Uthibitisho",
@@ -1924,5 +2178,28 @@
     "reject": "Kataa",
     "deciding": "Inahifadhi...",
     "decisionsTitle": "Maamuzi ya hivi karibuni"
+  },
+  "courier": {
+    "backToWorkspace": "Eneo la kazi",
+    "title": "Studio ya mjumbe",
+    "signInTitle": "Ingia ili kuona studio yako ya mjumbe.",
+    "signInBody": "Wajumbe huingia na akaunti yao ya SupplyHub ili kuona na kusasisha usafirishaji.",
+    "signInAction": "Ingia",
+    "registerIntro": "Jisajili kama mjumbe ili kupokea usafirishaji kutoka sokoni na biashara zake.",
+    "meta": "{name} · {code} · safari {trips} zilizokamilika · alama {rating}",
+    "verification": "Uthibitisho: {status}",
+    "vehicle": "Gari {type} {plate}",
+    "noVehicle": "Hakuna gari kwenye rekodi",
+    "awaitingApproval": "Inasubiri idhini ya msimamizi.",
+    "myDeliveries": "Usafirishaji wangu",
+    "noDeliveries": "Hakuna usafirishaji uliopangwa.",
+    "noDeliveriesBody": "Msimamizi akikupa kazi, ufuatiliaji na vitendo vitapatikana hapa.",
+    "jobMeta": "km {distance} · {fee} {currency} · imepangwa {date}",
+    "openTracking": "Fungua ufuatiliaji wa moja kwa moja",
+    "lastPing": "Ping ya mwisho: {coords}",
+    "myEarnings": "Mapato yangu",
+    "noEarnings": "Bado hakuna mapato.",
+    "noEarningsBody": "Usafirishaji uliokamilika utaonekana hapa.",
+    "loading": "Inapakia studio ya mjumbe"
   }
 }
