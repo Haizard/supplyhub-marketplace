@@ -8,11 +8,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ReturnDecisionForm } from "@/components/vendor/return-decision-form";
 import { StudioPageHead } from "@/components/vendor/studio-page-head";
 import { listVendorReturns } from "@/features/returns/queries";
-import {
-  RETURN_REASON_LABELS,
-  RETURN_STATUS_LABELS,
-  RETURN_STATUS_TONES,
-} from "@/features/returns/status";
+import { RETURN_STATUS_TONES } from "@/features/returns/status";
+import { getServerI18n } from "@/i18n/server";
 import { formatDate } from "@/lib/utils/format-date";
 import { requireStudioAccess } from "@/server/business/studio-access";
 
@@ -30,21 +27,24 @@ export default function VendorReturnsPage() {
 }
 
 async function VendorReturnsContent() {
-  const { vendorId } = await requireStudioAccess("orders.read", "/vendor/returns");
+  const [{ vendorId }, { t }] = await Promise.all([
+    requireStudioAccess("orders.read", "/vendor/returns"),
+    getServerI18n(),
+  ]);
   const returns = await listVendorReturns(vendorId);
 
   return (
     <>
       <StudioPageHead
-        title="Returns"
-        description="Buyers can ask to send objects back once an order is paid. Approve, decline, or mark a return received. Refunds are handled outside this flow."
+        title={t("studio.returns")}
+        description={t("studio.pages.returns.description")}
       />
 
       {returns.length === 0 ? (
         <EmptyState
           icon={<RotateCcw className="size-5" aria-hidden="true" />}
-          title="No return requests."
-          description="Requests for your studio's objects will appear here."
+          title={t("studio.pages.returns.emptyTitle")}
+          description={t("studio.pages.returns.emptyBody")}
         />
       ) : (
         <ul className="space-y-3">
@@ -58,7 +58,7 @@ async function VendorReturnsContent() {
                   </p>
                 </div>
                 <Badge tone={RETURN_STATUS_TONES[entry.status]}>
-                  {RETURN_STATUS_LABELS[entry.status]}
+                  {t(`returns.status.${entry.status}`)}
                 </Badge>
               </div>
 
@@ -69,7 +69,7 @@ async function VendorReturnsContent() {
                       {item.productName} × {item.quantity}
                     </span>
                     <span className="text-muted-foreground">
-                      {RETURN_REASON_LABELS[item.reason]}
+                      {t(`returns.reasons.${item.reason}`)}
                     </span>
                   </li>
                 ))}
@@ -82,7 +82,9 @@ async function VendorReturnsContent() {
               ) : null}
 
               {entry.vendorNote ? (
-                <p className="mt-2 text-xs text-muted-foreground">Your note: {entry.vendorNote}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {t("studio.pages.returns.yourNote", { note: entry.vendorNote })}
+                </p>
               ) : null}
 
               <ReturnDecisionForm returnId={entry.id} status={entry.status} />
@@ -96,7 +98,7 @@ async function VendorReturnsContent() {
 
 function ReturnsSkeleton() {
   return (
-    <div role="status" aria-label="Loading returns" className="space-y-4">
+    <div role="status" aria-busy="true" className="space-y-4">
       <Skeleton className="h-8 w-48" />
       <Skeleton className="h-28 w-full" />
       <Skeleton className="h-28 w-full" />

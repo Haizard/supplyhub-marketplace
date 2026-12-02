@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StudioProductForm } from "@/components/vendor/studio-product-form";
 import { listStudioCategoryOptions } from "@/features/catalog/vendor-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireStudioAccess } from "@/server/business/studio-access";
 import { getDatabase } from "@/server/db/client";
 
@@ -24,9 +25,10 @@ export default function NewStudioProductPage() {
 }
 
 async function NewProductContent() {
-  const [{ vendorId }, categories] = await Promise.all([
+  const [{ vendorId }, categories, { t }] = await Promise.all([
     requireStudioAccess("catalog.product.create", "/vendor/products/new"),
     listStudioCategoryOptions(),
+    getServerI18n(),
   ]);
   const studio = await getDatabase().vendor.findUnique({
     where: { id: vendorId },
@@ -40,24 +42,22 @@ async function NewProductContent() {
         className="inline-flex items-center gap-1.5 rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        Products
+        {t("studio.pages.products.title")}
       </Link>
 
       <div className="mt-3 border-b border-border pb-5">
-        <p className="eyebrow text-muted-foreground">New object</p>
+        <p className="eyebrow text-muted-foreground">{t("studio.pages.newProduct.eyebrow")}</p>
         <h1 className="mt-2 font-display text-2xl leading-none font-semibold tracking-[-0.03em] text-balance sm:text-[1.75rem]">
-          Describe the object.
+          {t("studio.pages.newProduct.heading")}
         </h1>
         <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-          Start with the name, price, and story. Your object goes live on the storefront as soon as
-          you save it — no administrator approval needed.
+          {t("studio.pages.newProduct.intro")}
         </p>
       </div>
 
       {categories.length === 0 ? (
         <p className="mt-5 rounded-xl border border-border bg-surface px-4 py-6 text-sm text-muted-foreground">
-          No departments are open yet. An administrator needs to create a department before you can
-          list an object.
+          {t("studio.pages.newProduct.noDepartments")}
         </p>
       ) : (
         <div className="mt-5 max-w-3xl rounded-xl border border-border bg-surface p-6 sm:p-8">
@@ -79,7 +79,7 @@ async function NewProductContent() {
 
 function NewProductSkeleton() {
   return (
-    <div role="status" aria-label="Loading the object form">
+    <div role="status" aria-busy="true">
       <div className="mb-4">
         <Skeleton className="h-3 w-20" />
       </div>

@@ -812,7 +812,80 @@
     "customersShort": "Clients",
     "more": "Plus",
     "moreTitle": "Plus d'outils",
-    "moreBody": "Tout le reste que votre activité peut faire."
+    "moreBody": "Tout le reste que votre activité peut faire.",
+    "pages": {
+      "products": {
+        "title": "Objets",
+        "descriptionOne": "{count} objet dans votre catalogue · {live} en ligne sur la boutique.",
+        "descriptionMany": "{count} objets dans votre catalogue · {live} en ligne sur la boutique.",
+        "detailedForm": "Formulaire détaillé",
+        "published": "Objet publié. Il est désormais en ligne sur la boutique.",
+        "archived": "Objet archivé. Il n'est plus visible sur la boutique.",
+        "deleted": "Brouillon supprimé.",
+        "emptyTitle": "Aucun objet pour l'instant.",
+        "emptyBody": "Décrivez l'objet, fixez un prix et ajoutez une image. Il est mis en ligne dès que vous l'enregistrez.",
+        "createFirst": "Créer le premier objet",
+        "unitsOne": "{count} unité",
+        "unitsMany": "{count} unités"
+      },
+      "newProduct": {
+        "eyebrow": "Nouvel objet",
+        "heading": "Décrivez l'objet.",
+        "intro": "Commencez par le nom, le prix et l'histoire. Votre objet est mis en ligne dès que vous l'enregistrez — aucune approbation d'administrateur n'est nécessaire.",
+        "noDepartments": "Aucun rayon n'est encore ouvert. Un administrateur doit créer un rayon avant que vous puissiez proposer un objet."
+      },
+      "product": {
+        "saved": "Modifications enregistrées.",
+        "published": "Votre objet est en ligne sur la boutique.",
+        "changesRequested": "Modifications demandées :",
+        "pending": "Cet objet attend une validation. La modification et l'ajout d'images sont suspendus jusqu'à la décision d'un administrateur. Le stock reste ajustable.",
+        "archived": "Cet objet est archivé et n'est plus visible sur la boutique.",
+        "details": "Détails de l'objet",
+        "publishedHint": "Les modifications enregistrées sur un objet publié apparaissent immédiatement sur la boutique.",
+        "draftHint": "Ces détails restent privés jusqu'à la publication de l'objet.",
+        "price": "Prix",
+        "department": "Rayon",
+        "inventory": "Stock",
+        "publishing": "Publication",
+        "publishingBody": "Les objets sont mis en ligne instantanément. Publiez un brouillon, archivez un objet en ligne ou supprimez-le définitivement."
+      },
+      "orders": {
+        "description": "Les commandes sont limitées à votre studio. Faites avancer chaque commande payée vers la préparation, l'expédition, puis la livraison.",
+        "exportCsv": "Exporter en CSV",
+        "emptyTitle": "Aucune commande pour l'instant.",
+        "emptyBody": "Les commandes contenant vos produits apparaîtront ici dès que le paiement sera confirmé.",
+        "forBuyer": "Pour {name} · {date}",
+        "shippedOn": "Expédiée le {date}",
+        "deliveredOn": "Livrée le {date}",
+        "openTracking": "Suivre l'envoi"
+      },
+      "returns": {
+        "description": "Les acheteurs peuvent demander un retour une fois la commande payée. Acceptez, refusez ou marquez un retour comme reçu. Les remboursements se traitent en dehors de ce flux.",
+        "emptyTitle": "Aucune demande de retour.",
+        "emptyBody": "Les demandes concernant les objets de votre studio apparaîtront ici.",
+        "yourNote": "Votre note : {note}"
+      },
+      "earnings": {
+        "description": "Les gains proviennent du registre de commission immuable. Les montants sont en {currency} ; les versements manuels n'impliquent pas de virement automatique.",
+        "recorded": "Gains enregistrés",
+        "reserved": "Réservé aux versements",
+        "paid": "Versé",
+        "available": "Disponible",
+        "history": "Historique des versements",
+        "none": "Aucun versement enregistré.",
+        "pendingReference": "Référence en attente",
+        "updated": "Mis à jour le {date}",
+        "reference": "Référence",
+        "period": "Période",
+        "amount": "Montant",
+        "status": "Statut",
+        "updatedHeading": "Mise à jour"
+      },
+      "profile": {
+        "description": "Voici ce que les clients lisent sur votre page de studio publique à {url}.",
+        "saved": "Profil du studio enregistré."
+      }
+    }
   },
   "dashboard": {
     "last7Days": "7 derniers jours",

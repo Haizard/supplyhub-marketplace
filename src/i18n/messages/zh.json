@@ -812,7 +812,80 @@
     "customersShort": "客户",
     "more": "更多",
     "moreTitle": "更多工具",
-    "moreBody": "你的业务还能做的其他事情。"
+    "moreBody": "你的业务还能做的其他事情。",
+    "pages": {
+      "products": {
+        "title": "商品",
+        "descriptionOne": "目录中有 {count} 件商品 · {live} 件已在店铺上架。",
+        "descriptionMany": "目录中有 {count} 件商品 · {live} 件已在店铺上架。",
+        "detailedForm": "详细表单",
+        "published": "商品已发布，现已在店铺上架。",
+        "archived": "商品已归档，不再在店铺中显示。",
+        "deleted": "草稿已删除。",
+        "emptyTitle": "还没有商品。",
+        "emptyBody": "描述商品、设定价格并添加图片。保存后即会在店铺上架。",
+        "createFirst": "创建第一件商品",
+        "unitsOne": "{count} 件",
+        "unitsMany": "{count} 件"
+      },
+      "newProduct": {
+        "eyebrow": "新商品",
+        "heading": "描述这件商品。",
+        "intro": "从名称、价格和故事开始。保存后商品立即在店铺上架——无需管理员审核。",
+        "noDepartments": "还没有开放的门类。需要管理员先创建门类，您才能上架商品。"
+      },
+      "product": {
+        "saved": "更改已保存。",
+        "published": "您的商品已在店铺上架。",
+        "changesRequested": "需要修改：",
+        "pending": "该商品正在等待审核。在管理员决定之前，编辑和上传图片已暂停。库存仍可调整。",
+        "archived": "该商品已归档，不再在店铺中显示。",
+        "details": "商品详情",
+        "publishedHint": "已发布商品的保存更改会立即显示在店铺中。",
+        "draftHint": "这些详情在商品发布前保持私密。",
+        "price": "价格",
+        "department": "门类",
+        "inventory": "库存",
+        "publishing": "发布",
+        "publishingBody": "商品会立即上架。发布草稿、归档已上架商品，或彻底删除。"
+      },
+      "orders": {
+        "description": "订单仅限您的店铺。随着处理进度，将每笔已付款订单推进到备货、发货和送达。",
+        "exportCsv": "导出 CSV",
+        "emptyTitle": "还没有店铺订单。",
+        "emptyBody": "包含您商品的订单将在付款确认后显示在这里。",
+        "forBuyer": "收货人 {name} · {date}",
+        "shippedOn": "发货于 {date}",
+        "deliveredOn": "送达于 {date}",
+        "openTracking": "打开物流跟踪"
+      },
+      "returns": {
+        "description": "订单付款后，买家可以申请退回商品。您可以批准、拒绝或将退货标记为已收到。退款不在此流程内处理。",
+        "emptyTitle": "没有退货申请。",
+        "emptyBody": "店铺商品的退货申请会显示在这里。",
+        "yourNote": "您的备注：{note}"
+      },
+      "earnings": {
+        "description": "收益来自不可更改的佣金账本。金额以 {currency} 计；人工付款记录不代表自动转账。",
+        "recorded": "已记录收益",
+        "reserved": "预留用于结算",
+        "paid": "已结算",
+        "available": "可用",
+        "history": "结算历史",
+        "none": "还没有结算记录。",
+        "pendingReference": "参考号待定",
+        "updated": "更新于 {date}",
+        "reference": "参考号",
+        "period": "周期",
+        "amount": "金额",
+        "status": "状态",
+        "updatedHeading": "更新"
+      },
+      "profile": {
+        "description": "客户会在您的公开店铺页面 {url} 上看到这些内容。",
+        "saved": "店铺资料已保存。"
+      }
+    }
   },
   "dashboard": {
     "last7Days": "最近 7 天",

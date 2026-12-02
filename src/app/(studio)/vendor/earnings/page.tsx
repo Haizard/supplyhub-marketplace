@@ -5,6 +5,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { StudioPageHead } from "@/components/vendor/studio-page-head";
 import { formatMoney } from "@/features/catalog/money";
 import { getVendorEarnings } from "@/features/payments/vendor-queries";
+import { getServerI18n } from "@/i18n/server";
 import { formatDate } from "@/lib/utils/format-date";
 import { requireStudioAccess } from "@/server/business/studio-access";
 
@@ -22,20 +23,23 @@ export default function VendorEarningsPage() {
 }
 
 async function VendorEarningsContent() {
-  const { vendorId } = await requireStudioAccess("finance.read", "/vendor/earnings");
+  const [{ vendorId }, { t }] = await Promise.all([
+    requireStudioAccess("finance.read", "/vendor/earnings"),
+    getServerI18n(),
+  ]);
   const earnings = await getVendorEarnings(vendorId);
   const metrics = [
-    { label: "Recorded earnings", value: earnings.earningsCents },
-    { label: "Reserved for payouts", value: earnings.reservedCents },
-    { label: "Paid out", value: earnings.paidCents },
-    { label: "Available", value: earnings.availableCents },
+    { label: t("studio.pages.earnings.recorded"), value: earnings.earningsCents },
+    { label: t("studio.pages.earnings.reserved"), value: earnings.reservedCents },
+    { label: t("studio.pages.earnings.paid"), value: earnings.paidCents },
+    { label: t("studio.pages.earnings.available"), value: earnings.availableCents },
   ];
 
   return (
     <>
       <StudioPageHead
-        title="Earnings"
-        description={`Earnings come from the immutable commission ledger. Figures use ${earnings.currency}; manual payout records do not imply an automatic transfer.`}
+        title={t("studio.earnings")}
+        description={t("studio.pages.earnings.description", { currency: earnings.currency })}
       />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -56,11 +60,11 @@ async function VendorEarningsContent() {
           id="payout-history-title"
           className="font-display text-lg font-semibold tracking-[-0.02em]"
         >
-          Payout history
+          {t("studio.pages.earnings.history")}
         </h2>
         {earnings.payouts.length === 0 ? (
           <p className="mt-3 rounded-xl border border-border bg-surface p-6 text-sm text-muted-foreground">
-            No payout records yet.
+            {t("studio.pages.earnings.none")}
           </p>
         ) : (
           <>
@@ -70,7 +74,7 @@ async function VendorEarningsContent() {
                 <li key={payout.id} className="px-4 py-3">
                   <div className="flex items-start justify-between gap-3">
                     <span className="min-w-0 font-mono text-xs break-all">
-                      {payout.reference ?? "Pending reference"}
+                      {payout.reference ?? t("studio.pages.earnings.pendingReference")}
                     </span>
                     <span className="shrink-0 text-xs">{payout.status}</span>
                   </div>
@@ -83,7 +87,9 @@ async function VendorEarningsContent() {
                     </span>
                   </div>
                   <p className="mt-1 text-[0.6563rem] text-muted-foreground">
-                    Updated {formatDate(payout.reconciledAt ?? payout.paidAt ?? payout.createdAt)}
+                    {t("studio.pages.earnings.updated", {
+                      date: formatDate(payout.reconciledAt ?? payout.paidAt ?? payout.createdAt),
+                    })}
                   </p>
                 </li>
               ))}
@@ -92,7 +98,13 @@ async function VendorEarningsContent() {
               <table className="w-full min-w-[700px] text-left text-sm">
                 <thead className="bg-surface-muted/60">
                   <tr>
-                    {["Reference", "Period", "Amount", "Status", "Updated"].map((heading) => (
+                    {[
+                      t("studio.pages.earnings.reference"),
+                      t("studio.pages.earnings.period"),
+                      t("studio.pages.earnings.amount"),
+                      t("studio.pages.earnings.status"),
+                      t("studio.pages.earnings.updatedHeading"),
+                    ].map((heading) => (
                       <th
                         key={heading}
                         className="px-4 py-2.5 font-mono text-[0.5625rem] font-medium tracking-[0.1em] text-muted-foreground uppercase"
@@ -106,7 +118,7 @@ async function VendorEarningsContent() {
                   {earnings.payouts.map((payout) => (
                     <tr key={payout.id}>
                       <td className="px-4 py-3 font-mono text-xs">
-                        {payout.reference ?? "Pending reference"}
+                        {payout.reference ?? t("studio.pages.earnings.pendingReference")}
                       </td>
                       <td className="px-4 py-3 text-xs">
                         {formatDate(payout.periodStart)} – {formatDate(payout.periodEnd)}
@@ -132,7 +144,7 @@ async function VendorEarningsContent() {
 
 function EarningsSkeleton() {
   return (
-    <div role="status" aria-label="Loading earnings">
+    <div role="status" aria-busy="true">
       <div className="mb-5">
         <Skeleton className="h-7 w-32" />
         <Skeleton className="mt-2 h-3.5 w-80 max-w-full" />

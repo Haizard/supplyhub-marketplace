@@ -812,7 +812,80 @@
     "customersShort": "Wateja",
     "more": "Zaidi",
     "moreTitle": "Zana zaidi",
-    "moreBody": "Kila kitu kingine biashara yako inaweza kufanya."
+    "moreBody": "Kila kitu kingine biashara yako inaweza kufanya.",
+    "pages": {
+      "products": {
+        "title": "Bidhaa",
+        "descriptionOne": "{count} kitu kwenye orodha yako · {live} viko hewani kwenye duka.",
+        "descriptionMany": "{count} vitu kwenye orodha yako · {live} viko hewani kwenye duka.",
+        "detailedForm": "Fomu ya kina",
+        "published": "Kitu kimechapishwa. Sasa kiko hewani kwenye duka.",
+        "archived": "Kitu kimewekwa kwenye kumbukumbu. Hakionekani tena kwenye duka.",
+        "deleted": "Rasimu imefutwa.",
+        "emptyTitle": "Hakuna vitu bado.",
+        "emptyBody": "Eleza kitu, weka bei, na ongeza picha. Kinaingia hewani kwenye duka mara tu unapohifadhi.",
+        "createFirst": "Unda kitu cha kwanza",
+        "unitsOne": "{count} kipande",
+        "unitsMany": "{count} vipande"
+      },
+      "newProduct": {
+        "eyebrow": "Kitu kipya",
+        "heading": "Eleza kitu.",
+        "intro": "Anza na jina, bei, na hadithi. Kitu chako kinaingia hewani kwenye duka mara tu unapohifadhi — hakuna idhini ya msimamizi inayohitajika.",
+        "noDepartments": "Hakuna idara zilizofunguliwa bado. Msimamizi anahitaji kuunda idara kabla ya kuweka kitu."
+      },
+      "product": {
+        "saved": "Mabadiliko yamehifadhiwa.",
+        "published": "Kitu chako kiko hewani kwenye duka.",
+        "changesRequested": "Mabadiliko yameombwa:",
+        "pending": "Kitu hiki kinasubiri ukaguzi. Kuhariri na kupakia picha zimesimamishwa hadi msimamizi aamue. Hisa bado zinaweza kubadilishwa.",
+        "archived": "Kitu hiki kimewekwa kwenye kumbukumbu na hakionekani tena kwenye duka.",
+        "details": "Maelezo ya kitu",
+        "publishedHint": "Mabadiliko yaliyohifadhiwa kwa kitu kilichochapishwa yanaonekana mara moja kwenye duka.",
+        "draftHint": "Maelezo haya yanabaki faragha hadi kitu kichapishwe.",
+        "price": "Bei",
+        "department": "Idara",
+        "inventory": "Hisa",
+        "publishing": "Uchapishaji",
+        "publishingBody": "Vitu vinaingia hewani papo hapo. Chapisha rasimu, weka kitu kilicho hewani kwenye kumbukumbu, au kiondoe kabisa."
+      },
+      "orders": {
+        "description": "Oda zimewekewa studio yako pekee. Sukuma kila oda iliyolipiwa kupitia usindikaji, usafirishaji, na uwasilishaji kadri kazi inavyoendelea.",
+        "exportCsv": "Hamisha CSV",
+        "emptyTitle": "Hakuna oda za studio bado.",
+        "emptyBody": "Oda zenye bidhaa zako zitaonekana hapa baada ya malipo kuthibitishwa.",
+        "forBuyer": "Kwa {name} · {date}",
+        "shippedOn": "Imesafirishwa {date}",
+        "deliveredOn": "Imewasilishwa {date}",
+        "openTracking": "Fungua ufuatiliaji"
+      },
+      "returns": {
+        "description": "Wanunuzi wanaweza kuomba kurudisha vitu baada ya oda kulipiwa. Kubali, kataa, au weka alama ya kurudisha kimepokelewa. Marejesho ya fedha hushughulikiwa nje ya mtiririko huu.",
+        "emptyTitle": "Hakuna maombi ya kurudisha.",
+        "emptyBody": "Maombi ya vitu vya studio yako yataonekana hapa.",
+        "yourNote": "Dokezo lako: {note}"
+      },
+      "earnings": {
+        "description": "Mapato yanatoka kwenye rejista ya kamisheni isiyobadilika. Takwimu ziko kwa {currency}; rekodi za malipo ya mkono haimaanishi uhamisho wa kiotomatiki.",
+        "recorded": "Mapato yaliyorekodiwa",
+        "reserved": "Yaliyotengwa kwa malipo",
+        "paid": "Yamelipwa",
+        "available": "Yanapatikana",
+        "history": "Historia ya malipo",
+        "none": "Hakuna rekodi za malipo bado.",
+        "pendingReference": "Kumbukumbu inasubiri",
+        "updated": "Imesasishwa {date}",
+        "reference": "Kumbukumbu",
+        "period": "Kipindi",
+        "amount": "Kiasi",
+        "status": "Hali",
+        "updatedHeading": "Imesasishwa"
+      },
+      "profile": {
+        "description": "Hivi ndivyo wateja wanavyosoma kwenye ukurasa wako wa studio wa umma kwenye {url}.",
+        "saved": "Wasifu wa studio umehifadhiwa."
+      }
+    }
   },
   "dashboard": {
     "last7Days": "Siku 7 zilizopita",

@@ -11,6 +11,7 @@ import { OrderStatusPill } from "@/components/vendor/order-status-pill";
 import { StudioPageHead } from "@/components/vendor/studio-page-head";
 import { decimalToCents, formatMoney } from "@/features/catalog/money";
 import { listVendorOrders } from "@/features/checkout/vendor-operations";
+import { getServerI18n } from "@/i18n/server";
 import { formatDate } from "@/lib/utils/format-date";
 import { requireStudioAccess } from "@/server/business/studio-access";
 
@@ -28,17 +29,20 @@ export default function VendorOrdersPage() {
 }
 
 async function VendorOrdersContent() {
-  const { vendorId } = await requireStudioAccess("orders.read", "/vendor/orders");
+  const [{ vendorId }, { t }] = await Promise.all([
+    requireStudioAccess("orders.read", "/vendor/orders"),
+    getServerI18n(),
+  ]);
   const orders = await listVendorOrders(vendorId);
 
   return (
     <>
       <StudioPageHead
-        title="Orders"
-        description="Orders are limited to your studio. Move each paid order through processing, shipped, and delivered as work progresses."
+        title={t("studio.orders")}
+        description={t("studio.pages.orders.description")}
         action={
           <Button asChild variant="secondary" size="sm">
-            <Link href="/api/vendor/orders/export">Export CSV</Link>
+            <Link href="/api/vendor/orders/export">{t("studio.pages.orders.exportCsv")}</Link>
           </Button>
         }
       />
@@ -46,8 +50,8 @@ async function VendorOrdersContent() {
       {orders.length === 0 ? (
         <EmptyState
           icon={<PackageCheck className="size-5" aria-hidden="true" />}
-          title="No studio orders yet."
-          description="Orders containing your products will appear here after payment is confirmed."
+          title={t("studio.pages.orders.emptyTitle")}
+          description={t("studio.pages.orders.emptyBody")}
         />
       ) : (
         <ul className="space-y-3">
@@ -57,7 +61,10 @@ async function VendorOrdersContent() {
                 <div>
                   <h2 className="font-mono text-sm font-medium">{order.order.orderNumber}</h2>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    For {order.order.recipientName} · {formatDate(order.createdAt)}
+                    {t("studio.pages.orders.forBuyer", {
+                      name: order.order.recipientName,
+                      date: formatDate(order.createdAt),
+                    })}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
@@ -84,9 +91,13 @@ async function VendorOrdersContent() {
                   {" · "}
                   <span className="font-mono">{order.shipment.trackingNumber}</span>
                   {" · "}
-                  Shipped {formatDate(order.shipment.shippedAt)}
+                  {t("studio.pages.orders.shippedOn", {
+                    date: formatDate(order.shipment.shippedAt),
+                  })}
                   {order.shipment.deliveredAt
-                    ? ` · Delivered ${formatDate(order.shipment.deliveredAt)}`
+                    ? ` · ${t("studio.pages.orders.deliveredOn", {
+                        date: formatDate(order.shipment.deliveredAt),
+                      })}`
                     : ""}
                   {order.shipment.trackingUrl ? (
                     <a
@@ -95,7 +106,7 @@ async function VendorOrdersContent() {
                       rel="noreferrer"
                       className="ml-1 font-medium text-accent underline-offset-4 hover:underline"
                     >
-                      Open tracking
+                      {t("studio.pages.orders.openTracking")}
                     </a>
                   ) : null}
                 </div>
@@ -113,7 +124,7 @@ async function VendorOrdersContent() {
 
 function OrdersSkeleton() {
   return (
-    <div role="status" aria-label="Loading studio orders">
+    <div role="status" aria-busy="true">
       <div className="mb-5">
         <Skeleton className="h-7 w-28" />
         <Skeleton className="mt-2 h-3.5 w-80 max-w-full" />

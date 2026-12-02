@@ -812,7 +812,80 @@
     "customersShort": "Customers",
     "more": "More",
     "moreTitle": "More tools",
-    "moreBody": "Everything else your business can do."
+    "moreBody": "Everything else your business can do.",
+    "pages": {
+      "products": {
+        "title": "Products",
+        "descriptionOne": "{count} object in your catalog · {live} live on the storefront.",
+        "descriptionMany": "{count} objects in your catalog · {live} live on the storefront.",
+        "detailedForm": "Detailed form",
+        "published": "Object published. It is now live on the storefront.",
+        "archived": "Object archived. It is no longer visible on the storefront.",
+        "deleted": "Draft deleted.",
+        "emptyTitle": "No objects yet.",
+        "emptyBody": "Describe the object, set a price, and add an image. It goes live on the storefront as soon as you save it.",
+        "createFirst": "Create the first object",
+        "unitsOne": "{count} unit",
+        "unitsMany": "{count} units"
+      },
+      "newProduct": {
+        "eyebrow": "New object",
+        "heading": "Describe the object.",
+        "intro": "Start with the name, price, and story. Your object goes live on the storefront as soon as you save it — no administrator approval needed.",
+        "noDepartments": "No departments are open yet. An administrator needs to create a department before you can list an object."
+      },
+      "product": {
+        "saved": "Changes saved.",
+        "published": "Your object is live on the storefront.",
+        "changesRequested": "Changes requested:",
+        "pending": "This object is waiting for review. Editing and image uploads are paused until an administrator decides. Stock can still be adjusted.",
+        "archived": "This object is archived and no longer visible on the storefront.",
+        "details": "Object details",
+        "publishedHint": "Saved changes to a published object appear on the storefront immediately.",
+        "draftHint": "These details stay private until the object is published.",
+        "price": "Price",
+        "department": "Department",
+        "inventory": "Inventory",
+        "publishing": "Publishing",
+        "publishingBody": "Objects go live instantly. Publish a draft, archive a live object, or remove it entirely."
+      },
+      "orders": {
+        "description": "Orders are limited to your studio. Move each paid order through processing, shipped, and delivered as work progresses.",
+        "exportCsv": "Export CSV",
+        "emptyTitle": "No studio orders yet.",
+        "emptyBody": "Orders containing your products will appear here after payment is confirmed.",
+        "forBuyer": "For {name} · {date}",
+        "shippedOn": "Shipped {date}",
+        "deliveredOn": "Delivered {date}",
+        "openTracking": "Open tracking"
+      },
+      "returns": {
+        "description": "Buyers can ask to send objects back once an order is paid. Approve, decline, or mark a return received. Refunds are handled outside this flow.",
+        "emptyTitle": "No return requests.",
+        "emptyBody": "Requests for your studio's objects will appear here.",
+        "yourNote": "Your note: {note}"
+      },
+      "earnings": {
+        "description": "Earnings come from the immutable commission ledger. Figures use {currency}; manual payout records do not imply an automatic transfer.",
+        "recorded": "Recorded earnings",
+        "reserved": "Reserved for payouts",
+        "paid": "Paid out",
+        "available": "Available",
+        "history": "Payout history",
+        "none": "No payout records yet.",
+        "pendingReference": "Pending reference",
+        "updated": "Updated {date}",
+        "reference": "Reference",
+        "period": "Period",
+        "amount": "Amount",
+        "status": "Status",
+        "updatedHeading": "Updated"
+      },
+      "profile": {
+        "description": "This is what customers read on your public studio page at {url}.",
+        "saved": "Studio profile saved."
+      }
+    }
   },
   "dashboard": {
     "last7Days": "Last 7 days",

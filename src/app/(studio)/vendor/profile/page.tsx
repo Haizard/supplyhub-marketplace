@@ -8,6 +8,7 @@ import { StudioPageHead } from "@/components/vendor/studio-page-head";
 import { StudioProfileForm } from "@/components/vendor/studio-profile-form";
 import { listStudioCategoryOptions } from "@/features/catalog/vendor-queries";
 import { getStudioVendor } from "@/features/vendors/queries";
+import { getServerI18n } from "@/i18n/server";
 import { initialsFor } from "@/lib/utils/initials";
 import { requireStudioAccess } from "@/server/business/studio-access";
 
@@ -34,9 +35,10 @@ async function ProfileContent({
 }: {
   searchParams: PageProps<"/vendor/profile">["searchParams"];
 }) {
-  const [{ actor, vendorId }, query] = await Promise.all([
+  const [{ actor, vendorId }, query, { t }] = await Promise.all([
     requireStudioAccess("business.update", "/vendor/profile"),
     searchParams,
+    getServerI18n(),
   ]);
 
   const [vendor, departments] = await Promise.all([
@@ -53,13 +55,15 @@ async function ProfileContent({
   return (
     <>
       <StudioPageHead
-        title="Studio profile"
-        description={`This is what customers read on your public studio page at /vendors/${vendor.slug}.`}
+        title={t("studio.profile")}
+        description={t("studio.pages.profile.description", {
+          url: `/vendors/${vendor.slug}`,
+        })}
       />
 
       {saved ? (
         <Notice tone="success" className="mb-4">
-          Studio profile saved.
+          {t("studio.pages.profile.saved")}
         </Notice>
       ) : null}
 
@@ -87,7 +91,7 @@ async function ProfileContent({
 
 function ProfileSkeleton() {
   return (
-    <div role="status" aria-label="Loading the studio profile">
+    <div role="status" aria-busy="true">
       <div className="mb-5">
         <Skeleton className="h-7 w-40" />
         <Skeleton className="mt-2 h-3.5 w-80 max-w-full" />

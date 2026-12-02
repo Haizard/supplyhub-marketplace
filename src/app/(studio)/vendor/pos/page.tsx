@@ -116,11 +116,7 @@ async function PosContent({
 
 function PosSkeleton() {
   return (
-    <div
-      role="status"
-      aria-label="Loading the point of sale"
-      className="rounded-[30px] bg-[#11131d] p-3"
-    >
+    <div role="status" aria-busy="true" className="rounded-[30px] bg-[#11131d] p-3">
       <Skeleton className="h-9 w-64 rounded-full" />
       <div className="mt-3 grid gap-2.5 lg:grid-cols-[minmax(0,1fr)_20.5rem]">
         <Skeleton className="h-[30rem] w-full rounded-[24px]" />

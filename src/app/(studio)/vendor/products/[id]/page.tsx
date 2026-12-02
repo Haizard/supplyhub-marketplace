@@ -19,6 +19,7 @@ import {
   listStudioCategoryOptions,
   type StudioProductDetail,
 } from "@/features/catalog/vendor-queries";
+import { getServerI18n } from "@/i18n/server";
 import {
   getProductWarehouseBalances,
   listProductTransfers,
@@ -84,7 +85,7 @@ export default async function StudioProductPage({
   );
 }
 
-function StudioProductContent({
+async function StudioProductContent({
   product,
   categories,
   query,
@@ -99,6 +100,7 @@ function StudioProductContent({
   warehouses: WarehouseSummary[];
   transfers: ProductTransfer[];
 }) {
+  const { t } = await getServerI18n();
   const canEdit =
     product.status === "DRAFT" || product.status === "REJECTED" || product.status === "PUBLISHED";
   const saved = searchParamValue(query.saved) === "1";
@@ -111,7 +113,7 @@ function StudioProductContent({
         className="inline-flex items-center gap-1.5 rounded-sm text-xs text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
       >
         <ArrowLeft className="size-3.5" aria-hidden="true" />
-        Products
+        {t("studio.pages.products.title")}
       </Link>
 
       <div className="mt-3 flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
@@ -130,33 +132,32 @@ function StudioProductContent({
 
       {saved ? (
         <Notice tone="success" className="mt-4">
-          Changes saved.
+          {t("studio.pages.product.saved")}
         </Notice>
       ) : null}
 
       {published ? (
         <Notice tone="success" className="mt-4">
-          Your object is live on the storefront.
+          {t("studio.pages.product.published")}
         </Notice>
       ) : null}
 
       {product.status === "REJECTED" && product.reviewNote ? (
         <Notice tone="danger" className="mt-4">
-          <span className="font-medium">Changes requested: </span>
+          <span className="font-medium">{t("studio.pages.product.changesRequested")} </span>
           {product.reviewNote}
         </Notice>
       ) : null}
 
       {product.status === "PENDING_REVIEW" ? (
         <Notice tone="info" className="mt-4">
-          This object is waiting for review. Editing and image uploads are paused until an
-          administrator decides. Stock can still be adjusted.
+          {t("studio.pages.product.pending")}
         </Notice>
       ) : null}
 
       {product.status === "ARCHIVED" ? (
         <Notice tone="warning" className="mt-4">
-          This object is archived and no longer visible on the storefront.
+          {t("studio.pages.product.archived")}
         </Notice>
       ) : null}
 
@@ -171,12 +172,12 @@ function StudioProductContent({
                 id="object-details-heading"
                 className="font-display text-xl font-medium tracking-[-0.02em]"
               >
-                Object details
+                {t("studio.pages.product.details")}
               </h2>
               <p className="mt-1 text-sm leading-6 text-muted-foreground">
                 {product.status === "PUBLISHED"
-                  ? "Saved changes to a published object appear on the storefront immediately."
-                  : "These details stay private until the object is published."}
+                  ? t("studio.pages.product.publishedHint")
+                  : t("studio.pages.product.draftHint")}
               </p>
               <div className="mt-6">
                 <StudioProductForm
@@ -214,17 +215,21 @@ function StudioProductContent({
                 id="object-details-heading"
                 className="font-display text-xl font-medium tracking-[-0.02em]"
               >
-                Object details
+                {t("studio.pages.product.details")}
               </h2>
               <dl className="mt-5 grid gap-5 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="eyebrow text-muted-foreground">Price</dt>
+                  <dt className="eyebrow text-muted-foreground">
+                    {t("studio.pages.product.price")}
+                  </dt>
                   <dd className="mt-1 font-medium">
                     {product.currency} {centsToDecimalString(product.priceCents)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="eyebrow text-muted-foreground">Department</dt>
+                  <dt className="eyebrow text-muted-foreground">
+                    {t("studio.pages.product.department")}
+                  </dt>
                   <dd className="mt-1 font-medium">{product.categoryName}</dd>
                 </div>
               </dl>
@@ -239,7 +244,7 @@ function StudioProductContent({
             className="mt-8 rounded-xl border border-border bg-surface p-6 sm:p-8"
           >
             <span id="inventory-heading" className="sr-only">
-              Inventory
+              {t("studio.pages.product.inventory")}
             </span>
             <InventoryPanel
               productId={product.id}
@@ -259,10 +264,11 @@ function StudioProductContent({
 
         <aside className="space-y-6">
           <section className="rounded-xl border border-border bg-surface p-6">
-            <h2 className="font-display text-xl font-medium tracking-[-0.02em]">Publishing</h2>
+            <h2 className="font-display text-xl font-medium tracking-[-0.02em]">
+              {t("studio.pages.product.publishing")}
+            </h2>
             <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              Objects go live instantly. Publish a draft, archive a live object, or remove it
-              entirely.
+              {t("studio.pages.product.publishingBody")}
             </p>
             <div className="mt-5">
               <ProductLifecycleActions
@@ -290,7 +296,7 @@ function StudioProductContent({
 
 function ProductSkeleton() {
   return (
-    <div role="status" aria-label="Loading the object">
+    <div role="status" aria-busy="true">
       <div className="mb-4">
         <Skeleton className="h-3 w-20" />
       </div>

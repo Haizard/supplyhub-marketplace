@@ -12,6 +12,7 @@ import { ProductStatusBadge } from "@/components/vendor/product-status-badge";
 import { StudioPageHead } from "@/components/vendor/studio-page-head";
 import { formatMoney } from "@/features/catalog/money";
 import { getStudioProductStats, listVendorProducts } from "@/features/catalog/vendor-queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireStudioAccess } from "@/server/business/studio-access";
 
 export const metadata: Metadata = {
@@ -41,9 +42,10 @@ async function ProductsContent({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const [{ vendorId }, params] = await Promise.all([
+  const [{ vendorId }, params, { t }] = await Promise.all([
     requireStudioAccess("inventory.read", "/vendor/products"),
     searchParams,
+    getServerI18n(),
   ]);
   const [products, stats] = await Promise.all([
     listVendorProducts(vendorId),
@@ -57,22 +59,25 @@ async function ProductsContent({
   return (
     <>
       <StudioPageHead
-        title="Products"
-        description={`${stats.total} ${
-          stats.total === 1 ? "object" : "objects"
-        } in your catalog · ${stats.published} live on the storefront.`}
+        title={t("studio.pages.products.title")}
+        description={t(
+          stats.total === 1
+            ? "studio.pages.products.descriptionOne"
+            : "studio.pages.products.descriptionMany",
+          { count: stats.total, live: stats.published },
+        )}
         action={
           <div className="flex items-center gap-3">
             <Link
               href="/vendor/products/new"
               className="rounded-sm text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
             >
-              Detailed form
+              {t("studio.pages.products.detailedForm")}
             </Link>
             <Button asChild size="sm">
               <Link href="/workspace/sell">
                 <Plus className="size-4" aria-hidden="true" />
-                Add object
+                {t("studio.addObject")}
               </Link>
             </Button>
           </div>
@@ -81,32 +86,32 @@ async function ProductsContent({
 
       {published ? (
         <Notice tone="success" className="mb-4">
-          Object published. It is now live on the storefront.
+          {t("studio.pages.products.published")}
         </Notice>
       ) : null}
       {archived ? (
         <Notice tone="warning" className="mb-4">
-          Object archived. It is no longer visible on the storefront.
+          {t("studio.pages.products.archived")}
         </Notice>
       ) : null}
       {deleted ? (
         <Notice tone="success" className="mb-4">
-          Draft deleted.
+          {t("studio.pages.products.deleted")}
         </Notice>
       ) : null}
 
       {products.length === 0 ? (
         <EmptyState
           icon={<Package className="size-5" aria-hidden="true" />}
-          title="No objects yet."
-          description="Describe the object, set a price, and add an image. It goes live on the storefront as soon as you save it."
+          title={t("studio.pages.products.emptyTitle")}
+          description={t("studio.pages.products.emptyBody")}
         >
           <Link
             href="/workspace/sell"
             className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           >
             <Plus className="size-4" aria-hidden="true" />
-            Create the first object
+            {t("studio.pages.products.createFirst")}
           </Link>
         </EmptyState>
       ) : (
@@ -133,8 +138,13 @@ async function ProductsContent({
                 <div className="col-span-2 flex items-center justify-between gap-4 sm:col-span-1 sm:ml-auto sm:flex-col sm:items-end sm:justify-start sm:gap-1.5">
                   <ProductStatusBadge status={product.status} />
                   <p className="text-xs text-muted-foreground">
-                    {formatMoney(product.priceCents, product.currency)} · {product.stock}{" "}
-                    {product.stock === 1 ? "unit" : "units"}
+                    {formatMoney(product.priceCents, product.currency)} ·{" "}
+                    {t(
+                      product.stock === 1
+                        ? "studio.pages.products.unitsOne"
+                        : "studio.pages.products.unitsMany",
+                      { count: product.stock },
+                    )}
                   </p>
                 </div>
               </Link>
@@ -148,7 +158,7 @@ async function ProductsContent({
 
 function ProductsSkeleton() {
   return (
-    <div role="status" aria-label="Loading studio products">
+    <div role="status" aria-busy="true">
       <div className="mb-5">
         <Skeleton className="h-7 w-32" />
         <Skeleton className="mt-2 h-3.5 w-64 max-w-full" />
