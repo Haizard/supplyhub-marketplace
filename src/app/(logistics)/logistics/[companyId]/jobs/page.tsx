@@ -76,7 +76,7 @@ async function CompanyJobsContent({ params }: { params: Promise<{ companyId: str
                   </p>
                 </div>
                 <Badge tone={job.status === "DELIVERED" ? "success" : "neutral"}>
-                  {job.status}
+                  {t(`logistics.enums.jobStatus.${job.status}`)}
                 </Badge>
               </div>
 

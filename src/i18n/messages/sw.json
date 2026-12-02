@@ -2626,6 +2626,193 @@
         "unassigned": "Haijapangiwa",
         "noVehicle": "hakuna gari",
         "noContract": "hakuna mkataba"
+      },
+      "dispatch": {
+        "eyebrow": "Uendeshaji",
+        "title": "Usambazaji",
+        "description": "Maombi yanayotoka kwa kampuni yanafuata mzunguko wa uwasilishaji wa jukwaa, pamoja na OTP na uthibitisho wa uwasilishaji.",
+        "awaiting": "{waiting} wanasubiri msafirishaji · {drivers} madereva",
+        "driversTitle": "Madereva waliopo",
+        "driversDescription": "Dereva lazima awe hai, awe na gari, na awe ndani ya eneo la huduma lililowekwa.",
+        "noVehicle": "hakuna gari",
+        "driverJobs": "kazi {count} zinazoendelea",
+        "noDrivers": "Hakuna dereva hai. Sajili dereva kabla ya kusambaza.",
+        "requestsTitle": "Maombi ya uwasilishaji",
+        "requestsDescription": "Mapya kwanza. Panga ombi kwa msafirishaji bora aliyepo.",
+        "requestsCount": "maombi {count}",
+        "noRequests": "Hakuna maombi bado. Tengeneza la kwanza hapa chini.",
+        "distanceFee": "km {distance} · {fee} {currency}",
+        "viewJob": "Tazama kazi",
+        "newRequestTitle": "Ombi jipya la uwasilishaji",
+        "newRequestDescription": "Mahali pa kuchukua, pa kupeleka na masharti ya kibiashara ya safari hii."
+      },
+      "optimize": {
+        "title": "Uboreshaji wa usambazaji",
+        "description": "Mpangilio wa madereva ni ushauri tu. Msingi wa kimahesabu huhifadhiwa kila wakati na hutumika AI ikiwa imezimwa, haipatikani au si sahihi. Hakuna kazi inayopangwa au kupangwa upya kutoka ukurasa huu.",
+        "generateHeading": "Tengeneza mpangilio",
+        "noPending": "Hakuna maombi ya kampuni yanayosubiri bila kazi inayoendelea.",
+        "suggestionsHeading": "Mapendekezo yaliyohifadhiwa",
+        "noSuggestions": "Hakuna mapendekezo yaliyohifadhiwa bado.",
+        "meta": "Chanzo: {source} · modeli: {model} · {date}",
+        "none": "hakuna",
+        "inputHash": "hash ya ingizo: {hash}",
+        "baseline": "Msingi wa kimahesabu",
+        "saved": "Mpangilio uliohifadhiwa",
+        "ineligible": "hayafai",
+        "noRanking": "Hakuna mpangilio uliohifadhiwa."
+      },
+      "fleet": {
+        "eyebrow": "Magari",
+        "title": "Magari na nyaraka",
+        "description": "Sajili magari unayotumia kusambaza, hifadhi nyaraka zake zikiwa zimeidhinishwa, na rekodi matengenezo kabla kazi haijazuiwa.",
+        "inService": "{inService} kati ya {total} yanafanya kazi",
+        "fleetsTitle": "Makundi ya magari",
+        "fleetsDescription": "Panga magari kwa depo, tawi au mkataba.",
+        "fleetsCount": "makundi {count}",
+        "noFleets": "Hakuna kundi bado. Tengeneza la kwanza hapa chini, kisha ongeza magari kwenye kundi hilo.",
+        "fleetVehicles": "gari {count}",
+        "vehiclesTitle": "Magari",
+        "vehiclesDescription": "Gari lazima liwe hai kabla usambazaji kuweza kulipanga.",
+        "vehiclesCount": "{count} yamesajiliwa",
+        "noVehicles": "Hakuna gari lililosajiliwa bado.",
+        "vehicleMeta": "{type} · {ownership} · nyaraka {count}",
+        "documentsTitle": "Nyaraka",
+        "documentsDescription": "Usajili, bima na ukaguzi. Nyaraka zinazosubiri hukaguliwa hapa.",
+        "noDocuments": "Hakuna nyaraka za gari zilizopakiwa.",
+        "maintenanceTitle": "Matengenezo",
+        "maintenanceDescription": "Hifadhi historia inayoeleza kwa nini gari halifanyi kazi.",
+        "noMaintenance": "Hakuna matengenezo yaliyorekodiwa.",
+        "maintenanceLine": "{date} · {cost} {currency} · {description}"
+      },
+      "drivers": {
+        "title": "Madereva",
+        "description": "Utambulisho wa dereva ni huru na uanachama wa kampuni.",
+        "empty": "Hakuna madereva waliosajiliwa kwa kampuni hii.",
+        "noLicense": "Hakuna leseni kwenye faili",
+        "meta": "gari {vehicles} · zamu {shifts}",
+        "addHeading": "Ongeza dereva"
+      },
+      "driverDetail": {
+        "eyebrow": "Dereva",
+        "driverRef": "Dereva #{id}",
+        "compensation": "Makubaliano ya malipo",
+        "compensationMeta": "Njia: {mode} · {type}",
+        "notConfigured": "Haijasanidiwa",
+        "noAgreement": "Hakuna makubaliano yaliyosanidiwa.",
+        "shifts": "Zamu",
+        "available": "Anapatikana",
+        "unavailable": "Hapatikani",
+        "noShifts": "Hakuna zamu zilizoongezwa.",
+        "assignments": "Ugawaji wa magari",
+        "noAssignment": "Hakuna gari lililopangwa.",
+        "days": "Jumapili,Jumatatu,Jumanne,Jumatano,Alhamisi,Ijumaa,Jumamosi"
+      },
+      "contracts": {
+        "title": "Mikataba",
+        "description": "Makubaliano ya kibiashara, bei, SLA na mgawanyo wa uwasilishaji.",
+        "empty": "Hakuna mikataba bado.",
+        "delivered": "uwasilishaji {count}",
+        "allocated": " / {count} zimegawiwa",
+        "newHeading": "Mkataba mpya"
+      },
+      "contractDetail": {
+        "eyebrow": "Mkataba",
+        "description": "{number} · {client} · toleo {version}",
+        "expiring": "Inaisha hivi karibuni",
+        "performance": "Utendaji",
+        "progress": "uwasilishaji {count}",
+        "progressRemaining": " · {remaining} zimesalia ({percent}%)",
+        "noAllocation": " · hakuna mgawo maalum",
+        "sla": "SLA: saa {hours} juu · ukamilishaji ≥{rate} · uthibitisho {proof} · OTP {otp}",
+        "required": "inahitajika",
+        "optional": "si lazima",
+        "deliveries": "Uwasilishaji",
+        "none": "Hakuna zilizorekodiwa.",
+        "versions": "Historia ya matoleo",
+        "editDraft": "Hariri rasimu",
+        "editLocked": "Mikataba ya rasimu pekee inaweza kuhaririwa. Tengeneza toleo jipya kubadilisha mkataba hai."
+      },
+      "invoices": {
+        "title": "Ankara",
+        "description": "Malipo kati ya kampuni na mfanyabiashara, tofauti na daftari la jukwaa.",
+        "empty": "Hakuna ankara zilizotengenezwa bado.",
+        "generateHeading": "Tengeneza ankara",
+        "generateBody": "Uwasilishaji wa mkataba uliokamilika katika kipindi huwa mistari ya ankara. Vipindi vinavyorudiwa hukataliwa."
+      },
+      "finance": {
+        "title": "Fedha",
+        "description": "Fedha kati ya kampuni na dereva, na kati ya kampuni na mfanyabiashara, hubaki tofauti na daftari la jukwaa.",
+        "compensation": "Kanuni za malipo ya madereva",
+        "earnings": "Mapato ya madereva",
+        "noEarnings": "Hakuna mapato yaliyorekodiwa.",
+        "payouts": "Malipo kwa madereva",
+        "noPayouts": "Hakuna malipo bado.",
+        "expenses": "Gharama za uendeshaji",
+        "noExpenses": "Hakuna gharama zilizorekodiwa.",
+        "settlements": "Malipo ya mwisho",
+        "noSettlements": "Hakuna malipo ya mwisho bado.",
+        "settlementLine": "{number} · mapato {revenue} · halisi {net}"
+      }
+    },
+    "enums": {
+      "jobStatus": {
+        "ASSIGNED": "Imepangwa",
+        "ACCEPTED": "Imekubaliwa",
+        "TO_PICKUP": "Kwenda kuchukua",
+        "AT_PICKUP": "Kuchukua",
+        "TRANSIT": "Safarini",
+        "DELIVERED": "Imewasilishwa",
+        "CANCELLED": "Imeghairiwa"
+      },
+      "requestStatus": {
+        "PENDING": "Inasubiri",
+        "ASSIGNED": "Imepangwa",
+        "COMPLETED": "Imekamilika",
+        "CANCELLED": "Imeghairiwa"
+      },
+      "vehicleStatus": {
+        "ACTIVE": "Hai",
+        "MAINTENANCE": "Matengenezoni",
+        "INACTIVE": "Haifanyi kazi",
+        "RETIRED": "Imeondolewa"
+      },
+      "membershipStatus": {
+        "ACTIVE": "Hai",
+        "SUSPENDED": "Imesimamishwa",
+        "ENDED": "Imeisha"
+      },
+      "contractStatus": {
+        "DRAFT": "Rasimu",
+        "PROPOSED": "Imependekezwa",
+        "ACTIVE": "Hai",
+        "SUSPENDED": "Imesimamishwa",
+        "EXPIRED": "Imeisha",
+        "TERMINATED": "Imesitishwa"
+      },
+      "invoiceStatus": {
+        "DRAFT": "Rasimu",
+        "ISSUED": "Imetolewa",
+        "PAID": "Imelipwa",
+        "OVERDUE": "Imechelewa",
+        "CANCELLED": "Imeghairiwa"
+      },
+      "companyStatus": {
+        "PENDING": "Inakaguliwa",
+        "APPROVED": "Imeidhinishwa",
+        "REJECTED": "Imekataliwa",
+        "SUSPENDED": "Imesimamishwa"
+      },
+      "clientStatus": {
+        "PROSPECT": "Mtarajiwa",
+        "ACTIVE": "Hai",
+        "SUSPENDED": "Imesimamishwa",
+        "ENDED": "Imeisha"
+      },
+      "relationshipStatus": {
+        "PENDING": "Inasubiri",
+        "ACTIVE": "Hai",
+        "SUSPENDED": "Imesimamishwa",
+        "ENDED": "Imeisha"
       }
     }
   },

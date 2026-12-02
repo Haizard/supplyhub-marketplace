@@ -2626,6 +2626,193 @@
         "unassigned": "Non attribuée",
         "noVehicle": "aucun véhicule",
         "noContract": "aucun contrat"
+      },
+      "dispatch": {
+        "eyebrow": "Opérations",
+        "title": "Répartition",
+        "description": "Les demandes créées par l'entreprise suivent le cycle de livraison de la plateforme, avec OTP et preuve de livraison.",
+        "awaiting": "{waiting} en attente de coursier · {drivers} chauffeurs",
+        "driversTitle": "Chauffeurs disponibles",
+        "driversDescription": "Un chauffeur doit être actif, disposer d'un véhicule et se trouver dans la zone de service configurée.",
+        "noVehicle": "aucun véhicule",
+        "driverJobs": "{count} mission(s) active(s)",
+        "noDrivers": "Aucun chauffeur actif. Enregistrez un chauffeur avant de répartir.",
+        "requestsTitle": "Demandes de livraison",
+        "requestsDescription": "Les plus récentes d'abord. Attribuez une demande au meilleur coursier disponible.",
+        "requestsCount": "{count} demandes",
+        "noRequests": "Aucune demande pour l'instant. Créez la première ci-dessous.",
+        "distanceFee": "{distance} km · {fee} {currency}",
+        "viewJob": "Voir la mission",
+        "newRequestTitle": "Nouvelle demande de livraison",
+        "newRequestDescription": "Enlèvement, livraison et conditions commerciales de cette course."
+      },
+      "optimize": {
+        "title": "Optimisation de la répartition",
+        "description": "Ordre des chauffeurs à titre indicatif uniquement. La base déterministe est toujours enregistrée et utilisée lorsque l'IA est désactivée, indisponible ou invalide. Aucune mission n'est attribuée ou réattribuée depuis cette page.",
+        "generateHeading": "Générer un classement",
+        "noPending": "Aucune demande d'entreprise en attente sans mission active.",
+        "suggestionsHeading": "Suggestions enregistrées",
+        "noSuggestions": "Aucune suggestion enregistrée pour l'instant.",
+        "meta": "Source : {source} · modèle : {model} · {date}",
+        "none": "aucun",
+        "inputHash": "empreinte d'entrée : {hash}",
+        "baseline": "Base déterministe",
+        "saved": "Classement enregistré",
+        "ineligible": "non éligible",
+        "noRanking": "Aucun classement enregistré."
+      },
+      "fleet": {
+        "eyebrow": "Flotte",
+        "title": "Véhicules et documents",
+        "description": "Enregistrez les véhicules que vous utilisez pour répartir, faites approuver leurs papiers et consignez l'entretien avant qu'une mission ne soit bloquée.",
+        "inService": "{inService} sur {total} en service",
+        "fleetsTitle": "Flottes",
+        "fleetsDescription": "Regroupez les véhicules par dépôt, agence ou contrat.",
+        "fleetsCount": "{count} flottes",
+        "noFleets": "Aucune flotte pour l'instant. Créez la première ci-dessous, puis ajoutez-y des véhicules.",
+        "fleetVehicles": "{count} véhicule(s)",
+        "vehiclesTitle": "Véhicules",
+        "vehiclesDescription": "Un véhicule doit être actif pour que la répartition puisse l'attribuer.",
+        "vehiclesCount": "{count} enregistrés",
+        "noVehicles": "Aucun véhicule enregistré pour l'instant.",
+        "vehicleMeta": "{type} · {ownership} · {count} document(s)",
+        "documentsTitle": "Documents",
+        "documentsDescription": "Carte grise, assurance et contrôle technique. Les documents en attente sont examinés ici.",
+        "noDocuments": "Aucun document de véhicule téléversé.",
+        "maintenanceTitle": "Entretien",
+        "maintenanceDescription": "Tenez l'historique qui explique pourquoi un véhicule est immobilisé.",
+        "noMaintenance": "Aucun entretien enregistré.",
+        "maintenanceLine": "{date} · {cost} {currency} · {description}"
+      },
+      "drivers": {
+        "title": "Chauffeurs",
+        "description": "L'identité du chauffeur est indépendante de son appartenance à l'entreprise.",
+        "empty": "Aucun chauffeur enregistré pour cette entreprise.",
+        "noLicense": "Aucun permis au dossier",
+        "meta": "{vehicles} véhicule(s) · {shifts} service(s)",
+        "addHeading": "Ajouter un chauffeur"
+      },
+      "driverDetail": {
+        "eyebrow": "Chauffeur",
+        "driverRef": "Chauffeur n° {id}",
+        "compensation": "Accord de rémunération",
+        "compensationMeta": "Mode : {mode} · {type}",
+        "notConfigured": "Non configuré",
+        "noAgreement": "Aucun accord configuré.",
+        "shifts": "Services",
+        "available": "Disponible",
+        "unavailable": "Indisponible",
+        "noShifts": "Aucun service ajouté.",
+        "assignments": "Affectations de véhicules",
+        "noAssignment": "Aucun véhicule affecté.",
+        "days": "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi"
+      },
+      "contracts": {
+        "title": "Contrats",
+        "description": "Accords commerciaux, tarification, SLA et allocation des livraisons.",
+        "empty": "Aucun contrat pour l'instant.",
+        "delivered": "{count} livraison(s)",
+        "allocated": " / {count} allouées",
+        "newHeading": "Nouveau contrat"
+      },
+      "contractDetail": {
+        "eyebrow": "Contrat",
+        "description": "{number} · {client} · version {version}",
+        "expiring": "Expire bientôt",
+        "performance": "Performance",
+        "progress": "{count} livraison(s)",
+        "progressRemaining": " · {remaining} restantes ({percent}%)",
+        "noAllocation": " · aucune allocation fixe",
+        "sla": "SLA : {hours} h max · achèvement ≥{rate} · preuve {proof} · OTP {otp}",
+        "required": "requise",
+        "optional": "facultative",
+        "deliveries": "Livraisons",
+        "none": "Aucune enregistrée.",
+        "versions": "Historique des versions",
+        "editDraft": "Modifier le brouillon",
+        "editLocked": "Seuls les contrats en brouillon peuvent être modifiés. Créez une révision pour changer un accord actif."
+      },
+      "invoices": {
+        "title": "Factures",
+        "description": "Facturation entreprise-marchand, distincte du grand livre de la plateforme.",
+        "empty": "Aucune facture générée pour l'instant.",
+        "generateHeading": "Générer une facture",
+        "generateBody": "Les livraisons de contrat terminées sur la période deviennent des lignes de facture. Les périodes en double sont refusées."
+      },
+      "finance": {
+        "title": "Finances",
+        "description": "Les flux entreprise-chauffeur et entreprise-marchand restent distincts du grand livre de la plateforme.",
+        "compensation": "Règles de rémunération des chauffeurs",
+        "earnings": "Gains des chauffeurs",
+        "noEarnings": "Aucun gain enregistré.",
+        "payouts": "Paiements aux chauffeurs",
+        "noPayouts": "Aucun paiement pour l'instant.",
+        "expenses": "Charges d'exploitation",
+        "noExpenses": "Aucune charge enregistrée.",
+        "settlements": "Règlements",
+        "noSettlements": "Aucun règlement pour l'instant.",
+        "settlementLine": "{number} · revenus {revenue} · net {net}"
+      }
+    },
+    "enums": {
+      "jobStatus": {
+        "ASSIGNED": "Affectée",
+        "ACCEPTED": "Acceptée",
+        "TO_PICKUP": "Vers l'enlèvement",
+        "AT_PICKUP": "À l'enlèvement",
+        "TRANSIT": "En transit",
+        "DELIVERED": "Livrée",
+        "CANCELLED": "Annulée"
+      },
+      "requestStatus": {
+        "PENDING": "En attente",
+        "ASSIGNED": "Attribuée",
+        "COMPLETED": "Terminée",
+        "CANCELLED": "Annulée"
+      },
+      "vehicleStatus": {
+        "ACTIVE": "Active",
+        "MAINTENANCE": "En entretien",
+        "INACTIVE": "Inactive",
+        "RETIRED": "Réformée"
+      },
+      "membershipStatus": {
+        "ACTIVE": "Actif",
+        "SUSPENDED": "Suspendu",
+        "ENDED": "Terminé"
+      },
+      "contractStatus": {
+        "DRAFT": "Brouillon",
+        "PROPOSED": "Proposé",
+        "ACTIVE": "Actif",
+        "SUSPENDED": "Suspendu",
+        "EXPIRED": "Expiré",
+        "TERMINATED": "Résilié"
+      },
+      "invoiceStatus": {
+        "DRAFT": "Brouillon",
+        "ISSUED": "Émise",
+        "PAID": "Payée",
+        "OVERDUE": "En retard",
+        "CANCELLED": "Annulée"
+      },
+      "companyStatus": {
+        "PENDING": "En cours d'examen",
+        "APPROVED": "Approuvée",
+        "REJECTED": "Refusée",
+        "SUSPENDED": "Suspendue"
+      },
+      "clientStatus": {
+        "PROSPECT": "Prospect",
+        "ACTIVE": "Actif",
+        "SUSPENDED": "Suspendu",
+        "ENDED": "Terminé"
+      },
+      "relationshipStatus": {
+        "PENDING": "En attente",
+        "ACTIVE": "Actif",
+        "SUSPENDED": "Suspendu",
+        "ENDED": "Terminé"
       }
     }
   },

@@ -11,7 +11,7 @@ import { ConsolePageHeader } from "@/components/console/console-ui";
 import { getLogisticsCompany } from "@/features/logistics-companies/queries";
 import { listCompanyClients } from "@/features/logistics-clients/queries";
 import { listContracts } from "@/features/logistics-contracts/queries";
-import { CONTRACT_STATUS_LABELS } from "@/features/logistics-contracts/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -36,11 +36,14 @@ export default function CompanyContractsPage({
 async function CompanyContractsContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  await requireLogisticsAccess(
-    "logistics.contract.manage",
-    companyId,
-    `/logistics/${companyId}/contracts`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess(
+      "logistics.contract.manage",
+      companyId,
+      `/logistics/${companyId}/contracts`,
+    ),
+    getServerI18n(),
+  ]);
   const [company, contracts, clients] = await Promise.all([
     getLogisticsCompany(companyId),
     listContracts(companyId),
@@ -51,12 +54,12 @@ async function CompanyContractsContent({ params }: { params: Promise<{ companyId
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Contracts"
-        description="Commercial agreements, pricing, SLAs and delivery allocation."
+        title={t("logistics.pages.contracts.title")}
+        description={t("logistics.pages.contracts.description")}
       />
 
       {contracts.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No contracts yet.</p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.contracts.empty")}</p>
       ) : (
         <ul className="space-y-3">
           {contracts.map((contract) => (
@@ -74,12 +77,17 @@ async function CompanyContractsContent({ params }: { params: Promise<{ companyId
                   </Link>
                   <p className="font-medium">{contract.title}</p>
                   <p className="text-xs text-muted-foreground">
-                    {contract.clientName} · {contract.deliveredCount} delivery(ies)
-                    {contract.monthlyAllocation ? ` / ${contract.monthlyAllocation} allocated` : ""}
+                    {contract.clientName} ·{" "}
+                    {t("logistics.pages.contracts.delivered", { count: contract.deliveredCount })}
+                    {contract.monthlyAllocation
+                      ? t("logistics.pages.contracts.allocated", {
+                          count: contract.monthlyAllocation,
+                        })
+                      : ""}
                   </p>
                 </div>
                 <Badge tone={contract.status === "ACTIVE" ? "success" : "neutral"}>
-                  {CONTRACT_STATUS_LABELS[contract.status]}
+                  {t(`logistics.enums.contractStatus.${contract.status}`)}
                 </Badge>
               </div>
               <ContractStatusForm companyId={companyId} contract={contract} />
@@ -89,7 +97,9 @@ async function CompanyContractsContent({ params }: { params: Promise<{ companyId
       )}
 
       <section className="max-w-3xl rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">New contract</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.contracts.newHeading")}
+        </h2>
         <div className="mt-4">
           <ContractForm companyId={companyId} clients={clients} />
         </div>

@@ -11,7 +11,7 @@ import { getLogisticsCompany } from "@/features/logistics-companies/queries";
 import { listCompanyClients } from "@/features/logistics-clients/queries";
 import { getContractDetail } from "@/features/logistics-contracts/queries";
 import { contractProgress, isExpiringSoon } from "@/features/logistics-contracts/pricing";
-import { CONTRACT_STATUS_LABELS } from "@/features/logistics-contracts/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -42,11 +42,14 @@ async function ContractDetailContent({
   if (!uuidSchema.safeParse(companyId).success || !uuidSchema.safeParse(contractId).success) {
     notFound();
   }
-  await requireLogisticsAccess(
-    "logistics.contract.manage",
-    companyId,
-    `/logistics/${companyId}/contracts`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess(
+      "logistics.contract.manage",
+      companyId,
+      `/logistics/${companyId}/contracts`,
+    ),
+    getServerI18n(),
+  ]);
   const [company, contract, clients] = await Promise.all([
     getLogisticsCompany(companyId),
     getContractDetail(contractId, companyId),
@@ -60,26 +63,37 @@ async function ContractDetailContent({
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        eyebrow="Contract"
+        eyebrow={t("logistics.pages.contractDetail.eyebrow")}
         title={contract.title}
-        description={`${contract.contractNumber} · ${contract.clientName} · version ${contract.version}`}
+        description={t("logistics.pages.contractDetail.description", {
+          number: contract.contractNumber,
+          client: contract.clientName,
+          version: contract.version,
+        })}
         actions={
           <>
             <Badge tone={contract.status === "ACTIVE" ? "success" : "neutral"}>
-              {CONTRACT_STATUS_LABELS[contract.status]}
+              {t(`logistics.enums.contractStatus.${contract.status}`)}
             </Badge>
-            {expiring ? <Badge tone="neutral">Expiring soon</Badge> : null}
+            {expiring ? (
+              <Badge tone="neutral">{t("logistics.pages.contractDetail.expiring")}</Badge>
+            ) : null}
           </>
         }
       />
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Performance</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.contractDetail.performance")}
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {contract.deliveredCount} delivery(ies)
+          {t("logistics.pages.contractDetail.progress", { count: contract.deliveredCount })}
           {progress.remaining !== null
-            ? ` · ${progress.remaining} remaining (${progress.percent}%)`
-            : " · no fixed allocation"}
+            ? t("logistics.pages.contractDetail.progressRemaining", {
+                remaining: progress.remaining,
+                percent: progress.percent,
+              })
+            : t("logistics.pages.contractDetail.noAllocation")}
         </p>
         {progress.remaining !== null ? (
           <div className="mt-3 h-2 overflow-hidden rounded-full bg-surface-muted">
@@ -91,18 +105,27 @@ async function ContractDetailContent({
         ) : null}
         {contract.sla ? (
           <p className="mt-3 text-xs text-muted-foreground">
-            SLA: {contract.sla.maxDeliveryHours ?? "—"}h max · completion ≥{" "}
-            {contract.sla.minCompletionRateBps === null
-              ? "—"
-              : `${contract.sla.minCompletionRateBps / 100}%`}{" "}
-            · proof {contract.sla.proofRequired ? "required" : "optional"} · OTP{" "}
-            {contract.sla.otpRequired ? "required" : "optional"}
+            {t("logistics.pages.contractDetail.sla", {
+              hours: contract.sla.maxDeliveryHours ?? "—",
+              rate:
+                contract.sla.minCompletionRateBps === null
+                  ? "—"
+                  : `${contract.sla.minCompletionRateBps / 100}%`,
+              proof: contract.sla.proofRequired
+                ? t("logistics.pages.contractDetail.required")
+                : t("logistics.pages.contractDetail.optional"),
+              otp: contract.sla.otpRequired
+                ? t("logistics.pages.contractDetail.required")
+                : t("logistics.pages.contractDetail.optional"),
+            })}
           </p>
         ) : null}
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Deliveries</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.contractDetail.deliveries")}
+        </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {contract.deliveries.map((delivery) => (
             <li key={delivery.id}>
@@ -110,7 +133,7 @@ async function ContractDetailContent({
             </li>
           ))}
           {contract.deliveries.length === 0 ? (
-            <li className="text-muted-foreground">None recorded.</li>
+            <li className="text-muted-foreground">{t("logistics.pages.contractDetail.none")}</li>
           ) : null}
         </ul>
         {contract.status === "ACTIVE" ? (
@@ -121,11 +144,13 @@ async function ContractDetailContent({
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Version history</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.contractDetail.versions")}
+        </h2>
         <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
           {contract.versions.map((version) => (
             <li key={version.id}>
-              v{version.version} · {version.status} ·{" "}
+              v{version.version} · {t(`logistics.enums.contractStatus.${version.status}`)} ·{" "}
               {new Date(version.createdAt).toLocaleDateString()}
             </li>
           ))}
@@ -133,14 +158,16 @@ async function ContractDetailContent({
       </section>
 
       <section className="max-w-3xl rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Edit draft</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.contractDetail.editDraft")}
+        </h2>
         {contract.status === "DRAFT" ? (
           <div className="mt-4">
             <ContractForm companyId={companyId} clients={clients} contract={contract} />
           </div>
         ) : (
           <p className="mt-2 text-sm text-muted-foreground">
-            Only draft contracts can be edited. Create a revision to change an active agreement.
+            {t("logistics.pages.contractDetail.editLocked")}
           </p>
         )}
       </section>

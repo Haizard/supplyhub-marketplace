@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ConsolePageHeader } from "@/components/console/console-ui";
 import { getLogisticsCompany } from "@/features/logistics-companies/queries";
 import { listContracts, listInvoices } from "@/features/logistics-contracts/queries";
-import { INVOICE_STATUS_LABELS } from "@/features/logistics-contracts/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -34,11 +34,10 @@ export default function CompanyInvoicesPage({
 async function CompanyInvoicesContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  await requireLogisticsAccess(
-    "logistics.finance.read",
-    companyId,
-    `/logistics/${companyId}/invoices`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.finance.read", companyId, `/logistics/${companyId}/invoices`),
+    getServerI18n(),
+  ]);
   const [company, invoices, contracts] = await Promise.all([
     getLogisticsCompany(companyId),
     listInvoices(companyId),
@@ -49,12 +48,12 @@ async function CompanyInvoicesContent({ params }: { params: Promise<{ companyId:
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Invoices"
-        description="Company-to-merchant billing, separate from the platform ledger."
+        title={t("logistics.pages.invoices.title")}
+        description={t("logistics.pages.invoices.description")}
       />
 
       {invoices.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No invoices generated yet.</p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.invoices.empty")}</p>
       ) : (
         <ul className="space-y-3">
           {invoices.map((invoice) => (
@@ -71,7 +70,7 @@ async function CompanyInvoicesContent({ params }: { params: Promise<{ companyId:
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <Badge tone={invoice.status === "PAID" ? "success" : "neutral"}>
-                  {INVOICE_STATUS_LABELS[invoice.status]}
+                  {t(`logistics.enums.invoiceStatus.${invoice.status}`)}
                 </Badge>
                 <InvoiceStatusForm
                   companyId={companyId}
@@ -85,10 +84,11 @@ async function CompanyInvoicesContent({ params }: { params: Promise<{ companyId:
       )}
 
       <section className="max-w-2xl rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Generate an invoice</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.invoices.generateHeading")}
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Completed contract deliveries in the period become invoice lines. Duplicate periods are
-          rejected.
+          {t("logistics.pages.invoices.generateBody")}
         </p>
         <div className="mt-4">
           <InvoiceForm companyId={companyId} contracts={contracts} />

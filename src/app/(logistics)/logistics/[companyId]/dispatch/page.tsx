@@ -14,6 +14,7 @@ import {
   listDispatchDrivers,
 } from "@/features/logistics-company-dispatch/queries";
 import { listContracts } from "@/features/logistics-contracts/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -38,11 +39,14 @@ export default function CompanyDispatchPage({
 async function CompanyDispatchContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  await requireLogisticsAccess(
-    "logistics.dispatch.manage",
-    companyId,
-    `/logistics/${companyId}/dispatch`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess(
+      "logistics.dispatch.manage",
+      companyId,
+      `/logistics/${companyId}/dispatch`,
+    ),
+    getServerI18n(),
+  ]);
   const [company, requests, drivers, contracts] = await Promise.all([
     getLogisticsCompany(companyId),
     listCompanyRequests(companyId),
@@ -56,19 +60,19 @@ async function CompanyDispatchContent({ params }: { params: Promise<{ companyId:
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        eyebrow="Operations"
-        title="Dispatch"
-        description="Company-originated requests use the platform delivery lifecycle, OTP and proof flow."
+        eyebrow={t("logistics.pages.dispatch.eyebrow")}
+        title={t("logistics.pages.dispatch.title")}
+        description={t("logistics.pages.dispatch.description")}
         actions={
           <p className="font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            {waiting} awaiting courier · {drivers.length} drivers
+            {t("logistics.pages.dispatch.awaiting", { waiting, drivers: drivers.length })}
           </p>
         }
       />
 
       <ConsoleSection
-        title="Available drivers"
-        description="A driver must be active, have a vehicle, and be within the configured service area."
+        title={t("logistics.pages.dispatch.driversTitle")}
+        description={t("logistics.pages.dispatch.driversDescription")}
       >
         <ul className="flex flex-wrap gap-2">
           {drivers.map((driver) => (
@@ -77,25 +81,30 @@ async function CompanyDispatchContent({ params }: { params: Promise<{ companyId:
               className="rounded-md border border-border px-3 py-2 text-xs text-muted-foreground"
             >
               <span className="font-medium text-foreground">{driver.name}</span> ·{" "}
-              {driver.vehiclePlate ?? "no vehicle"} · {driver.activeJobs} active job(s)
+              {driver.vehiclePlate ?? t("logistics.pages.dispatch.noVehicle")} ·{" "}
+              {t("logistics.pages.dispatch.driverJobs", { count: driver.activeJobs })}
             </li>
           ))}
           {drivers.length === 0 ? (
             <li className="text-sm text-muted-foreground">
-              No active drivers. Register a driver before dispatching.
+              {t("logistics.pages.dispatch.noDrivers")}
             </li>
           ) : null}
         </ul>
       </ConsoleSection>
 
       <ConsoleSection
-        title="Delivery requests"
-        description="Newest first. Dispatch a request to the best available courier."
-        action={<Badge tone="neutral">{requests.length} requests</Badge>}
+        title={t("logistics.pages.dispatch.requestsTitle")}
+        description={t("logistics.pages.dispatch.requestsDescription")}
+        action={
+          <Badge tone="neutral">
+            {t("logistics.pages.dispatch.requestsCount", { count: requests.length })}
+          </Badge>
+        }
       >
         {requests.length === 0 ? (
           <p className="text-sm text-muted-foreground">
-            No requests yet. Create the first one below.
+            {t("logistics.pages.dispatch.noRequests")}
           </p>
         ) : (
           <div className="space-y-2">
@@ -110,13 +119,17 @@ async function CompanyDispatchContent({ params }: { params: Promise<{ companyId:
                     {request.pickupName} → {request.dropoffName}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {request.distanceKm} km · {request.fee} {request.currency}
+                    {t("logistics.pages.dispatch.distanceFee", {
+                      distance: request.distanceKm,
+                      fee: request.fee,
+                      currency: request.currency,
+                    })}
                     {request.contractNumber ? ` · ${request.contractNumber}` : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge tone={request.status === "COMPLETED" ? "success" : "neutral"}>
-                    {request.status}
+                    {t(`logistics.enums.requestStatus.${request.status}`)}
                   </Badge>
                   {request.status === "PENDING" && !request.activeJobId ? (
                     <DispatchForm companyId={companyId} request={request} />
@@ -126,7 +139,7 @@ async function CompanyDispatchContent({ params }: { params: Promise<{ companyId:
                       href={`/logistics/${companyId}/jobs`}
                       className="text-sm text-accent hover:underline"
                     >
-                      View job →
+                      {t("logistics.pages.dispatch.viewJob")} →
                     </Link>
                   ) : null}
                 </div>
@@ -137,8 +150,8 @@ async function CompanyDispatchContent({ params }: { params: Promise<{ companyId:
       </ConsoleSection>
 
       <ConsoleSection
-        title="New delivery request"
-        description="Pickup, drop-off and the commercial terms for this run."
+        title={t("logistics.pages.dispatch.newRequestTitle")}
+        description={t("logistics.pages.dispatch.newRequestDescription")}
         className="max-w-3xl"
       >
         <CompanyRequestForm companyId={companyId} contracts={contracts} />

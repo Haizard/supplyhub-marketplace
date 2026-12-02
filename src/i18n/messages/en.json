@@ -2626,6 +2626,193 @@
         "unassigned": "Unassigned",
         "noVehicle": "no vehicle",
         "noContract": "no contract"
+      },
+      "dispatch": {
+        "eyebrow": "Operations",
+        "title": "Dispatch",
+        "description": "Company-originated requests use the platform delivery lifecycle, OTP and proof flow.",
+        "awaiting": "{waiting} awaiting courier · {drivers} drivers",
+        "driversTitle": "Available drivers",
+        "driversDescription": "A driver must be active, have a vehicle, and be within the configured service area.",
+        "noVehicle": "no vehicle",
+        "driverJobs": "{count} active job(s)",
+        "noDrivers": "No active drivers. Register a driver before dispatching.",
+        "requestsTitle": "Delivery requests",
+        "requestsDescription": "Newest first. Dispatch a request to the best available courier.",
+        "requestsCount": "{count} requests",
+        "noRequests": "No requests yet. Create the first one below.",
+        "distanceFee": "{distance} km · {fee} {currency}",
+        "viewJob": "View job",
+        "newRequestTitle": "New delivery request",
+        "newRequestDescription": "Pickup, drop-off and the commercial terms for this run."
+      },
+      "optimize": {
+        "title": "Dispatch optimisation",
+        "description": "Advisory driver ordering only. The deterministic baseline is always stored and used when AI is disabled, unavailable or invalid. No job is assigned or reassigned from this page.",
+        "generateHeading": "Generate a ranking",
+        "noPending": "No pending company requests without an active job.",
+        "suggestionsHeading": "Saved suggestions",
+        "noSuggestions": "No suggestions recorded yet.",
+        "meta": "Source: {source} · model: {model} · {date}",
+        "none": "none",
+        "inputHash": "input hash: {hash}",
+        "baseline": "Deterministic baseline",
+        "saved": "Saved ranking",
+        "ineligible": "ineligible",
+        "noRanking": "No ranking recorded."
+      },
+      "fleet": {
+        "eyebrow": "Fleet",
+        "title": "Vehicles and documents",
+        "description": "Register the vehicles you dispatch with, keep their papers approved, and record maintenance before a job is blocked.",
+        "inService": "{inService} of {total} in service",
+        "fleetsTitle": "Fleets",
+        "fleetsDescription": "Group vehicles by depot, branch or contract.",
+        "fleetsCount": "{count} fleets",
+        "noFleets": "No fleets yet. Create the first one below, then add vehicles to it.",
+        "fleetVehicles": "{count} vehicle(s)",
+        "vehiclesTitle": "Vehicles",
+        "vehiclesDescription": "A vehicle needs to be active before dispatch can assign it.",
+        "vehiclesCount": "{count} registered",
+        "noVehicles": "No vehicles registered yet.",
+        "vehicleMeta": "{type} · {ownership} · {count} document(s)",
+        "documentsTitle": "Documents",
+        "documentsDescription": "Registration, insurance and inspection papers. Pending documents are reviewed here.",
+        "noDocuments": "No vehicle documents uploaded.",
+        "maintenanceTitle": "Maintenance",
+        "maintenanceDescription": "Keep the service history that explains why a vehicle is off the road.",
+        "noMaintenance": "No maintenance recorded.",
+        "maintenanceLine": "{date} · {cost} {currency} · {description}"
+      },
+      "drivers": {
+        "title": "Drivers",
+        "description": "Driver identity is independent of company membership.",
+        "empty": "No drivers registered for this company.",
+        "noLicense": "No license on file",
+        "meta": "{vehicles} vehicle(s) · {shifts} shift(s)",
+        "addHeading": "Add a driver"
+      },
+      "driverDetail": {
+        "eyebrow": "Driver",
+        "driverRef": "Driver #{id}",
+        "compensation": "Compensation agreement",
+        "compensationMeta": "Mode: {mode} · {type}",
+        "notConfigured": "Not configured",
+        "noAgreement": "No agreement configured.",
+        "shifts": "Shifts",
+        "available": "Available",
+        "unavailable": "Unavailable",
+        "noShifts": "No shifts added.",
+        "assignments": "Vehicle assignments",
+        "noAssignment": "No vehicle assigned.",
+        "days": "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday"
+      },
+      "contracts": {
+        "title": "Contracts",
+        "description": "Commercial agreements, pricing, SLAs and delivery allocation.",
+        "empty": "No contracts yet.",
+        "delivered": "{count} delivery(ies)",
+        "allocated": " / {count} allocated",
+        "newHeading": "New contract"
+      },
+      "contractDetail": {
+        "eyebrow": "Contract",
+        "description": "{number} · {client} · version {version}",
+        "expiring": "Expiring soon",
+        "performance": "Performance",
+        "progress": "{count} delivery(ies)",
+        "progressRemaining": " · {remaining} remaining ({percent}%)",
+        "noAllocation": " · no fixed allocation",
+        "sla": "SLA: {hours}h max · completion ≥{rate} · proof {proof} · OTP {otp}",
+        "required": "required",
+        "optional": "optional",
+        "deliveries": "Deliveries",
+        "none": "None recorded.",
+        "versions": "Version history",
+        "editDraft": "Edit draft",
+        "editLocked": "Only draft contracts can be edited. Create a revision to change an active agreement."
+      },
+      "invoices": {
+        "title": "Invoices",
+        "description": "Company-to-merchant billing, separate from the platform ledger.",
+        "empty": "No invoices generated yet.",
+        "generateHeading": "Generate an invoice",
+        "generateBody": "Completed contract deliveries in the period become invoice lines. Duplicate periods are rejected."
+      },
+      "finance": {
+        "title": "Finance",
+        "description": "Company-to-driver and company-to-merchant money stays separate from the platform ledger.",
+        "compensation": "Driver compensation rules",
+        "earnings": "Driver earnings",
+        "noEarnings": "No earnings recorded.",
+        "payouts": "Driver payouts",
+        "noPayouts": "No payouts yet.",
+        "expenses": "Operating expenses",
+        "noExpenses": "No expenses recorded.",
+        "settlements": "Settlements",
+        "noSettlements": "No settlements yet.",
+        "settlementLine": "{number} · revenue {revenue} · net {net}"
+      }
+    },
+    "enums": {
+      "jobStatus": {
+        "ASSIGNED": "Assigned",
+        "ACCEPTED": "Accepted",
+        "TO_PICKUP": "To pickup",
+        "AT_PICKUP": "At pickup",
+        "TRANSIT": "In transit",
+        "DELIVERED": "Delivered",
+        "CANCELLED": "Cancelled"
+      },
+      "requestStatus": {
+        "PENDING": "Pending",
+        "ASSIGNED": "Assigned",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled"
+      },
+      "vehicleStatus": {
+        "ACTIVE": "Active",
+        "MAINTENANCE": "Maintenance",
+        "INACTIVE": "Inactive",
+        "RETIRED": "Retired"
+      },
+      "membershipStatus": {
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "ENDED": "Ended"
+      },
+      "contractStatus": {
+        "DRAFT": "Draft",
+        "PROPOSED": "Proposed",
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "EXPIRED": "Expired",
+        "TERMINATED": "Terminated"
+      },
+      "invoiceStatus": {
+        "DRAFT": "Draft",
+        "ISSUED": "Issued",
+        "PAID": "Paid",
+        "OVERDUE": "Overdue",
+        "CANCELLED": "Cancelled"
+      },
+      "companyStatus": {
+        "PENDING": "Pending review",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "SUSPENDED": "Suspended"
+      },
+      "clientStatus": {
+        "PROSPECT": "Prospect",
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "ENDED": "Ended"
+      },
+      "relationshipStatus": {
+        "PENDING": "Pending",
+        "ACTIVE": "Active",
+        "SUSPENDED": "Suspended",
+        "ENDED": "Ended"
       }
     }
   },

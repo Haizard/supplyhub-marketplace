@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ConsolePageHeader } from "@/components/console/console-ui";
 import { getLogisticsCompany } from "@/features/logistics-companies/queries";
 import { listDriverMemberships } from "@/features/logistics-drivers/queries";
-import { MEMBERSHIP_STATUS_LABELS } from "@/features/logistics-drivers/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -31,11 +31,10 @@ export default function CompanyDriversPage({ params }: { params: Promise<{ compa
 async function CompanyDriversContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  const access = await requireLogisticsAccess(
-    "logistics.driver.view",
-    companyId,
-    `/logistics/${companyId}/drivers`,
-  );
+  const [access, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.driver.view", companyId, `/logistics/${companyId}/drivers`),
+    getServerI18n(),
+  ]);
   const [company, drivers] = await Promise.all([
     getLogisticsCompany(companyId),
     listDriverMemberships(companyId),
@@ -47,12 +46,12 @@ async function CompanyDriversContent({ params }: { params: Promise<{ companyId: 
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Drivers"
-        description="Driver identity is independent of company membership."
+        title={t("logistics.pages.drivers.title")}
+        description={t("logistics.pages.drivers.description")}
       />
 
       {drivers.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No drivers registered for this company.</p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.drivers.empty")}</p>
       ) : (
         <ul className="space-y-3">
           {drivers.map((driver) => (
@@ -68,13 +67,17 @@ async function CompanyDriversContent({ params }: { params: Promise<{ companyId: 
                   {driver.driverName}
                 </Link>
                 <p className="text-xs text-muted-foreground">
-                  {driver.phone || "—"} · {driver.licenseNumber || "No license on file"} ·{" "}
-                  {driver.activeVehicles} vehicle(s) · {driver.shifts} shift(s)
+                  {driver.phone || "—"} ·{" "}
+                  {driver.licenseNumber || t("logistics.pages.drivers.noLicense")} ·{" "}
+                  {t("logistics.pages.drivers.meta", {
+                    vehicles: driver.activeVehicles,
+                    shifts: driver.shifts,
+                  })}
                 </p>
               </div>
               <div className="flex items-center gap-3">
                 <Badge tone={driver.status === "ACTIVE" ? "success" : "neutral"}>
-                  {MEMBERSHIP_STATUS_LABELS[driver.status]}
+                  {t(`logistics.enums.membershipStatus.${driver.status}`)}
                 </Badge>
                 {canManage ? (
                   <MembershipStatusForm
@@ -91,7 +94,9 @@ async function CompanyDriversContent({ params }: { params: Promise<{ companyId: 
 
       {canManage ? (
         <section className="max-w-2xl rounded-xl border border-border bg-surface p-6">
-          <h2 className="font-display text-lg font-medium">Add a driver</h2>
+          <h2 className="font-display text-lg font-medium">
+            {t("logistics.pages.drivers.addHeading")}
+          </h2>
           <div className="mt-4">
             <DriverForm companyId={companyId} />
           </div>

@@ -25,6 +25,7 @@ import {
   listSettlements,
   listVehiclesForFinance,
 } from "@/features/logistics-finance/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -45,11 +46,10 @@ export default function CompanyFinancePage({ params }: { params: Promise<{ compa
 async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  const access = await requireLogisticsAccess(
-    "logistics.finance.read",
-    companyId,
-    `/logistics/${companyId}/finance`,
-  );
+  const [access, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.finance.read", companyId, `/logistics/${companyId}/finance`),
+    getServerI18n(),
+  ]);
   const [company, drivers, earnings, payouts, expenses, settlements, vehicles] = await Promise.all([
     getLogisticsCompany(companyId),
     listDriverMembershipsForFinance(companyId),
@@ -66,13 +66,15 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Finance"
-        description="Company-to-driver and company-to-merchant money stays separate from the platform ledger."
+        title={t("logistics.pages.finance.title")}
+        description={t("logistics.pages.finance.description")}
       />
 
       {canApprove ? (
         <section className="rounded-xl border border-border bg-surface p-6">
-          <h2 className="font-display text-lg font-medium">Driver compensation rules</h2>
+          <h2 className="font-display text-lg font-medium">
+            {t("logistics.pages.finance.compensation")}
+          </h2>
           <div className="mt-4">
             <CompensationForm companyId={companyId} drivers={drivers} />
           </div>
@@ -80,7 +82,9 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
       ) : null}
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Driver earnings</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.finance.earnings")}
+        </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {earnings.map((earning) => (
             <li
@@ -101,7 +105,7 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
             </li>
           ))}
           {earnings.length === 0 ? (
-            <li className="text-muted-foreground">No earnings recorded.</li>
+            <li className="text-muted-foreground">{t("logistics.pages.finance.noEarnings")}</li>
           ) : null}
         </ul>
         {canApprove ? (
@@ -112,7 +116,7 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Driver payouts</h2>
+        <h2 className="font-display text-lg font-medium">{t("logistics.pages.finance.payouts")}</h2>
         <ul className="mt-3 space-y-2 text-sm">
           {payouts.map((payout) => (
             <li
@@ -136,7 +140,9 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
               </div>
             </li>
           ))}
-          {payouts.length === 0 ? <li className="text-muted-foreground">No payouts yet.</li> : null}
+          {payouts.length === 0 ? (
+            <li className="text-muted-foreground">{t("logistics.pages.finance.noPayouts")}</li>
+          ) : null}
         </ul>
         {canApprove ? (
           <div className="mt-4 border-t border-border pt-4">
@@ -146,7 +152,9 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Operating expenses</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.finance.expenses")}
+        </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {expenses.map((expense) => (
             <li key={expense.id}>
@@ -156,7 +164,7 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
             </li>
           ))}
           {expenses.length === 0 ? (
-            <li className="text-muted-foreground">No expenses recorded.</li>
+            <li className="text-muted-foreground">{t("logistics.pages.finance.noExpenses")}</li>
           ) : null}
         </ul>
         <div className="mt-4 border-t border-border pt-4">
@@ -165,7 +173,9 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Settlements</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.finance.settlements")}
+        </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {settlements.map((settlement) => (
             <li
@@ -173,7 +183,11 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
               className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 pb-2"
             >
               <span>
-                {settlement.settlementNumber} · revenue {settlement.revenue} · net {settlement.net}
+                {t("logistics.pages.finance.settlementLine", {
+                  number: settlement.settlementNumber,
+                  revenue: settlement.revenue,
+                  net: settlement.net,
+                })}
               </span>
               <div className="flex items-center gap-3">
                 <Badge tone={settlement.status === "RECONCILED" ? "success" : "neutral"}>
@@ -186,7 +200,7 @@ async function CompanyFinanceContent({ params }: { params: Promise<{ companyId: 
             </li>
           ))}
           {settlements.length === 0 ? (
-            <li className="text-muted-foreground">No settlements yet.</li>
+            <li className="text-muted-foreground">{t("logistics.pages.finance.noSettlements")}</li>
           ) : null}
         </ul>
         {canApprove ? (

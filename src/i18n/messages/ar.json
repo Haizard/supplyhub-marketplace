@@ -2626,6 +2626,193 @@
         "unassigned": "غير مُعيَّن",
         "noVehicle": "لا توجد مركبة",
         "noContract": "لا يوجد عقد"
+      },
+      "dispatch": {
+        "eyebrow": "العمليات",
+        "title": "الإرسال",
+        "description": "تتبع الطلبات التي تنشئها الشركة دورة حياة التوصيل في المنصة، مع رمز OTP وإثبات التسليم.",
+        "awaiting": "{waiting} بانتظار مندوب · {drivers} سائق",
+        "driversTitle": "السائقون المتاحون",
+        "driversDescription": "يجب أن يكون السائق نشطًا ويملك مركبة وأن يكون داخل منطقة الخدمة المحددة.",
+        "noVehicle": "لا توجد مركبة",
+        "driverJobs": "{count} مهمة نشطة",
+        "noDrivers": "لا يوجد سائقون نشطون. سجّل سائقًا قبل الإرسال.",
+        "requestsTitle": "طلبات التوصيل",
+        "requestsDescription": "الأحدث أولًا. أرسل الطلب إلى أفضل مندوب متاح.",
+        "requestsCount": "{count} طلب",
+        "noRequests": "لا توجد طلبات بعد. أنشئ الأول أدناه.",
+        "distanceFee": "{distance} كم · {fee} {currency}",
+        "viewJob": "عرض المهمة",
+        "newRequestTitle": "طلب توصيل جديد",
+        "newRequestDescription": "الاستلام والتسليم والشروط التجارية لهذه الرحلة."
+      },
+      "optimize": {
+        "title": "تحسين الإرسال",
+        "description": "ترتيب السائقين استشاري فقط. يُحفظ الأساس الحتمي دائمًا ويُستخدم عندما يكون الذكاء الاصطناعي معطّلًا أو غير متاح أو غير صالح. لا تُسند أي مهمة أو يُعاد إسنادها من هذه الصفحة.",
+        "generateHeading": "إنشاء ترتيب",
+        "noPending": "لا توجد طلبات شركة معلّقة بلا مهمة نشطة.",
+        "suggestionsHeading": "الاقتراحات المحفوظة",
+        "noSuggestions": "لا توجد اقتراحات محفوظة بعد.",
+        "meta": "المصدر: {source} · النموذج: {model} · {date}",
+        "none": "لا يوجد",
+        "inputHash": "بصمة الإدخال: {hash}",
+        "baseline": "الأساس الحتمي",
+        "saved": "الترتيب المحفوظ",
+        "ineligible": "غير مؤهل",
+        "noRanking": "لا يوجد ترتيب محفوظ."
+      },
+      "fleet": {
+        "eyebrow": "الأسطول",
+        "title": "المركبات والمستندات",
+        "description": "سجّل المركبات التي تُرسل بها، وأبقِ مستنداتها معتمدة، وسجّل الصيانة قبل تعطّل أي مهمة.",
+        "inService": "{inService} من {total} قيد الخدمة",
+        "fleetsTitle": "الأساطيل",
+        "fleetsDescription": "جمّع المركبات حسب المستودع أو الفرع أو العقد.",
+        "fleetsCount": "{count} أسطول",
+        "noFleets": "لا توجد أساطيل بعد. أنشئ الأول أدناه ثم أضف إليه المركبات.",
+        "fleetVehicles": "{count} مركبة",
+        "vehiclesTitle": "المركبات",
+        "vehiclesDescription": "يجب أن تكون المركبة نشطة قبل أن يتمكن الإرسال من إسنادها.",
+        "vehiclesCount": "{count} مسجّلة",
+        "noVehicles": "لا توجد مركبات مسجّلة بعد.",
+        "vehicleMeta": "{type} · {ownership} · {count} مستند",
+        "documentsTitle": "المستندات",
+        "documentsDescription": "أوراق التسجيل والتأمين والفحص. تُراجع المستندات المعلّقة هنا.",
+        "noDocuments": "لم تُرفع أي مستندات للمركبات.",
+        "maintenanceTitle": "الصيانة",
+        "maintenanceDescription": "احتفظ بسجل الخدمة الذي يوضح سبب توقف المركبة.",
+        "noMaintenance": "لا توجد صيانة مسجّلة.",
+        "maintenanceLine": "{date} · {cost} {currency} · {description}"
+      },
+      "drivers": {
+        "title": "السائقون",
+        "description": "هوية السائق مستقلة عن عضويته في الشركة.",
+        "empty": "لا يوجد سائقون مسجّلون لهذه الشركة.",
+        "noLicense": "لا توجد رخصة في الملف",
+        "meta": "{vehicles} مركبة · {shifts} وردية",
+        "addHeading": "إضافة سائق"
+      },
+      "driverDetail": {
+        "eyebrow": "السائق",
+        "driverRef": "السائق #{id}",
+        "compensation": "اتفاق التعويض",
+        "compensationMeta": "الطريقة: {mode} · {type}",
+        "notConfigured": "غير مُهيأ",
+        "noAgreement": "لا يوجد اتفاق مُهيأ.",
+        "shifts": "الورديات",
+        "available": "متاح",
+        "unavailable": "غير متاح",
+        "noShifts": "لم تُضف ورديات.",
+        "assignments": "إسناد المركبات",
+        "noAssignment": "لم تُسند أي مركبة.",
+        "days": "الأحد,الاثنين,الثلاثاء,الأربعاء,الخميس,الجمعة,السبت"
+      },
+      "contracts": {
+        "title": "العقود",
+        "description": "الاتفاقيات التجارية والتسعير واتفاقيات مستوى الخدمة وتوزيع التوصيلات.",
+        "empty": "لا توجد عقود بعد.",
+        "delivered": "{count} توصيلة",
+        "allocated": " / {count} مخصّصة",
+        "newHeading": "عقد جديد"
+      },
+      "contractDetail": {
+        "eyebrow": "عقد",
+        "description": "{number} · {client} · الإصدار {version}",
+        "expiring": "ينتهي قريبًا",
+        "performance": "الأداء",
+        "progress": "{count} توصيلة",
+        "progressRemaining": " · {remaining} متبقية ({percent}%)",
+        "noAllocation": " · لا توجد حصة ثابتة",
+        "sla": "اتفاقية الخدمة: {hours} ساعة كحد أقصى · الإنجاز ≥{rate} · الإثبات {proof} · OTP {otp}",
+        "required": "مطلوب",
+        "optional": "اختياري",
+        "deliveries": "التوصيلات",
+        "none": "لا يوجد مسجّل.",
+        "versions": "سجل الإصدارات",
+        "editDraft": "تعديل المسودة",
+        "editLocked": "لا يمكن تعديل إلا العقود المسودة. أنشئ إصدارًا جديدًا لتغيير عقد سارٍ."
+      },
+      "invoices": {
+        "title": "الفواتير",
+        "description": "فوترة الشركة للتاجر، منفصلة عن دفتر المنصة.",
+        "empty": "لم تُصدر أي فواتير بعد.",
+        "generateHeading": "إصدار فاتورة",
+        "generateBody": "توصيلات العقود المكتملة في الفترة تصبح بنودًا في الفاتورة. تُرفض الفترات المكررة."
+      },
+      "finance": {
+        "title": "المالية",
+        "description": "تبقى أموال الشركة مع السائق والشركة مع التاجر منفصلة عن دفتر المنصة.",
+        "compensation": "قواعد تعويض السائقين",
+        "earnings": "مكاسب السائقين",
+        "noEarnings": "لا توجد مكاسب مسجّلة.",
+        "payouts": "مدفوعات السائقين",
+        "noPayouts": "لا توجد مدفوعات بعد.",
+        "expenses": "مصروفات التشغيل",
+        "noExpenses": "لا توجد مصروفات مسجّلة.",
+        "settlements": "التسويات",
+        "noSettlements": "لا توجد تسويات بعد.",
+        "settlementLine": "{number} · الإيراد {revenue} · الصافي {net}"
+      }
+    },
+    "enums": {
+      "jobStatus": {
+        "ASSIGNED": "مُعيَّنة",
+        "ACCEPTED": "مقبولة",
+        "TO_PICKUP": "إلى الاستلام",
+        "AT_PICKUP": "عند الاستلام",
+        "TRANSIT": "في الطريق",
+        "DELIVERED": "تم التسليم",
+        "CANCELLED": "ملغاة"
+      },
+      "requestStatus": {
+        "PENDING": "معلّق",
+        "ASSIGNED": "مُعيَّن",
+        "COMPLETED": "مكتمل",
+        "CANCELLED": "ملغى"
+      },
+      "vehicleStatus": {
+        "ACTIVE": "نشطة",
+        "MAINTENANCE": "في الصيانة",
+        "INACTIVE": "غير نشطة",
+        "RETIRED": "مسحوبة"
+      },
+      "membershipStatus": {
+        "ACTIVE": "نشط",
+        "SUSPENDED": "موقوف",
+        "ENDED": "منتهٍ"
+      },
+      "contractStatus": {
+        "DRAFT": "مسودة",
+        "PROPOSED": "مقترح",
+        "ACTIVE": "ساري",
+        "SUSPENDED": "موقوف",
+        "EXPIRED": "منتهٍ",
+        "TERMINATED": "مُنهى"
+      },
+      "invoiceStatus": {
+        "DRAFT": "مسودة",
+        "ISSUED": "صادرة",
+        "PAID": "مدفوعة",
+        "OVERDUE": "متأخرة",
+        "CANCELLED": "ملغاة"
+      },
+      "companyStatus": {
+        "PENDING": "قيد المراجعة",
+        "APPROVED": "معتمدة",
+        "REJECTED": "مرفوضة",
+        "SUSPENDED": "موقوفة"
+      },
+      "clientStatus": {
+        "PROSPECT": "محتمل",
+        "ACTIVE": "نشط",
+        "SUSPENDED": "موقوف",
+        "ENDED": "منتهٍ"
+      },
+      "relationshipStatus": {
+        "PENDING": "معلّق",
+        "ACTIVE": "نشط",
+        "SUSPENDED": "موقوف",
+        "ENDED": "منتهٍ"
       }
     }
   },

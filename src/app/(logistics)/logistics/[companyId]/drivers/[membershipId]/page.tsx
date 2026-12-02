@@ -14,8 +14,8 @@ import { ConsolePageHeader } from "@/components/console/console-ui";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getLogisticsCompany } from "@/features/logistics-companies/queries";
 import { getDriverDetail } from "@/features/logistics-drivers/queries";
-import { MEMBERSHIP_STATUS_LABELS } from "@/features/logistics-drivers/status";
 import { listVehicles } from "@/features/logistics-fleet/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -46,11 +46,10 @@ async function DriverDetailContent({
   if (!uuidSchema.safeParse(companyId).success || !uuidSchema.safeParse(membershipId).success) {
     notFound();
   }
-  const access = await requireLogisticsAccess(
-    "logistics.driver.view",
-    companyId,
-    `/logistics/${companyId}/drivers`,
-  );
+  const [access, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.driver.view", companyId, `/logistics/${companyId}/drivers`),
+    getServerI18n(),
+  ]);
   const [company, detail, vehicles] = await Promise.all([
     getLogisticsCompany(companyId),
     getDriverDetail(membershipId, companyId),
@@ -60,25 +59,32 @@ async function DriverDetailContent({
   const canManage =
     access.permissions.has("*") || access.permissions.has("logistics.driver.manage");
 
-  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const days = t("logistics.pages.driverDetail.days").split(",");
 
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        eyebrow="Driver"
+        eyebrow={t("logistics.pages.driverDetail.eyebrow")}
         title={detail.driverName}
-        description={`Driver #${detail.driverId.slice(0, 8)}`}
+        description={t("logistics.pages.driverDetail.driverRef", {
+          id: detail.driverId.slice(0, 8),
+        })}
         actions={
           <Badge tone={detail.status === "ACTIVE" ? "success" : "neutral"}>
-            {MEMBERSHIP_STATUS_LABELS[detail.status]}
+            {t(`logistics.enums.membershipStatus.${detail.status}`)}
           </Badge>
         }
       />
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Compensation agreement</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.driverDetail.compensation")}
+        </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Mode: {detail.employment?.mode ?? "Not configured"} · {detail.employment?.type ?? "—"}
+          {t("logistics.pages.driverDetail.compensationMeta", {
+            mode: detail.employment?.mode ?? t("logistics.pages.driverDetail.notConfigured"),
+            type: detail.employment?.type ?? "—",
+          })}
         </p>
         <div className="mt-4">
           {canManage ? (
@@ -88,22 +94,28 @@ async function DriverDetailContent({
               employment={detail.employment}
             />
           ) : (
-            <p className="text-sm text-muted-foreground">No agreement configured.</p>
+            <p className="text-sm text-muted-foreground">
+              {t("logistics.pages.driverDetail.noAgreement")}
+            </p>
           )}
         </div>
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Shifts</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.driverDetail.shifts")}
+        </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {detail.schedules.map((shift) => (
             <li key={shift.id}>
               {days[shift.dayOfWeek]} · {shift.startTime}–{shift.endTime} ·{" "}
-              {shift.isAvailable ? "Available" : "Unavailable"}
+              {shift.isAvailable
+                ? t("logistics.pages.driverDetail.available")
+                : t("logistics.pages.driverDetail.unavailable")}
             </li>
           ))}
           {detail.schedules.length === 0 ? (
-            <li className="text-muted-foreground">No shifts added.</li>
+            <li className="text-muted-foreground">{t("logistics.pages.driverDetail.noShifts")}</li>
           ) : null}
         </ul>
         {canManage ? (
@@ -114,7 +126,9 @@ async function DriverDetailContent({
       </section>
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Vehicle assignments</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.driverDetail.assignments")}
+        </h2>
         <ul className="mt-3 space-y-2 text-sm">
           {detail.assignments.map((assignment) => (
             <li key={assignment.id} className="flex items-center justify-between gap-3">
@@ -127,7 +141,9 @@ async function DriverDetailContent({
             </li>
           ))}
           {detail.assignments.length === 0 ? (
-            <li className="text-muted-foreground">No vehicle assigned.</li>
+            <li className="text-muted-foreground">
+              {t("logistics.pages.driverDetail.noAssignment")}
+            </li>
           ) : null}
         </ul>
         {canManage ? (

@@ -20,8 +20,8 @@ import {
   listVehicleDocuments,
   listVehicles,
 } from "@/features/logistics-fleet/queries";
-import { VEHICLE_STATUS_LABELS } from "@/features/logistics-fleet/status";
 import { getLogisticsCompany } from "@/features/logistics-companies/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -42,11 +42,10 @@ export default function CompanyFleetPage({ params }: { params: Promise<{ company
 async function CompanyFleetContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  await requireLogisticsAccess(
-    "logistics.fleet.manage",
-    companyId,
-    `/logistics/${companyId}/fleet`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.fleet.manage", companyId, `/logistics/${companyId}/fleet`),
+    getServerI18n(),
+  ]);
   const [company, fleets, vehicles, documents, maintenance] = await Promise.all([
     getLogisticsCompany(companyId),
     listFleets(companyId),
@@ -61,31 +60,36 @@ async function CompanyFleetContent({ params }: { params: Promise<{ companyId: st
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        eyebrow="Fleet"
-        title="Vehicles and documents"
-        description="Register the vehicles you dispatch with, keep their papers approved, and record maintenance before a job is blocked."
+        eyebrow={t("logistics.pages.fleet.eyebrow")}
+        title={t("logistics.pages.fleet.title")}
+        description={t("logistics.pages.fleet.description")}
         actions={
           <p className="font-mono text-[0.625rem] tracking-[0.14em] text-muted-foreground uppercase">
-            {inService} of {vehicles.length} in service
+            {t("logistics.pages.fleet.inService", { inService, total: vehicles.length })}
           </p>
         }
       />
 
       <ConsoleSection
-        title="Fleets"
-        description="Group vehicles by depot, branch or contract."
-        action={<Badge tone="neutral">{fleets.length} fleets</Badge>}
+        title={t("logistics.pages.fleet.fleetsTitle")}
+        description={t("logistics.pages.fleet.fleetsDescription")}
+        action={
+          <Badge tone="neutral">
+            {t("logistics.pages.fleet.fleetsCount", { count: fleets.length })}
+          </Badge>
+        }
       >
         <div className="space-y-3">
           {fleets.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No fleets yet. Create the first one below, then add vehicles to it.
-            </p>
+            <p className="text-sm text-muted-foreground">{t("logistics.pages.fleet.noFleets")}</p>
           ) : (
             fleets.map((fleet) => (
               <p key={fleet.id} className="text-sm">
                 <span className="font-medium">{fleet.name}</span>
-                <span className="text-muted-foreground"> · {fleet.vehicleCount} vehicle(s)</span>
+                <span className="text-muted-foreground">
+                  {" "}
+                  · {t("logistics.pages.fleet.fleetVehicles", { count: fleet.vehicleCount })}
+                </span>
               </p>
             ))
           )}
@@ -96,13 +100,17 @@ async function CompanyFleetContent({ params }: { params: Promise<{ companyId: st
       </ConsoleSection>
 
       <ConsoleSection
-        title="Vehicles"
-        description="A vehicle needs to be active before dispatch can assign it."
-        action={<Badge tone="neutral">{vehicles.length} registered</Badge>}
+        title={t("logistics.pages.fleet.vehiclesTitle")}
+        description={t("logistics.pages.fleet.vehiclesDescription")}
+        action={
+          <Badge tone="neutral">
+            {t("logistics.pages.fleet.vehiclesCount", { count: vehicles.length })}
+          </Badge>
+        }
       >
         <div className="space-y-1">
           {vehicles.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No vehicles registered yet.</p>
+            <p className="text-sm text-muted-foreground">{t("logistics.pages.fleet.noVehicles")}</p>
           ) : (
             vehicles.map((vehicle) => (
               <div
@@ -112,12 +120,16 @@ async function CompanyFleetContent({ params }: { params: Promise<{ companyId: st
                 <div>
                   <p className="font-medium">{vehicle.plate}</p>
                   <p className="text-xs text-muted-foreground">
-                    {vehicle.type} · {vehicle.ownership} · {vehicle.documentCount} document(s)
+                    {t("logistics.pages.fleet.vehicleMeta", {
+                      type: vehicle.type,
+                      ownership: vehicle.ownership,
+                      count: vehicle.documentCount,
+                    })}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge tone={vehicle.status === "ACTIVE" ? "success" : "neutral"}>
-                    {VEHICLE_STATUS_LABELS[vehicle.status]}
+                    {t(`logistics.enums.vehicleStatus.${vehicle.status}`)}
                   </Badge>
                   <VehicleStatusForm companyId={companyId} vehicle={vehicle} />
                 </div>
@@ -131,12 +143,14 @@ async function CompanyFleetContent({ params }: { params: Promise<{ companyId: st
       </ConsoleSection>
 
       <ConsoleSection
-        title="Documents"
-        description="Registration, insurance and inspection papers. Pending documents are reviewed here."
+        title={t("logistics.pages.fleet.documentsTitle")}
+        description={t("logistics.pages.fleet.documentsDescription")}
       >
         <div className="space-y-1">
           {documents.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No vehicle documents uploaded.</p>
+            <p className="text-sm text-muted-foreground">
+              {t("logistics.pages.fleet.noDocuments")}
+            </p>
           ) : (
             documents.map((document) => (
               <div
@@ -164,17 +178,23 @@ async function CompanyFleetContent({ params }: { params: Promise<{ companyId: st
       </ConsoleSection>
 
       <ConsoleSection
-        title="Maintenance"
-        description="Keep the service history that explains why a vehicle is off the road."
+        title={t("logistics.pages.fleet.maintenanceTitle")}
+        description={t("logistics.pages.fleet.maintenanceDescription")}
       >
         <div className="space-y-1">
           {maintenance.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No maintenance recorded.</p>
+            <p className="text-sm text-muted-foreground">
+              {t("logistics.pages.fleet.noMaintenance")}
+            </p>
           ) : (
             maintenance.map((entry) => (
               <p key={entry.id} className="text-sm text-muted-foreground">
-                {new Date(entry.performedAt).toLocaleDateString()} · {entry.cost} {entry.currency} ·{" "}
-                {entry.description}
+                {t("logistics.pages.fleet.maintenanceLine", {
+                  date: new Date(entry.performedAt).toLocaleDateString(),
+                  cost: entry.cost,
+                  currency: entry.currency,
+                  description: entry.description,
+                })}
               </p>
             ))
           )}

@@ -16,6 +16,7 @@ import {
   listOptimizationSuggestions,
   type RankingView,
 } from "@/features/logistics-optimization/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -33,7 +34,9 @@ export default function OptimizationPage({ params }: { params: Promise<{ company
   );
 }
 
-function RankingList({ title, ranking }: { title: string; ranking: RankingView[] }) {
+async function RankingList({ title, ranking }: { title: string; ranking: RankingView[] }) {
+  const { t } = await getServerI18n();
+
   return (
     <div className="min-w-0">
       <h3 className="text-sm font-medium">{title}</h3>
@@ -41,12 +44,12 @@ function RankingList({ title, ranking }: { title: string; ranking: RankingView[]
         {ranking.map((candidate, index) => (
           <li key={candidate.membershipId} className="rounded-md bg-surface-muted px-2 py-1">
             {index + 1}. {candidate.driverName} · {candidate.score}
-            {candidate.eligible ? "" : " · ineligible"}
+            {candidate.eligible ? "" : ` · ${t("logistics.pages.optimize.ineligible")}`}
             {candidate.rationale ? ` — ${candidate.rationale}` : ""}
           </li>
         ))}
         {ranking.length === 0 ? (
-          <li className="text-muted-foreground">No ranking recorded.</li>
+          <li className="text-muted-foreground">{t("logistics.pages.optimize.noRanking")}</li>
         ) : null}
       </ol>
     </div>
@@ -56,11 +59,14 @@ function RankingList({ title, ranking }: { title: string; ranking: RankingView[]
 async function OptimizationContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  await requireLogisticsAccess(
-    "logistics.dispatch.manage",
-    companyId,
-    `/logistics/${companyId}/optimize`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess(
+      "logistics.dispatch.manage",
+      companyId,
+      `/logistics/${companyId}/optimize`,
+    ),
+    getServerI18n(),
+  ]);
   const [company, requests, suggestions] = await Promise.all([
     getLogisticsCompany(companyId),
     listOptimizationRequests(companyId),
@@ -71,27 +77,33 @@ async function OptimizationContent({ params }: { params: Promise<{ companyId: st
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Dispatch optimisation"
-        description="Advisory driver ordering only. The deterministic baseline is always stored and used when AI is disabled, unavailable or invalid. No job is assigned or reassigned from this page."
+        title={t("logistics.pages.optimize.title")}
+        description={t("logistics.pages.optimize.description")}
       />
 
       <section className="rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Generate a ranking</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.optimize.generateHeading")}
+        </h2>
         {requests.length > 0 ? (
           <div className="mt-4">
             <OptimizationRequestForm companyId={companyId} requests={requests} />
           </div>
         ) : (
           <p className="mt-2 text-sm text-muted-foreground">
-            No pending company requests without an active job.
+            {t("logistics.pages.optimize.noPending")}
           </p>
         )}
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-display text-lg font-medium">Saved suggestions</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.optimize.suggestionsHeading")}
+        </h2>
         {suggestions.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No suggestions recorded yet.</p>
+          <p className="text-sm text-muted-foreground">
+            {t("logistics.pages.optimize.noSuggestions")}
+          </p>
         ) : null}
         {suggestions.map((suggestion) => (
           <article
@@ -102,12 +114,15 @@ async function OptimizationContent({ params }: { params: Promise<{ companyId: st
               <div>
                 <p className="text-sm font-medium">{suggestion.requestNumber}</p>
                 <p className="text-xs text-muted-foreground">
-                  Source: {suggestion.source} · model: {suggestion.model ?? "none"} ·{" "}
-                  {new Date(suggestion.createdAt).toLocaleString()}
+                  {t("logistics.pages.optimize.meta", {
+                    source: suggestion.source,
+                    model: suggestion.model ?? t("logistics.pages.optimize.none"),
+                    date: new Date(suggestion.createdAt).toLocaleString(),
+                  })}
                 </p>
                 <p className="text-xs text-muted-foreground">{suggestion.note}</p>
                 <p className="font-mono text-[10px] break-all text-muted-foreground">
-                  input hash: {suggestion.inputHash}
+                  {t("logistics.pages.optimize.inputHash", { hash: suggestion.inputHash })}
                 </p>
               </div>
               <Badge tone={suggestion.status === "ACCEPTED" ? "success" : "neutral"}>
@@ -115,8 +130,14 @@ async function OptimizationContent({ params }: { params: Promise<{ companyId: st
               </Badge>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <RankingList title="Deterministic baseline" ranking={suggestion.baselineRanking} />
-              <RankingList title="Saved ranking" ranking={suggestion.ranking} />
+              <RankingList
+                title={t("logistics.pages.optimize.baseline")}
+                ranking={suggestion.baselineRanking}
+              />
+              <RankingList
+                title={t("logistics.pages.optimize.saved")}
+                ranking={suggestion.ranking}
+              />
             </div>
             <OptimizationDecisionForm
               companyId={companyId}

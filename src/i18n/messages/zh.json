@@ -2626,6 +2626,193 @@
         "unassigned": "未分配",
         "noVehicle": "无车辆",
         "noContract": "无合同"
+      },
+      "dispatch": {
+        "eyebrow": "运营",
+        "title": "调度",
+        "description": "公司发起的请求沿用平台的配送生命周期、OTP 与签收凭证流程。",
+        "awaiting": "{waiting} 待接单 · {drivers} 名司机",
+        "driversTitle": "可用司机",
+        "driversDescription": "司机必须处于启用状态、拥有车辆，并位于配置的服务区域内。",
+        "noVehicle": "无车辆",
+        "driverJobs": "{count} 个进行中任务",
+        "noDrivers": "没有可用司机。请先登记司机再调度。",
+        "requestsTitle": "配送请求",
+        "requestsDescription": "最新在前。将请求派给最合适的可用司机。",
+        "requestsCount": "{count} 个请求",
+        "noRequests": "还没有请求。请在下方创建第一个。",
+        "distanceFee": "{distance} 公里 · {fee} {currency}",
+        "viewJob": "查看任务",
+        "newRequestTitle": "新建配送请求",
+        "newRequestDescription": "本次行程的取货、送达与商务条款。"
+      },
+      "optimize": {
+        "title": "调度优化",
+        "description": "仅为司机排序建议。确定性基线始终会被保存，并在 AI 停用、不可用或结果无效时使用。此页面不会分配或重新分配任何任务。",
+        "generateHeading": "生成排序",
+        "noPending": "没有未分配任务的公司待处理请求。",
+        "suggestionsHeading": "已保存的建议",
+        "noSuggestions": "还没有保存的建议。",
+        "meta": "来源：{source} · 模型：{model} · {date}",
+        "none": "无",
+        "inputHash": "输入摘要：{hash}",
+        "baseline": "确定性基线",
+        "saved": "已保存排序",
+        "ineligible": "不合格",
+        "noRanking": "没有保存的排序。"
+      },
+      "fleet": {
+        "eyebrow": "车队",
+        "title": "车辆与证件",
+        "description": "登记用于调度的车辆，保持其证件已审批，并在任务受阻前记录保养。",
+        "inService": "{total} 辆中 {inService} 辆在用",
+        "fleetsTitle": "车队",
+        "fleetsDescription": "按车库、分支机构或合同对车辆分组。",
+        "fleetsCount": "{count} 个车队",
+        "noFleets": "还没有车队。请在下方创建第一个，然后添加车辆。",
+        "fleetVehicles": "{count} 辆车",
+        "vehiclesTitle": "车辆",
+        "vehiclesDescription": "车辆必须处于启用状态，调度才能分配。",
+        "vehiclesCount": "{count} 辆已登记",
+        "noVehicles": "还没有登记车辆。",
+        "vehicleMeta": "{type} · {ownership} · {count} 份证件",
+        "documentsTitle": "证件",
+        "documentsDescription": "登记证、保险与检查文件。待审证件在此审核。",
+        "noDocuments": "还没有上传车辆证件。",
+        "maintenanceTitle": "保养",
+        "maintenanceDescription": "保留说明车辆停运原因的服务记录。",
+        "noMaintenance": "没有保养记录。",
+        "maintenanceLine": "{date} · {cost} {currency} · {description}"
+      },
+      "drivers": {
+        "title": "司机",
+        "description": "司机身份独立于公司成员身份。",
+        "empty": "该公司还没有登记司机。",
+        "noLicense": "档案中无驾照",
+        "meta": "{vehicles} 辆车 · {shifts} 个班次",
+        "addHeading": "添加司机"
+      },
+      "driverDetail": {
+        "eyebrow": "司机",
+        "driverRef": "司机 #{id}",
+        "compensation": "薪酬协议",
+        "compensationMeta": "方式：{mode} · {type}",
+        "notConfigured": "未配置",
+        "noAgreement": "尚未配置协议。",
+        "shifts": "班次",
+        "available": "可用",
+        "unavailable": "不可用",
+        "noShifts": "还没有添加班次。",
+        "assignments": "车辆分配",
+        "noAssignment": "还没有分配车辆。",
+        "days": "周日,周一,周二,周三,周四,周五,周六"
+      },
+      "contracts": {
+        "title": "合同",
+        "description": "商务协议、定价、服务水平与配送配额。",
+        "empty": "还没有合同。",
+        "delivered": "{count} 次配送",
+        "allocated": " / 已配额 {count}",
+        "newHeading": "新建合同"
+      },
+      "contractDetail": {
+        "eyebrow": "合同",
+        "description": "{number} · {client} · 版本 {version}",
+        "expiring": "即将到期",
+        "performance": "履约情况",
+        "progress": "{count} 次配送",
+        "progressRemaining": " · 剩余 {remaining}（{percent}%）",
+        "noAllocation": " · 无固定配额",
+        "sla": "SLA：最长 {hours} 小时 · 完成率 ≥{rate} · 凭证{proof} · OTP {otp}",
+        "required": "必需",
+        "optional": "可选",
+        "deliveries": "配送",
+        "none": "没有记录。",
+        "versions": "版本历史",
+        "editDraft": "编辑草稿",
+        "editLocked": "只有草稿合同可以编辑。如需修改生效中的协议，请创建新版本。"
+      },
+      "invoices": {
+        "title": "发票",
+        "description": "公司对商户的开票，独立于平台账本。",
+        "empty": "还没有开具发票。",
+        "generateHeading": "开具发票",
+        "generateBody": "期间内已完成的合同配送将生成发票明细。重复的期间会被拒绝。"
+      },
+      "finance": {
+        "title": "财务",
+        "description": "公司与司机、公司与商户之间的资金独立于平台账本。",
+        "compensation": "司机薪酬规则",
+        "earnings": "司机收入",
+        "noEarnings": "没有收入记录。",
+        "payouts": "司机付款",
+        "noPayouts": "还没有付款。",
+        "expenses": "运营支出",
+        "noExpenses": "没有支出记录。",
+        "settlements": "结算",
+        "noSettlements": "还没有结算。",
+        "settlementLine": "{number} · 收入 {revenue} · 净额 {net}"
+      }
+    },
+    "enums": {
+      "jobStatus": {
+        "ASSIGNED": "已分配",
+        "ACCEPTED": "已接受",
+        "TO_PICKUP": "前往取货",
+        "AT_PICKUP": "到达取货点",
+        "TRANSIT": "运输中",
+        "DELIVERED": "已送达",
+        "CANCELLED": "已取消"
+      },
+      "requestStatus": {
+        "PENDING": "待处理",
+        "ASSIGNED": "已分配",
+        "COMPLETED": "已完成",
+        "CANCELLED": "已取消"
+      },
+      "vehicleStatus": {
+        "ACTIVE": "启用",
+        "MAINTENANCE": "保养中",
+        "INACTIVE": "停用",
+        "RETIRED": "已报废"
+      },
+      "membershipStatus": {
+        "ACTIVE": "在职",
+        "SUSPENDED": "已暂停",
+        "ENDED": "已结束"
+      },
+      "contractStatus": {
+        "DRAFT": "草稿",
+        "PROPOSED": "已提议",
+        "ACTIVE": "生效中",
+        "SUSPENDED": "已暂停",
+        "EXPIRED": "已过期",
+        "TERMINATED": "已终止"
+      },
+      "invoiceStatus": {
+        "DRAFT": "草稿",
+        "ISSUED": "已开具",
+        "PAID": "已支付",
+        "OVERDUE": "逾期",
+        "CANCELLED": "已取消"
+      },
+      "companyStatus": {
+        "PENDING": "审核中",
+        "APPROVED": "已批准",
+        "REJECTED": "已拒绝",
+        "SUSPENDED": "已暂停"
+      },
+      "clientStatus": {
+        "PROSPECT": "潜在客户",
+        "ACTIVE": "合作中",
+        "SUSPENDED": "已暂停",
+        "ENDED": "已结束"
+      },
+      "relationshipStatus": {
+        "PENDING": "待确认",
+        "ACTIVE": "合作中",
+        "SUSPENDED": "已暂停",
+        "ENDED": "已结束"
       }
     }
   },
