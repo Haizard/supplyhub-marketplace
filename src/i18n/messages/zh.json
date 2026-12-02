@@ -2589,6 +2589,44 @@
         "title": "你的模块",
         "body": "所有公司工具，按用途分组。"
       }
+    },
+    "pages": {
+      "activity": {
+        "title": "活动",
+        "description": "来自平台审计日志的公司事件，最新的在前。",
+        "empty": "还没有记录活动。"
+      },
+      "branches": {
+        "title": "分支机构",
+        "description": "用于后续阶段覆盖范围和派单的运营地点。",
+        "empty": "还没有分支机构。",
+        "primary": "主要",
+        "active": "启用",
+        "inactive": "停用",
+        "addHeading": "添加分支机构"
+      },
+      "clients": {
+        "title": "商户客户",
+        "description": "商户无需在市场上架即可使用您的配送服务。一个商户可以与多家物流公司合作。",
+        "empty": "还没有注册的商户客户。",
+        "registerHeading": "注册商户客户",
+        "readOnly": "您的角色只有客户只读权限。",
+        "contactCountOne": "{count} 位联系人",
+        "contactCountMany": "{count} 位联系人"
+      },
+      "edit": {
+        "title": "公司资料",
+        "description": "向商户和合作伙伴展示的详细信息。",
+        "noPermission": "您没有编辑此资料的权限。"
+      },
+      "jobs": {
+        "title": "配送任务",
+        "description": "任务遵循共享状态机，包含 OTP 交接和送达证明。",
+        "empty": "公司还没有配送任务。",
+        "unassigned": "未分配",
+        "noVehicle": "无车辆",
+        "noContract": "无合同"
+      }
     }
   },
   "transactions": {

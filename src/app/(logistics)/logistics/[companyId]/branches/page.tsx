@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConsolePageHeader } from "@/components/console/console-ui";
 import { getLogisticsCompany, listCompanyBranches } from "@/features/logistics-companies/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -33,11 +34,10 @@ export default function CompanyBranchesPage({
 async function CompanyBranchesContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  const access = await requireLogisticsAccess(
-    "logistics.company.read",
-    companyId,
-    `/logistics/${companyId}/branches`,
-  );
+  const [access, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.company.read", companyId, `/logistics/${companyId}/branches`),
+    getServerI18n(),
+  ]);
   const [company, branches] = await Promise.all([
     getLogisticsCompany(companyId),
     listCompanyBranches(companyId),
@@ -50,8 +50,8 @@ async function CompanyBranchesContent({ params }: { params: Promise<{ companyId:
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Branches"
-        description="Operating locations used for coverage and dispatch in later slices."
+        title={t("logistics.pages.branches.title")}
+        description={t("logistics.pages.branches.description")}
       />
 
       {branches.length > 0 ? (
@@ -69,9 +69,13 @@ async function CompanyBranchesContent({ params }: { params: Promise<{ companyId:
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {branch.isPrimary ? <Badge tone="success">Primary</Badge> : null}
+                  {branch.isPrimary ? (
+                    <Badge tone="success">{t("logistics.pages.branches.primary")}</Badge>
+                  ) : null}
                   <Badge tone={branch.isActive ? "success" : "neutral"}>
-                    {branch.isActive ? "Active" : "Inactive"}
+                    {branch.isActive
+                      ? t("logistics.pages.branches.active")
+                      : t("logistics.pages.branches.inactive")}
                   </Badge>
                   {canManage ? (
                     <BranchStatusForm
@@ -87,12 +91,14 @@ async function CompanyBranchesContent({ params }: { params: Promise<{ companyId:
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">No branches yet.</p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.branches.empty")}</p>
       )}
 
       {canManage ? (
         <section className="max-w-2xl rounded-xl border border-border bg-surface p-6">
-          <h2 className="font-display text-lg font-medium">Add a branch</h2>
+          <h2 className="font-display text-lg font-medium">
+            {t("logistics.pages.branches.addHeading")}
+          </h2>
           <div className="mt-4">
             <BranchForm companyId={companyId} />
           </div>

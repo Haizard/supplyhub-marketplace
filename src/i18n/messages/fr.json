@@ -2589,6 +2589,44 @@
         "title": "Vos modules",
         "body": "Tous les outils de l'entreprise, regroupés par métier."
       }
+    },
+    "pages": {
+      "activity": {
+        "title": "Activité",
+        "description": "Événements de l'entreprise issus du journal d'audit, du plus récent au plus ancien.",
+        "empty": "Aucune activité enregistrée pour l'instant."
+      },
+      "branches": {
+        "title": "Agences",
+        "description": "Lieux d'exploitation utilisés pour la couverture et la répartition dans les prochaines étapes.",
+        "empty": "Aucune agence pour l'instant.",
+        "primary": "Principale",
+        "active": "Active",
+        "inactive": "Inactive",
+        "addHeading": "Ajouter une agence"
+      },
+      "clients": {
+        "title": "Marchands clients",
+        "description": "Les marchands peuvent utiliser votre service de livraison sans s'inscrire sur la place de marché. Un marchand peut travailler avec plusieurs entreprises de logistique.",
+        "empty": "Aucun marchand client enregistré pour l'instant.",
+        "registerHeading": "Enregistrer un marchand client",
+        "readOnly": "Votre rôle donne un accès client en lecture seule.",
+        "contactCountOne": "{count} contact",
+        "contactCountMany": "{count} contacts"
+      },
+      "edit": {
+        "title": "Profil de l'entreprise",
+        "description": "Informations présentées aux marchands et aux partenaires.",
+        "noPermission": "Vous n'avez pas l'autorisation de modifier ce profil."
+      },
+      "jobs": {
+        "title": "Livraisons",
+        "description": "Les missions suivent la machine à états partagée, avec remise du code OTP et preuve de livraison.",
+        "empty": "Aucune mission de livraison pour l'entreprise.",
+        "unassigned": "Non attribuée",
+        "noVehicle": "aucun véhicule",
+        "noContract": "aucun contrat"
+      }
     }
   },
   "transactions": {

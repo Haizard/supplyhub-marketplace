@@ -2589,6 +2589,44 @@
         "title": "Moduli zako",
         "body": "Zana zote za kampuni, zimepangwa kwa kazi zinazohudumia."
       }
+    },
+    "pages": {
+      "activity": {
+        "title": "Shughuli",
+        "description": "Matukio ya kampuni kutoka kumbukumbu ya ukaguzi, mapya kwanza.",
+        "empty": "Hakuna shughuli iliyorekodiwa bado."
+      },
+      "branches": {
+        "title": "Matawi",
+        "description": "Maeneo ya kazi yanayotumika kwa ufikiaji na usambazaji katika awamu zijazo.",
+        "empty": "Hakuna matawi bado.",
+        "primary": "Kuu",
+        "active": "Hai",
+        "inactive": "Haifanyi kazi",
+        "addHeading": "Ongeza tawi"
+      },
+      "clients": {
+        "title": "Wateja wafanyabiashara",
+        "description": "Wafanyabiashara wanaweza kutumia huduma yako ya usafirishaji bila kujiorodhesha sokoni. Mfanyabiashara mmoja anaweza kufanya kazi na kampuni kadhaa za usafirishaji.",
+        "empty": "Hakuna wateja wafanyabiashara waliosajiliwa bado.",
+        "registerHeading": "Sajili mteja mfanyabiashara",
+        "readOnly": "Jukumu lako lina ufikiaji wa wateja wa kusoma tu.",
+        "contactCountOne": "{count} mwasiliani",
+        "contactCountMany": "{count} wawasiliani"
+      },
+      "edit": {
+        "title": "Wasifu wa kampuni",
+        "description": "Maelezo yanayoonyeshwa kwa wafanyabiashara na washirika.",
+        "noPermission": "Huna ruhusa ya kuhariri wasifu huu."
+      },
+      "jobs": {
+        "title": "Usafirishaji",
+        "description": "Kazi zinafuata mfumo wa hali unaoshirikiwa, pamoja na makabidhiano ya OTP na uthibitisho wa uwasilishaji.",
+        "empty": "Hakuna kazi za usafirishaji za kampuni bado.",
+        "unassigned": "Haijapangiwa",
+        "noVehicle": "hakuna gari",
+        "noContract": "hakuna mkataba"
+      }
     }
   },
   "transactions": {

@@ -2589,6 +2589,44 @@
         "title": "Your modules",
         "body": "Every company tool, grouped by the job it serves."
       }
+    },
+    "pages": {
+      "activity": {
+        "title": "Activity",
+        "description": "Company events from the platform audit log, newest first.",
+        "empty": "No activity recorded yet."
+      },
+      "branches": {
+        "title": "Branches",
+        "description": "Operating locations used for coverage and dispatch in later slices.",
+        "empty": "No branches yet.",
+        "primary": "Primary",
+        "active": "Active",
+        "inactive": "Inactive",
+        "addHeading": "Add a branch"
+      },
+      "clients": {
+        "title": "Merchant clients",
+        "description": "Merchants can use your delivery service without listing on the marketplace. One merchant may work with several logistics companies.",
+        "empty": "No merchant clients registered yet.",
+        "registerHeading": "Register a merchant client",
+        "readOnly": "Your role has read-only client access.",
+        "contactCountOne": "{count} contact",
+        "contactCountMany": "{count} contacts"
+      },
+      "edit": {
+        "title": "Company profile",
+        "description": "Details shown to merchants and partners.",
+        "noPermission": "You do not have permission to edit this profile."
+      },
+      "jobs": {
+        "title": "Deliveries",
+        "description": "Jobs follow the shared state machine with OTP hand-over and proof of delivery.",
+        "empty": "No company delivery jobs yet.",
+        "unassigned": "Unassigned",
+        "noVehicle": "no vehicle",
+        "noContract": "no contract"
+      }
     }
   },
   "transactions": {

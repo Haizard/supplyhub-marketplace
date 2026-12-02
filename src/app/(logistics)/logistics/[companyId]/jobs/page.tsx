@@ -16,6 +16,7 @@ import {
   listCompanyJobs,
   listDispatchDrivers,
 } from "@/features/logistics-company-dispatch/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -36,11 +37,10 @@ export default function CompanyJobsPage({ params }: { params: Promise<{ companyI
 async function CompanyJobsContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  await requireLogisticsAccess(
-    "logistics.dispatch.manage",
-    companyId,
-    `/logistics/${companyId}/jobs`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.dispatch.manage", companyId, `/logistics/${companyId}/jobs`),
+    getServerI18n(),
+  ]);
   const [company, jobs, drivers] = await Promise.all([
     getLogisticsCompany(companyId),
     listCompanyJobs(companyId),
@@ -51,12 +51,12 @@ async function CompanyJobsContent({ params }: { params: Promise<{ companyId: str
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Deliveries"
-        description="Jobs follow the shared state machine with OTP hand-over and proof of delivery."
+        title={t("logistics.pages.jobs.title")}
+        description={t("logistics.pages.jobs.description")}
       />
 
       {jobs.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No company delivery jobs yet.</p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.jobs.empty")}</p>
       ) : (
         <ul className="space-y-3">
           {jobs.map((job) => (
@@ -68,8 +68,11 @@ async function CompanyJobsContent({ params }: { params: Promise<{ companyId: str
                     {job.pickupName} → {job.dropoffName}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {job.driverName ?? "Unassigned"} · {job.vehiclePlate ?? "no vehicle"}
-                    {job.contractNumber ? ` · ${job.contractNumber}` : ""}
+                    {job.driverName ?? t("logistics.pages.jobs.unassigned")} ·{" "}
+                    {job.vehiclePlate ?? t("logistics.pages.jobs.noVehicle")}
+                    {job.contractNumber
+                      ? ` · ${job.contractNumber}`
+                      : ` · ${t("logistics.pages.jobs.noContract")}`}
                   </p>
                 </div>
                 <Badge tone={job.status === "DELIVERED" ? "success" : "neutral"}>

@@ -7,6 +7,7 @@ import { CompanyProfileForm } from "@/components/logistics/company-profile-form"
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConsolePageHeader } from "@/components/console/console-ui";
 import { getLogisticsCompany } from "@/features/logistics-companies/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -27,11 +28,10 @@ export default function EditCompanyPage({ params }: { params: Promise<{ companyI
 async function EditCompanyContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  const access = await requireLogisticsAccess(
-    "logistics.company.read",
-    companyId,
-    `/logistics/${companyId}/edit`,
-  );
+  const [access, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.company.read", companyId, `/logistics/${companyId}/edit`),
+    getServerI18n(),
+  ]);
   const company = await getLogisticsCompany(companyId);
   if (!company) notFound();
 
@@ -41,8 +41,8 @@ async function EditCompanyContent({ params }: { params: Promise<{ companyId: str
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Company profile"
-        description="Details shown to merchants and partners."
+        title={t("logistics.pages.edit.title")}
+        description={t("logistics.pages.edit.description")}
       />
 
       {canManage ? (
@@ -59,9 +59,7 @@ async function EditCompanyContent({ params }: { params: Promise<{ companyId: str
           />
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">
-          You do not have permission to edit this profile.
-        </p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.edit.noPermission")}</p>
       )}
     </div>
   );

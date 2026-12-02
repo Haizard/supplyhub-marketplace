@@ -6,6 +6,7 @@ import { z } from "zod";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConsolePageHeader } from "@/components/console/console-ui";
 import { getLogisticsCompany, listCompanyActivity } from "@/features/logistics-companies/queries";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -30,11 +31,10 @@ export default function CompanyActivityPage({
 async function CompanyActivityContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  await requireLogisticsAccess(
-    "logistics.company.read",
-    companyId,
-    `/logistics/${companyId}/activity`,
-  );
+  const [, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.company.read", companyId, `/logistics/${companyId}/activity`),
+    getServerI18n(),
+  ]);
   const [company, activity] = await Promise.all([
     getLogisticsCompany(companyId),
     listCompanyActivity(companyId),
@@ -44,12 +44,12 @@ async function CompanyActivityContent({ params }: { params: Promise<{ companyId:
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Activity"
-        description="Company events from the platform audit log, newest first."
+        title={t("logistics.pages.activity.title")}
+        description={t("logistics.pages.activity.description")}
       />
 
       {activity.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No activity recorded yet.</p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.activity.empty")}</p>
       ) : (
         <ul className="divide-y divide-border rounded-xl border border-border bg-surface">
           {activity.map((entry) => (

@@ -14,6 +14,7 @@ import {
   CLIENT_STATUS_LABELS,
   RELATIONSHIP_STATUS_LABELS,
 } from "@/features/logistics-clients/status";
+import { getServerI18n } from "@/i18n/server";
 import { requireLogisticsAccess } from "@/server/logistics/access";
 
 const uuidSchema = z.uuid();
@@ -34,11 +35,10 @@ export default function CompanyClientsPage({ params }: { params: Promise<{ compa
 async function CompanyClientsContent({ params }: { params: Promise<{ companyId: string }> }) {
   const { companyId } = await params;
   if (!uuidSchema.safeParse(companyId).success) notFound();
-  const access = await requireLogisticsAccess(
-    "logistics.client.manage",
-    companyId,
-    `/logistics/${companyId}/clients`,
-  );
+  const [access, { t }] = await Promise.all([
+    requireLogisticsAccess("logistics.client.manage", companyId, `/logistics/${companyId}/clients`),
+    getServerI18n(),
+  ]);
   const [company, clients] = await Promise.all([
     getLogisticsCompany(companyId),
     listCompanyClients(companyId),
@@ -48,8 +48,8 @@ async function CompanyClientsContent({ params }: { params: Promise<{ companyId: 
   return (
     <div className="space-y-6">
       <ConsolePageHeader
-        title="Merchant clients"
-        description="Merchants can use your delivery service without listing on the marketplace. One merchant may work with several logistics companies."
+        title={t("logistics.pages.clients.title")}
+        description={t("logistics.pages.clients.description")}
       />
 
       {clients.length > 0 ? (
@@ -68,7 +68,12 @@ async function CompanyClientsContent({ params }: { params: Promise<{ companyId: 
                 </Link>
                 <p className="text-xs text-muted-foreground">
                   {client.clientNumber} · {client.businessName || client.city || "—"} ·{" "}
-                  {client.contactCount} contact(s)
+                  {t(
+                    client.contactCount === 1
+                      ? "logistics.pages.clients.contactCountOne"
+                      : "logistics.pages.clients.contactCountMany",
+                    { count: client.contactCount },
+                  )}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -81,17 +86,19 @@ async function CompanyClientsContent({ params }: { params: Promise<{ companyId: 
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">No merchant clients registered yet.</p>
+        <p className="text-sm text-muted-foreground">{t("logistics.pages.clients.empty")}</p>
       )}
 
       <section className="max-w-2xl rounded-xl border border-border bg-surface p-6">
-        <h2 className="font-display text-lg font-medium">Register a merchant client</h2>
+        <h2 className="font-display text-lg font-medium">
+          {t("logistics.pages.clients.registerHeading")}
+        </h2>
         <div className="mt-4">
           <ClientForm companyId={companyId} />
         </div>
       </section>
       {!access.permissions.has("*") && !access.permissions.has("logistics.client.manage") ? (
-        <p className="text-xs text-muted-foreground">Your role has read-only client access.</p>
+        <p className="text-xs text-muted-foreground">{t("logistics.pages.clients.readOnly")}</p>
       ) : null}
     </div>
   );
