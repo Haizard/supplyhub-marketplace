@@ -1,14 +1,14 @@
+"use client";
+
 import { Badge, type BadgeProps } from "@/components/ui/badge";
 import type { VendorStatus } from "@/generated/prisma/enums";
+import { useT } from "@/i18n/client";
 
-const statusPresentation: Record<
-  VendorStatus,
-  { label: string; tone: NonNullable<BadgeProps["tone"]> }
-> = {
-  PENDING: { label: "Under review", tone: "clay" },
-  APPROVED: { label: "Approved", tone: "success" },
-  REJECTED: { label: "Rejected", tone: "danger" },
-  SUSPENDED: { label: "Suspended", tone: "neutral" },
+const statusTones: Record<VendorStatus, NonNullable<BadgeProps["tone"]>> = {
+  PENDING: "clay",
+  APPROVED: "success",
+  REJECTED: "danger",
+  SUSPENDED: "neutral",
 };
 
 export function VendorStatusBadge({
@@ -18,11 +18,11 @@ export function VendorStatusBadge({
   status: VendorStatus;
   className?: string;
 }) {
-  const presentation = statusPresentation[status];
+  const t = useT();
 
   return (
-    <Badge tone={presentation.tone} className={className}>
-      {presentation.label}
+    <Badge tone={statusTones[status]} className={className}>
+      {t(`account.enums.vendorStatus.${status}`)}
     </Badge>
   );
 }

@@ -1,23 +1,19 @@
+"use client";
+
 import { Badge } from "@/components/ui/badge";
 import type { ProductStatus } from "@/generated/prisma/enums";
+import { useT } from "@/i18n/client";
 
-const labels: Record<
-  ProductStatus,
-  { label: string; tone: "neutral" | "accent" | "clay" | "success" | "danger" }
-> = {
-  DRAFT: { label: "Draft", tone: "neutral" },
-  PENDING_REVIEW: { label: "In review", tone: "clay" },
-  PUBLISHED: { label: "Published", tone: "success" },
-  REJECTED: { label: "Changes requested", tone: "danger" },
-  ARCHIVED: { label: "Archived", tone: "neutral" },
+const statusTones: Record<ProductStatus, "neutral" | "accent" | "clay" | "success" | "danger"> = {
+  DRAFT: "neutral",
+  PENDING_REVIEW: "clay",
+  PUBLISHED: "success",
+  REJECTED: "danger",
+  ARCHIVED: "neutral",
 };
 
 export function ProductStatusBadge({ status }: { status: ProductStatus }) {
-  const entry = labels[status];
+  const t = useT();
 
-  return <Badge tone={entry.tone}>{entry.label}</Badge>;
+  return <Badge tone={statusTones[status]}>{t(`account.enums.productStatus.${status}`)}</Badge>;
 }
-
-export const productStatusLabels = Object.fromEntries(
-  Object.entries(labels).map(([status, entry]) => [status, entry.label]),
-) as Record<ProductStatus, string>;

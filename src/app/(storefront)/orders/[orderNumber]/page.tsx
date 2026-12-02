@@ -18,7 +18,7 @@ import { listCustomerReturns, RETURNABLE_ORDER_STATUSES } from "@/features/retur
 import { listCustomerShipments } from "@/features/shipments/queries";
 import { RETURN_STATUS_TONES } from "@/features/returns/status";
 import { getServerI18n } from "@/i18n/server";
-import { ORDER_STATUS_LABELS, ORDER_STATUS_TONES } from "@/features/checkout/status";
+import { ORDER_STATUS_TONES } from "@/features/checkout/status";
 import { paymentMethodLabel } from "@/features/payments/methods";
 import { getOrderPaymentView } from "@/features/payments/queries";
 import {
@@ -100,7 +100,7 @@ async function OrderContent({
               {order.orderNumber}
             </h1>
             <Badge tone={ORDER_STATUS_TONES[order.status]}>
-              {ORDER_STATUS_LABELS[order.status]}
+              {t(`account.enums.orderStatus.${order.status}`)}
             </Badge>
           </div>
           <p className="mt-3 text-sm text-muted-foreground">
@@ -187,7 +187,7 @@ async function OrderContent({
                 </div>
                 <div className="flex items-center gap-3">
                   <Badge tone={ORDER_STATUS_TONES[vendorOrder.status]}>
-                    {ORDER_STATUS_LABELS[vendorOrder.status]}
+                    {t(`account.enums.orderStatus.${vendorOrder.status}`)}
                   </Badge>
                   <p className="text-sm font-medium tabular-nums">
                     {formatMoney(vendorOrder.subtotalCents, order.currency)}
@@ -444,7 +444,9 @@ async function OrderContent({
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                      <p className="text-sm font-medium">{ORDER_STATUS_LABELS[entry.status]}</p>
+                      <p className="text-sm font-medium">
+                        {t(`account.enums.orderStatus.${entry.status}`)}
+                      </p>
                       <p className="text-xs text-muted-foreground tabular-nums">
                         {formatDateTime(entry.createdAt)}
                       </p>

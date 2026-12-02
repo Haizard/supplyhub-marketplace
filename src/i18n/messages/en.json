@@ -361,6 +361,19 @@
         "ACCEPTED": "Accepted",
         "FUNDED": "Funded",
         "CANCELLED": "Cancelled"
+      },
+      "vendorStatus": {
+        "PENDING": "Under review",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "SUSPENDED": "Suspended"
+      },
+      "productStatus": {
+        "DRAFT": "Draft",
+        "PENDING_REVIEW": "In review",
+        "PUBLISHED": "Published",
+        "REJECTED": "Changes requested",
+        "ARCHIVED": "Archived"
       }
     }
   },

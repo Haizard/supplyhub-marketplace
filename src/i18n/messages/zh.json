@@ -361,6 +361,19 @@
         "ACCEPTED": "已接受",
         "FUNDED": "已放款",
         "CANCELLED": "已取消"
+      },
+      "vendorStatus": {
+        "PENDING": "审核中",
+        "APPROVED": "已批准",
+        "REJECTED": "已拒绝",
+        "SUSPENDED": "已暂停"
+      },
+      "productStatus": {
+        "DRAFT": "草稿",
+        "PENDING_REVIEW": "审核中",
+        "PUBLISHED": "已发布",
+        "REJECTED": "需要修改",
+        "ARCHIVED": "已归档"
       }
     }
   },

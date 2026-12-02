@@ -361,6 +361,19 @@
         "ACCEPTED": "مقبول",
         "FUNDED": "ممول",
         "CANCELLED": "ملغى"
+      },
+      "vendorStatus": {
+        "PENDING": "قيد المراجعة",
+        "APPROVED": "معتمد",
+        "REJECTED": "مرفوض",
+        "SUSPENDED": "موقوف"
+      },
+      "productStatus": {
+        "DRAFT": "مسودة",
+        "PENDING_REVIEW": "قيد المراجعة",
+        "PUBLISHED": "منشور",
+        "REJECTED": "مطلوب تعديلات",
+        "ARCHIVED": "مؤرشف"
       }
     }
   },

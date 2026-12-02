@@ -361,6 +361,19 @@
         "ACCEPTED": "Imekubaliwa",
         "FUNDED": "Imefadhiliwa",
         "CANCELLED": "Imeghairiwa"
+      },
+      "vendorStatus": {
+        "PENDING": "Inakaguliwa",
+        "APPROVED": "Imeidhinishwa",
+        "REJECTED": "Imekataliwa",
+        "SUSPENDED": "Imesimamishwa"
+      },
+      "productStatus": {
+        "DRAFT": "Rasimu",
+        "PENDING_REVIEW": "Inakaguliwa",
+        "PUBLISHED": "Imechapishwa",
+        "REJECTED": "Mabadiliko yameombwa",
+        "ARCHIVED": "Kwenye kumbukumbu"
       }
     }
   },
